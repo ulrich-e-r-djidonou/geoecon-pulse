@@ -8,14 +8,14 @@
       },
       "flag": "🇨🇦",
       "sentiment": {
-        "value": "negative",
+        "value": "neutral",
         "label": {
-          "fr": "Négatif",
-          "en": "Negative"
+          "fr": "Neutre",
+          "en": "Neutral"
         },
         "reason": {
-          "fr": "inflation à 3,1 %, au-dessus de la fourchette, croissance faible (0,7 %)",
-          "en": "inflation at 3.1%, above the target band, weak growth (0.7%)"
+          "fr": "inflation à 3,1 %, au-dessus de la fourchette, emploi en hausse, chômage en baisse, croissance faible (0,7 %)",
+          "en": "inflation at 3.1%, above the target band, employment rising, unemployment falling, weak growth (0.7%)"
         }
       },
       "indicators": {
@@ -47,34 +47,34 @@
           "periodEn": "Dec. 2026"
         },
         "exchange": {
-          "value": 1.426,
+          "value": 1.427,
           "unit": "CAD/USD",
-          "trend": "stable",
-          "period": "2026-12-03",
+          "trend": "up",
+          "period": "2026-12-04",
           "source": "Frankfurter/BCE",
           "manual": false,
-          "periodEn": "2026-12-03"
+          "periodEn": "2026-12-04"
         },
         "stockIndex": {
           "name": "S&P/TSX",
-          "value": 35472,
-          "trend": "up",
-          "change": 0.18,
+          "value": 35459,
+          "trend": "stable",
+          "change": -0.04,
           "period": "2026-12-04",
           "periodEn": "2026-12-04"
         },
         "unemployment": {
-          "value": 6.7,
+          "value": 6.4,
           "unit": "%",
-          "trend": "stable",
-          "period": "Oct. 2026",
+          "trend": "down",
+          "period": "Nov. 2026",
           "source": "Statistique Canada",
           "label": {
             "fr": "Taux de chômage",
             "en": "Unemployment"
           },
           "manual": false,
-          "periodEn": "Oct. 2026"
+          "periodEn": "Nov. 2026"
         }
       },
       "sparkline": {
@@ -148,105 +148,105 @@
         ]
       },
       "summary": {
-        "fr": "L'économie canadienne progresse à un rythme de 0,7 % (2026F). L'inflation ressort à 3,1 % (oct. 2026) pour un taux directeur de 2,5 % (déc. 2026). S&P/TSX gagne 0,18 % sur la séance. Sur les 8 nouvelles retenues aujourd'hui, 4 relèvent du thème « commerce ».",
-        "en": "The Canadian economy is growing at 0.7% (2026F). Inflation is 3.1% (Oct. 2026) against a policy rate of 2.5% (Dec. 2026). S&P/TSX is up 0.18% on the session. Of the 8 stories retained today, 4 fall under trade."
+        "fr": "L'économie canadienne a créé 23 900 emplois en novembre, le taux de chômage s'établit à 6,4 % (nov. 2026). L'inflation ressort à 3,1 % (oct. 2026) pour un taux directeur de 2,5 % (déc. 2026). S&P/TSX cède 0,04 % sur la séance. Sur les 8 nouvelles retenues aujourd'hui, 5 relèvent du thème « politique monétaire ».",
+        "en": "The Canadian economy added 23,900 jobs in November, unemployment stands at 6.4% (Nov. 2026). Inflation is 3.1% (Oct. 2026) against a policy rate of 2.5% (Dec. 2026). S&P/TSX is down 0.04% on the session. Of the 8 stories retained today, 5 fall under monetary policy."
       },
       "headlines": [
         {
           "title": {
-            "fr": "Canada-U.S. free trade was the past. After Trump, it will be the future",
-            "en": "Canada-U.S. free trade was the past. After Trump, it will be the future"
+            "fr": "Toronto city council set to consider moratorium on data centres",
+            "en": "Toronto city council set to consider moratorium on data centres"
           },
-          "url": "https://www.theglobeandmail.com/business/commentary/article-canada-us-free-trade-donald-trump-tariffs-tony-keller/",
-          "theme": "trade",
+          "url": "https://www.theglobeandmail.com/canada/toronto/article-toronto-city-council-data-centre-moratorium/",
+          "theme": "tech",
           "time": "<1h",
-          "publishedAt": "2026-12-04T10:00:00+00:00",
+          "publishedAt": "2026-12-04T20:15:43+00:00",
           "impact": "medium",
           "source": "The Globe and Mail"
         },
         {
           "title": {
-            "fr": "Tesla, SpaceX yet to reach agreement on merger",
-            "en": "Tesla, SpaceX yet to reach agreement on merger"
+            "fr": "How another rate hike could affect mortgage rates, the Home of the Week and more top real estate stories",
+            "en": "How another rate hike could affect mortgage rates, the Home of the Week and more top real estate stories"
           },
-          "url": "https://www.theglobeandmail.com/business/article-tesla-spacex-merger-musk/",
-          "theme": "trade",
-          "time": "13h",
-          "publishedAt": "2026-12-03T21:40:13+00:00",
-          "impact": "low",
+          "url": "https://www.theglobeandmail.com/business/article-real-estate-housing-news-december-4/",
+          "theme": "monetary",
+          "time": "7h",
+          "publishedAt": "2026-12-04T13:30:00+00:00",
+          "impact": "high",
           "source": "The Globe and Mail"
         },
         {
           "title": {
-            "fr": "As U.S. profits soar, American workers’ share of the economy has sunk below Canadian levels",
-            "en": "As U.S. profits soar, American workers’ share of the economy has sunk below Canadian levels"
+            "fr": "National Bank’s quarterly profit jumps on domestic banking strength",
+            "en": "National Bank’s quarterly profit jumps on domestic banking strength"
           },
-          "url": "https://www.theglobeandmail.com/business/article-us-profits-american-workers-economy-canada/",
+          "url": "https://www.theglobeandmail.com/business/article-national-banks-quarterly-profit-jumps-on-domestic-banking-strength/",
           "theme": "monetary",
-          "time": "13h",
-          "publishedAt": "2026-12-03T21:38:37+00:00",
-          "impact": "medium",
+          "time": "9h",
+          "publishedAt": "2026-12-04T11:50:13+00:00",
+          "impact": "high",
           "source": "The Globe and Mail"
         },
         {
           "title": {
-            "fr": "National Bank of Canada's quarterly profit jumps on domestic banking strength",
-            "en": "National Bank of Canada's quarterly profit jumps on domestic banking strength"
+            "fr": "Canada-U.S. trade deal will be in Canada’s ‘economic and sovereign interests’: LeBlanc",
+            "en": "Canada-U.S. trade deal will be in Canada’s ‘economic and sovereign interests’: LeBlanc"
           },
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdXVkTUh6NWR3TmlzTkFCLXdfSjVCS1lzNElzVzR0NGZUNHg2TUFZNl9mMGpCN1g0VWR6aUhod05nUVpxTDhKYXBGaEZvaTlMLV9OaW1jNnJfSENJQlBxTUx2Y2xQVWNvUThYTm5tdlFpWFE0cXExeDJoX2JQYl9LNlNTNm1QZmJxcHFJTGRzVUtPMlhjUGNSYllHRjRVT3VWWUhlc3k3QlRUeUxpRllDajk4VTdsdw?oc=5",
-          "theme": "monetary",
-          "time": "<1h",
-          "publishedAt": "2026-12-04T10:38:23+00:00",
-          "impact": "high",
-          "source": "Reuters"
-        },
-        {
-          "title": {
-            "fr": "Canada's crude exports to China hit record on Venezuela supply shift",
-            "en": "Canada's crude exports to China hit record on Venezuela supply shift"
-          },
-          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOZkpZbDB3aVRkTzdIeVQzWnZ6SVpLSTVnZDBNcS1VNHVXT1JxX1Q2ZnJ5SHdVbC1QaHpfMlRVVDJGUmtSM1gxRjZwRFlXZnJCYW51MkdicU12Q3ctUVdVWndCWHpOU21DZWlGWUlpZzZHRmZHZ3lDZm5GTjNQSjRoVDhpbHoxT2tUcXVMX3pEQlRJeElIVmZCNGNvR0JLaVc4TjZqZlYzaGlLaks5SnJ0dm1uLUxXVW5GVEdPR3lRcVRhSWhZWmZKbUxjQ25GdFRaN1IzUTFYVFdJVWtXRXc?oc=5",
-          "theme": "energy",
-          "time": "10h",
-          "publishedAt": "2026-12-03T23:58:48+00:00",
-          "impact": "high",
-          "source": "S&P Global"
-        },
-        {
-          "title": {
-            "fr": "Carney says he sees a potential 'landing zone' for a trade deal with Trump",
-            "en": "Carney says he sees a potential 'landing zone' for a trade deal with Trump"
-          },
-          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPMVZKTWh2SVFkdDRBMmdIQ3hIT3lRNjZfWURCb0NoTjNuY2Y2TUhOT1dWaG9HSlJaRmlQRHo2dWhKMk96TWxMSVRuVWlNU0ZERTYwWmNsdXRaMDh0THNIeElQMlF0ZjQ1TDF3YnZGMWtYRm5UNnZLQ3JOcDdSOFl0bQ?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOQzBHX0dXQlFJd2wwcWswNU9SUjZrLTlJTlNDM2VDNnM2blFidnFDUWpQNE1fVGdpc2t2dTZCZU53dzFYNlY2ZnZBMzUxM010Sm9IWXNkN0VuSGREaUt1TWhha3BpcUlNZTdrc0RuNDc4d0x2ak5jV3VPLTRfSEdlSjVnTExMcWNidGVWZXd3cnREcWxxOFhfNDBLNW1mdDNnZFdQVGNpc0dseGRoRHhKREhoWEFrN3ZPODlOTC1yY1BVYnJSS21HMmJ2QTE?oc=5",
           "theme": "trade",
-          "time": "11h",
-          "publishedAt": "2026-12-03T22:54:23+00:00",
+          "time": "1h",
+          "publishedAt": "2026-12-04T19:43:31+00:00",
+          "impact": "high",
+          "source": "BNN Bloomberg"
+        },
+        {
+          "title": {
+            "fr": "Job Market Rebounds, Reinforcing Expectations for a Bank of Canada Rate Hike",
+            "en": "Job Market Rebounds, Reinforcing Expectations for a Bank of Canada Rate Hike"
+          },
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxObzVJcVVUcTFjdDBmeHVSeHM4MkN1dG5JT01vX25SZHFYVUFiQWYtQXRvQUFOdm1icjhJSS1la1FQM1RDLWVsZERaNjNUV1VqckUyOWFTMFhETzFqQnVIczVWbGhBLXEwWnpLaFZxaGhRVi1DRnNISjQ5d1UyRlNQVEktdDdOQXR5YWlOUDdUN19vRDhIM1JpYjlWUXQwNWNkRmRtMkpzSGNYVHI3U0VmWA?oc=5",
+          "theme": "monetary",
+          "time": "1h",
+          "publishedAt": "2026-12-04T19:29:31+00:00",
+          "impact": "high",
+          "source": "Morningstar"
+        },
+        {
+          "title": {
+            "fr": "National Bank of Canada Earnings: Strong Results and Medium-Term Targets Raised",
+            "en": "National Bank of Canada Earnings: Strong Results and Medium-Term Targets Raised"
+          },
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOQUFudHY5SzJmZE82Ukt5MUxkLXh3aTBHSFdzbFgzX2R4al9ZWWxSNnBDVHQ1WGNuYjBSQXhMenU2YmdUNFlKYXl6azJBVEswU0EwZHBxNVhOOFluMTBzeFU0c0ZLSVVmZXJyQkJSZ3h1S0l6OW5uZjViMTdWQTloQ3U1UWJQdi1ibDBWSU1UQ1c4OWNZQTVqNGQtVWttcUxxT2d0ZDYwV1J2cW1qalltV0U0aFVGdw?oc=5",
+          "theme": "monetary",
+          "time": "1h",
+          "publishedAt": "2026-12-04T19:17:51+00:00",
+          "impact": "high",
+          "source": "Morningstar"
+        },
+        {
+          "title": {
+            "fr": "CBC's Aarti Pole speaks to a trade lawyer about a possible interim Canada-U.S. trade deal",
+            "en": "CBC's Aarti Pole speaks to a trade lawyer about a possible interim Canada-U.S. trade deal"
+          },
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0zU09wYlRNM3ZvYTB4NzNzTUROUmtQeXczUnQzOXNQLUQ0d2YxeVNoMFVKaUpqcFpfZm1FVDZTNXpVVzVZSWFRNGc1cXVsbW5YVjlGeWlfajR0dw?oc=5",
+          "theme": "trade",
+          "time": "2h",
+          "publishedAt": "2026-12-04T19:13:34+00:00",
           "impact": "medium",
           "source": "CBC"
         },
         {
           "title": {
-            "fr": "Canada-U.S. trade war behind $1.5M cost surge to update Windsor's playgrounds",
-            "en": "Canada-U.S. trade war behind $1.5M cost surge to update Windsor's playgrounds"
+            "fr": "Canadian economy adds 24,000 jobs in November after three months of declines",
+            "en": "Canadian economy adds 24,000 jobs in November after three months of declines"
           },
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOcjFISW1yODlyNE43NG5aTkFoN29ZYlNDcTlzd2t2LUkxMEwtRk9TVVNwX0czNGhjWXNPWnBIMmI1M25Ra1U0TVY4V2lyRGp3VTFpVVlWdHljaHRMUEV3cXFvOUduM3Z3Y2k2Yk05cGQxaVpnUHh2Q0d3NVBzd1RrNEhUbDNCQVVyU0hPcEVR?oc=5",
-          "theme": "trade",
-          "time": "14h",
-          "publishedAt": "2026-12-03T20:14:56+00:00",
-          "impact": "high",
-          "source": "CBC"
-        },
-        {
-          "title": {
-            "fr": "Bank of Canada’s New Forecast Model Risks Overstating Inflation, Economists Warn",
-            "en": "Bank of Canada’s New Forecast Model Risks Overstating Inflation, Economists Warn"
-          },
-          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNSUJobGZ2RDlDbElEZkQ5NU1JYVNQOVBqeEZqdFotS3pKTWIwMldXRXhCRlFmb3BFT21JNjJxanJMN0s4RjBHc3pJbWV5N3VWUVhYSE1EUWJmZUNqYzdhNm1NR0xsMEd0dGFVVUdSR0lqSFdWSWxpNGRRNmczenY0akw2UmQtN0RlSy1IMlRnU01hbm9GVkwzdDBSXzhXRVZzc2FXcVMyTkE4UVVTSHVKTC15REdhdXZqMzJRV2FrYUY?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNeV9pMldrdm0zSjdaS1pwbE5leDVxVWp2RURoaG9iU01XeWZ3SlloTVRBVWJBNHlZOHFjeXE4U21pWFV5djJyNVFBS28wYlF3TWNJVDhVTzJJcEhIYlVTQktOMm5uVFhZVzRCbzhVS0hZTnNUaHhzcG90Y2xJMmE5cmx3dFp3OW45LXJFS2Zpa3VxWmRkaWpXcG8xSU1oSWZkYVM5SU9oVFdPYl9E?oc=5",
           "theme": "monetary",
-          "time": "17h",
-          "publishedAt": "2026-12-03T16:48:16+00:00",
+          "time": "3h",
+          "publishedAt": "2026-12-04T18:04:59+00:00",
           "impact": "high",
-          "source": "Bloomberg"
+          "source": "Financial Post"
         }
       ],
       "provincialAnalysis": {
@@ -254,8 +254,8 @@
           {
             "id": "iran_oil",
             "label": {
-              "fr": "Détroit d'Ormuz fermé, Brent à 91 $",
-              "en": "Strait of Hormuz closed, Brent at $91"
+              "fr": "Détroit d'Ormuz fermé, Brent à 92 $",
+              "en": "Strait of Hormuz closed, Brent at $92"
             },
             "theme": "energy"
           },
@@ -382,18 +382,18 @@
             },
             "verdictType": "positive",
             "analysis": {
-              "fr": "Le Brent à 91 $/baril reste un choc positif pour l'Alberta, la Saskatchewan et Terre-Neuve-et-Labrador, mais c'est un choc devenu instable : le baril a culminé près de 118 $ en mars après la fermeture du détroit d'Ormuz, est retombé sous 70 $ le 1er juillet à la faveur du protocole d'entente États-Unis – Iran, puis est reparti à la hausse quand l'entente s'est délitée. La rente est réelle, la planification budgétaire ne l'est plus. Le secteur pétrolier et gazier représente environ 25% du PIB albertain (88 Mds$ en 2024, Alberta Economic Dashboard) et 13% du PIB saskatchewanais (Statistique Canada, 2024). Chaque hausse de 10 USD/baril du Brent génère environ 1,2 Md$ de revenus additionnels pour l'Alberta seule (Trésor de l'Alberta, Budget 2025).\n\nLa Saskatchewan bénéficie d'un double avantage : la hausse pétrolière ET l'accord Canada-Chine sur le canola. La province produit 55% du canola canadien (Canola Council of Canada), et la réduction des tarifs chinois de 84% à 15% rouvre un marché de 4 Mds$/an (Affaires mondiales Canada, mars 2026).\n\nRisques : les tarifs américains de 25% sur l'acier affectent les investissements dans les infrastructures pétrolières. Le ralentissement chinois (cible de croissance la plus basse depuis les années 90) réduit la demande mondiale de brut à moyen terme.",
-              "en": "Brent at $91/barrel remains a positive shock for Alberta, Saskatchewan and Newfoundland & Labrador, but an unstable one: the barrel peaked near $118 in March after the Strait of Hormuz closed, fell below $70 on 1 July under the US-Iran memorandum, then climbed again as that understanding unravelled. The windfall is real; budget planning against it is not. Oil and gas accounts for roughly 25% of Alberta's GDP ($88B in 2024, Alberta Economic Dashboard) and 13% of Saskatchewan's GDP (Statistics Canada, 2024). Each $10 USD/barrel increase in Brent generates approximately $1.2B in additional revenue for Alberta alone (Alberta Treasury, Budget 2025).\n\nSaskatchewan benefits from a double tailwind: oil price surge AND the Canada-China canola deal. The province produces 55% of Canadian canola (Canola Council of Canada), and the tariff reduction from 84% to 15% reopens a $4B/year market (Global Affairs Canada, March 2026).\n\nRisks: US 25% steel tariffs affect investment in oil infrastructure. Chinese slowdown (lowest growth target since the 90s) reduces global crude demand in the medium term."
+              "fr": "Le Brent à 92 $/baril reste un choc positif pour l'Alberta, la Saskatchewan et Terre-Neuve-et-Labrador, mais c'est un choc devenu instable : le baril a culminé près de 118 $ en mars après la fermeture du détroit d'Ormuz, est retombé sous 70 $ le 1er juillet à la faveur du protocole d'entente États-Unis – Iran, puis est reparti à la hausse quand l'entente s'est délitée. La rente est réelle, la planification budgétaire ne l'est plus. Le secteur pétrolier et gazier représente environ 25% du PIB albertain (88 Mds$ en 2024, Alberta Economic Dashboard) et 13% du PIB saskatchewanais (Statistique Canada, 2024). Chaque hausse de 10 USD/baril du Brent génère environ 1,2 Md$ de revenus additionnels pour l'Alberta seule (Trésor de l'Alberta, Budget 2025).\n\nLa Saskatchewan bénéficie d'un double avantage : la hausse pétrolière ET l'accord Canada-Chine sur le canola. La province produit 55% du canola canadien (Canola Council of Canada), et la réduction des tarifs chinois de 84% à 15% rouvre un marché de 4 Mds$/an (Affaires mondiales Canada, mars 2026).\n\nRisques : les tarifs américains de 25% sur l'acier affectent les investissements dans les infrastructures pétrolières. Le ralentissement chinois (cible de croissance la plus basse depuis les années 90) réduit la demande mondiale de brut à moyen terme.",
+              "en": "Brent at $92/barrel remains a positive shock for Alberta, Saskatchewan and Newfoundland & Labrador, but an unstable one: the barrel peaked near $118 in March after the Strait of Hormuz closed, fell below $70 on 1 July under the US-Iran memorandum, then climbed again as that understanding unravelled. The windfall is real; budget planning against it is not. Oil and gas accounts for roughly 25% of Alberta's GDP ($88B in 2024, Alberta Economic Dashboard) and 13% of Saskatchewan's GDP (Statistics Canada, 2024). Each $10 USD/barrel increase in Brent generates approximately $1.2B in additional revenue for Alberta alone (Alberta Treasury, Budget 2025).\n\nSaskatchewan benefits from a double tailwind: oil price surge AND the Canada-China canola deal. The province produces 55% of Canadian canola (Canola Council of Canada), and the tariff reduction from 84% to 15% reopens a $4B/year market (Global Affairs Canada, March 2026).\n\nRisks: US 25% steel tariffs affect investment in oil infrastructure. Chinese slowdown (lowest growth target since the 90s) reduces global crude demand in the medium term."
             },
             "strengths": {
               "fr": [
-                "Revenus pétroliers exceptionnels (Brent à 91 $)",
+                "Revenus pétroliers exceptionnels (Brent à 92 $)",
                 "Saskatchewan : double gain pétrole + canola",
                 "Dollar canadien faible amplifie les revenus en CAD",
                 "Terre-Neuve : production offshore Hibernia/Terra Nova en pleine capacité"
               ],
               "en": [
-                "Exceptional oil revenues (Brent at $91)",
+                "Exceptional oil revenues (Brent at $92)",
                 "Saskatchewan: double gain from oil + canola",
                 "Weak Canadian dollar amplifies CAD revenues",
                 "Newfoundland: Hibernia/Terra Nova offshore at full capacity"
@@ -449,13 +449,13 @@
               "fr": [
                 "Tarifs de 25% : impact direct sur 46% du PIB manufacturier canadien",
                 "Aluminium québécois : 2,8 Mds$ d'exports vers les US menacés",
-                "Pétrole à 91 $ : hausse des coûts de transport et d'intrants",
+                "Pétrole à 92 $ : hausse des coûts de transport et d'intrants",
                 "Incertitude CUSMA pèse sur les décisions d'investissement"
               ],
               "en": [
                 "25% tariffs: direct impact on 46% of Canadian manufacturing GDP",
                 "Quebec aluminum: $2.8B in US exports threatened",
-                "Oil at $91: rising transport and input costs",
+                "Oil at $92: rising transport and input costs",
                 "CUSMA uncertainty weighs on investment decisions"
               ]
             }
@@ -544,13 +544,13 @@
             },
             "weaknesses": {
               "fr": [
-                "Importatrices nettes d'énergie — plein impact du pétrole à 91 $",
+                "Importatrices nettes d'énergie — plein impact du pétrole à 92 $",
                 "Dépendance aux transferts fédéraux (35-40% des revenus)",
                 "Ralentissement ON/QC réduit la base de péréquation",
                 "Marges de raffinage comprimées par la volatilité du brut"
               ],
               "en": [
-                "Net energy importers — full impact of oil at $91",
+                "Net energy importers — full impact of oil at $92",
                 "Dependence on federal transfers (35-40% of revenues)",
                 "ON/QC slowdown reduces equalization base",
                 "Refining margins squeezed by crude price volatility"
@@ -562,39 +562,51 @@
       "headlinesFr": [
         {
           "title": {
+            "fr": "Canada | Le taux de chômage a reculé à 6,4 % en novembre",
+            "en": "Canada | Le taux de chômage a reculé à 6,4 % en novembre"
+          },
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNM0xFazNkLTBCU2RISWhwLXlnblh4SEJ1OHlVV0FMU2szaTdTaThaTTJTNVJ5QWNfWGh6aVF0TnFTcEpRZHhWa1cwRXBfMnVLYndkLXM1VlpRZ0tuUU4zRFA4TGEwNzdwUmE0NGlPQWdyTFRHYV9qdGpmYlNLSm9uSGE0WEpVcDE0OGJUU3YxV0JOVThwVVBrczB5c1RnOS1qb0RubUFuQmE4bWo4UlE?oc=5",
+          "theme": "monetary",
+          "time": "<1h",
+          "publishedAt": "2026-12-04T20:31:14+00:00",
+          "impact": "medium",
+          "source": "La Presse"
+        },
+        {
+          "title": {
+            "fr": "Nouvelle acquisition de Laurier Capital à proximité du Centre Bell",
+            "en": "Nouvelle acquisition de Laurier Capital à proximité du Centre Bell"
+          },
+          "url": "https://www.lapresse.ca/affaires/entreprises/2026-12-04/nouvelle-acquisition-de-laurier-capital-a-proximite-du-centre-bell.php?utm_source=rss&utm_medium=fil&utm_campaign=affaires",
+          "theme": "monetary",
+          "time": "1h",
+          "publishedAt": "2026-12-04T19:42:33+00:00",
+          "impact": "medium",
+          "source": "La Presse"
+        },
+        {
+          "title": {
+            "fr": "Après une plainte de Telus | Rogers échappe à une sanction du CRTC",
+            "en": "Après une plainte de Telus | Rogers échappe à une sanction du CRTC"
+          },
+          "url": "https://www.lapresse.ca/affaires/entreprises/2026-12-04/apres-une-plainte-de-telus/rogers-echappe-a-une-sanction-du-crtc.php?utm_source=rss&utm_medium=fil&utm_campaign=affaires",
+          "theme": "geopolitics",
+          "time": "2h",
+          "publishedAt": "2026-12-04T18:22:53+00:00",
+          "impact": "high",
+          "source": "La Presse"
+        },
+        {
+          "title": {
             "fr": "La Banque de la défense prend forme sous le leadership canadien",
             "en": "La Banque de la défense prend forme sous le leadership canadien"
           },
           "url": "https://www.ledevoir.com/economie/1030082/banque-defense-prend-forme-sous-leadership-canadien",
           "theme": "monetary",
-          "time": "5h",
+          "time": "16h",
           "publishedAt": "2026-12-04T05:00:00+00:00",
           "impact": "high",
           "source": "Le Devoir"
-        },
-        {
-          "title": {
-            "fr": "GNL vers l’Europe | Ottawa et l’UE cherchent la meilleure route pendant que Québec reste à quai",
-            "en": "GNL vers l’Europe | Ottawa et l’UE cherchent la meilleure route pendant que Québec reste à quai"
-          },
-          "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOWUpRTGF6X3NLaHZ6M1B5TkZOMkNldEEtOWtQWFFPaW9KcG5TQ0RGeG5faFVUT051QnFsdnlCam5pTHM1NlBFRUpKRjdTSy1TTU5tX0ZuQmptZjFINlNISFhlWUFDY1pwN050RTQtRFZLanhHSFhOMU4xTHpYY3A0RUwxSjlFWEMtR2RtX29Xc3o1R3hFWFpaVjcxem42SHBzS0otdlVEd2xQTVk5Y0ViaXpuZkdHeXF4YVp5d2VmaTZweUU1OGhZbFVXXzhldlFkTElFeFJkMGJsQjZBR3hhTFpaTEE?oc=5",
-          "theme": "energy",
-          "time": "22h",
-          "publishedAt": "2026-12-03T12:00:00+00:00",
-          "impact": "high",
-          "source": "La Presse"
-        },
-        {
-          "title": {
-            "fr": "Ex-gouverneur de la Banque du Canada | Stephen Poloz soutient la stratégie d’investissement de Mark Carney",
-            "en": "Ex-gouverneur de la Banque du Canada | Stephen Poloz soutient la stratégie d’investissement de Mark Carney"
-          },
-          "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQMmphajFxdm5wYWRXZUFiSjg0NFV0SXFzaVhfbFE4cDFkQmU3SHdJeFJRalJsM2pzZW1uUng1aktINmd2ZmlVa05QUXd2cXBUMUx3b2ZiSjFrNjNJUTBmYVNFTXhTYk5CeEQ0Nkw4S1poRFNjcmNIQVVGd29TRTZmYmRXdFAxaUtaOGQ1ci1qaGxuVWo0VFh0cGMyWDFaWUJKOUxMZjlpVjhkVFdlQ1lGdFhzbzgzVi1mM1hlUlBmVzE2RmJsYzM1UERnbW1obkI0aTVEODVJUkVxcjE4VzMyZ2JWZDhqb2RoT3BHNUFiVXB5YmM?oc=5",
-          "theme": "monetary",
-          "time": "1j",
-          "publishedAt": "2026-12-02T20:15:41+00:00",
-          "impact": "high",
-          "source": "La Presse"
         },
         {
           "title": {
@@ -603,7 +615,7 @@
           },
           "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQS2hWMkJhVlplUmtfTV9qTW1jOUNqZktaS3hVU2dyNG9VNkZCSjEwVVpTVVRVNktYMDBOSjYxbGZNUjE0S2JfUkpRS0ItRzhNNExMb2I2TUZnVFJpUjFjUEVGYU5fQW83OTl0a09yeEFUNlNDNHNiSE1STE44MnkyM3BGbzVRM1lReVlXdW5aMDdtMXJ2bGJSb1d2dE1PamJPS2lYNTgxV05JNk5waFFhcXR6eGlKM0NSYTFKZnBva2w1aWI0d2dYZHF6d2pUUFhCSkRxMUpjOTFKUQ?oc=5",
           "theme": "trade",
-          "time": "9h",
+          "time": "19h",
           "publishedAt": "2026-12-04T01:21:03+00:00",
           "impact": "high",
           "source": "Radio-Canada"
@@ -615,34 +627,10 @@
           },
           "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOUmhPbkFNVXQzTjEtRENEWS13VWFaTVNXMmlTOEFWcWdJNmQyNHV2OWp2RGdqa3duQmpLQzU2Y0wzaVgwdXNFd1VWU3BBNnpjc3kxeS05MzBmTDlYS0E3am45UWx5aXBKV0tsZEJlSjFVZUZTRS1ZTl90MVhQaE4tUDJ3TzgtMWlYYTJYMEg3ZTItbk16SnlZOXBzc3l0OTE0VDNsOWF3?oc=5",
           "theme": "trade",
-          "time": "23h",
+          "time": "1j",
           "publishedAt": "2026-12-03T10:52:16+00:00",
           "impact": "high",
           "source": "Radio-Canada"
-        },
-        {
-          "title": {
-            "fr": "Des tarifs doublés pour maintenir le transport collectif dans La Mitis",
-            "en": "Des tarifs doublés pour maintenir le transport collectif dans La Mitis"
-          },
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQeGw2M1BJNzFWblpJTVVSZ2dROXhvNHg1aVROMUhLZExyNnJGYm1tR2RVbWZVSzdBdmFIZlFyNDh3VExMMVB1eUc1VUxqODlqZ0lPSW1tYUN1VlpELTFIOS1QWE5oS1ZkWnlsS2hwbGljNU5EQjEzWVlPdlJfU3AwbXVOQTY?oc=5",
-          "theme": "trade",
-          "time": "1j",
-          "publishedAt": "2026-12-02T18:29:27+00:00",
-          "impact": "high",
-          "source": "Radio-Canada"
-        },
-        {
-          "title": {
-            "fr": "Le premier depuis septembre 2025 | Le Canada affiche un excédent commercial en mars",
-            "en": "Le premier depuis septembre 2025 | Le Canada affiche un excédent commercial en mars"
-          },
-          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxObFVJWHlrUmhCb19oRUNsSG9wX2ZITjBKMTUyWkpVTFdyZ3A2d18yNmJCRXJtNDBteThVclAxRGdpck5HVURsQXFEVVRCdE1OTjlzVW51Y0RJN0lvYk9SZlZOMUtQdzZDSHFwYmkyejJKUnhPeGdWZnBCWTNnMDRhbmQ5bjlzNGxBRGFzOURLOG9fN2d0NEVtYVpZRGVBQkFNYXRQYnVTUnl2b0VsV3lZWC1sU0ptck1FZGZGcjBfZk1DSmtHTTVUNUhMbEhpV0hseWplTQ?oc=5",
-          "theme": "trade",
-          "time": "1j",
-          "publishedAt": "2026-12-02T11:29:54+00:00",
-          "impact": "medium",
-          "source": "La Presse"
         },
         {
           "title": {
@@ -651,10 +639,22 @@
           },
           "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNSmFfMEI2YmxQOElvMFdoM2YxeTM4TlkzX2Q1ZFNjOGloMWltNzcyam1NdTg1b2J4WUw2R0w1a2V4eHh2aFgxUjFrLV9sUFVGckZWM1hpejJkeTRHNTV3NzhXOWlBX181VHN4WlljakYzNDFPTjFid1BiN25tdmlRaXhWZVhweG9Tc0E?oc=5",
           "theme": "monetary",
-          "time": "2j",
+          "time": "3j",
           "publishedAt": "2026-12-01T20:05:43+00:00",
           "impact": "high",
           "source": "Banque du Canada"
+        },
+        {
+          "title": {
+            "fr": "Banque du Canada: ce que les analystes prévoient pour la décision du 9 décembre",
+            "en": "Banque du Canada: ce que les analystes prévoient pour la décision du 9 décembre"
+          },
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPOGROai1IN1JtNGZJcExLV29TV1dvbHlUbXpFZVpWNWVGQzVWMF9KSE1VaGVJSFNRZmREODNiM3BJLUNfSW9wQUFTT2FqcGdIVFRaZHBsMUtHZ1gxTmlvV1NyaDFmM1dVNFdoUEtsRk1EZzJTV00zd2xVNk0xTFk0RUlUYUcyUnZ3c1c3TEhQMlZabVA5d2s0NnBkSWlJLUE3YWs0YXRqLU1EcHh5ODNqVC1QQlBhQnVRWkdEcWdXVQ?oc=5",
+          "theme": "monetary",
+          "time": "3j",
+          "publishedAt": "2026-12-01T17:19:08+00:00",
+          "impact": "high",
+          "source": "Les Affaires"
         }
       ]
     },
@@ -671,8 +671,8 @@
           "en": "Neutral"
         },
         "reason": {
-          "fr": "inflation à 3,7 %, au-dessus de la fourchette, emploi en hausse, croissance de 2,2 %",
-          "en": "inflation at 3.7%, above the target band, employment rising, growth of 2.2%"
+          "fr": "inflation à 3,7 %, au-dessus de la fourchette, emploi en recul, chômage en baisse, croissance de 2,2 %",
+          "en": "inflation at 3.7%, above the target band, employment falling, unemployment falling, growth of 2.2%"
         }
       },
       "indicators": {
@@ -712,24 +712,24 @@
         },
         "stockIndex": {
           "name": "S&P 500",
-          "value": 7406,
-          "trend": "stable",
-          "change": 0.06,
+          "value": 7297,
+          "trend": "down",
+          "change": -1.47,
           "period": "2026-12-04",
           "periodEn": "2026-12-04"
         },
         "unemployment": {
-          "value": 4.1,
+          "value": 4.0,
           "unit": "%",
-          "trend": "stable",
-          "period": "Oct. 2026",
+          "trend": "down",
+          "period": "Nov. 2026",
           "source": "BLS",
           "label": {
             "fr": "Taux de chômage",
             "en": "Unemployment"
           },
           "manual": false,
-          "periodEn": "Oct. 2026"
+          "periodEn": "Nov. 2026"
         }
       },
       "sparkline": {
@@ -749,7 +749,7 @@
           7651.54,
           7580.07,
           7344.73,
-          7405.98
+          7297.07
         ],
         "labels": [
           {
@@ -803,143 +803,179 @@
         ]
       },
       "summary": {
-        "fr": "L'économie américaine a créé 165 000 emplois en octobre, le taux de chômage s'établit à 4,1 % (oct. 2026). L'inflation ressort à 3,7 % (sept. 2026) pour un taux directeur de 3,875 % (déc. 2026). S&P 500 gagne 0,06 % sur la séance. Sur les 8 nouvelles retenues aujourd'hui, 7 relèvent du thème « politique monétaire ».",
-        "en": "The US economy added 165,000 jobs in October, unemployment stands at 4.1% (Oct. 2026). Inflation is 3.7% (Sep. 2026) against a policy rate of 3.875% (Dec. 2026). S&P 500 is up 0.06% on the session. Of the 8 stories retained today, 7 fall under monetary policy."
+        "fr": "L'économie américaine a perdu 6 000 emplois en novembre, le taux de chômage s'établit à 4,0 % (nov. 2026). L'inflation ressort à 3,7 % (sept. 2026) pour un taux directeur de 3,875 % (déc. 2026). S&P 500 cède 1,47 % sur la séance. Sur les 8 nouvelles retenues aujourd'hui, 6 relèvent du thème « politique monétaire ».",
+        "en": "The US economy shed 6,000 jobs in November, unemployment stands at 4.0% (Nov. 2026). Inflation is 3.7% (Sep. 2026) against a policy rate of 3.875% (Dec. 2026). S&P 500 is down 1.47% on the session. Of the 8 stories retained today, 6 fall under monetary policy."
       },
       "headlines": [
         {
           "title": {
-            "fr": "AI-led attacks pose ‘significant’ threat to economies, OECD warns",
-            "en": "AI-led attacks pose ‘significant’ threat to economies, OECD warns"
+            "fr": "US economy unexpectedly loses 6,000 jobs in November",
+            "en": "US economy unexpectedly loses 6,000 jobs in November"
           },
-          "url": "https://www.ft.com/content/e679c206-424e-4ccb-a84d-33278344b0ab?syn-25a6b1a6=1",
-          "theme": "tech",
-          "time": "<1h",
-          "publishedAt": "2026-12-04T10:00:04+00:00",
+          "url": "https://www.ft.com/content/6d88cf08-9b7b-419e-b8f9-dab49c6552ba?syn-25a6b1a6=1",
+          "theme": "monetary",
+          "time": "3h",
+          "publishedAt": "2026-12-04T18:04:11+00:00",
           "impact": "high",
           "source": "Financial Times"
         },
         {
           "title": {
-            "fr": "US doubles down on threats to major shipping nations over carbon tax",
-            "en": "US doubles down on threats to major shipping nations over carbon tax"
+            "fr": "Economists See Fed Hiking Twice More Over Coming Months",
+            "en": "Economists See Fed Hiking Twice More Over Coming Months"
+          },
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNVDVSdDFnMEJUbHpMbFhKVzBWdnlyNmZyU0hNM3ZnTXNYWmVMR2NhblkyU3I3MF9zMjVzTHRta2drbHpWSDhBRmtIa1hFaVMyeHhZOXhoN1VTSXhBWVZLQUNhcTJEQ0xiRHNGOUJQTEhEbGx0c3JnUHAta0lJanYzczhpdEpZekJOZ2NIVDgycmtvbnJxTEFTMDF2b0xweFB5Z2pDamFJemRrbjl6LW5KYUJKSQ?oc=5",
+          "theme": "monetary",
+          "time": "7h",
+          "publishedAt": "2026-12-04T14:05:58+00:00",
+          "impact": "low",
+          "source": "Bloomberg"
+        },
+        {
+          "title": {
+            "fr": "Global carbon tax on ice as US doubles down on threats to shipping nations",
+            "en": "Global carbon tax on ice as US doubles down on threats to shipping nations"
           },
           "url": "https://www.ft.com/content/7aec1521-4470-4f48-b0dc-3019ee81b220?syn-25a6b1a6=1",
           "theme": "monetary",
-          "time": "5h",
-          "publishedAt": "2026-12-04T05:00:13+00:00",
-          "impact": "medium",
+          "time": "9h",
+          "publishedAt": "2026-12-04T12:14:29+00:00",
+          "impact": "high",
           "source": "Financial Times"
         },
         {
           "title": {
-            "fr": "Trump Said Fed Chairman Called Him to Laud Strong Economy",
-            "en": "Trump Said Fed Chairman Called Him to Laud Strong Economy"
+            "fr": "What does the weak jobs report mean for interest rates? Experts weigh in",
+            "en": "What does the weak jobs report mean for interest rates? Experts weigh in"
           },
-          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQcUhKODJJdW5QcFMwYkVyWkpNN01YZERtLTNsT0NrTzJOTXJlOWNQU1FIQmlQUjJFbUFJRzFBX3JvRjlEX2kwc1JGeFZUXzBuU1BENk9JUDJvX0lZZXY1TEJ4UG42UWloa0FMbWhtT1B6dmF6d1lFTDd4WnpCMGJrcWNFcEc4a3lNUzZNdlVZYVNEZw?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOMTBLeW1tNHdocm9VV29xSWpwRUdBVFhHek02SWQ1d3BvbVgxendoelptOU0tZU5EUks3bU1fMWV2bGVHMWczNXc0ZmxqRkM5MVdTajNKV3F1eHI3cW1WUVM0czY0cVNyUHNmRlpsbTA0QnVGZXhKSjJqTUstbWoxbFl4X1Y1NE45QU9oUGJ0alcyV1NHcktsctIBngFBVV95cUxPcFN4VV9JMHpJeDJVdy1ldVJDVTF6TDM0SkVvekhvUmM0aURmWUE2Vm93emJmMzRIaV9XRWJwS1V4aTgxZ2lWTm5fNm5KeldnRF9jQjEzRUhfdW5kajVyLW9FSENlTEFnNVBrN0d3NmFxZWFKY1RVNFhOSXYzckE5U2hfcGQwVExOcWlkRnptWlhxaDhZWVhmaHBVc2x3dw?oc=5",
           "theme": "monetary",
-          "time": "13h",
-          "publishedAt": "2026-12-03T21:13:16+00:00",
-          "impact": "medium",
-          "source": "The New York Times"
+          "time": "1h",
+          "publishedAt": "2026-12-04T20:06:41+00:00",
+          "impact": "low",
+          "source": "ABC News - Breaking News, Latest News and Videos"
         },
         {
           "title": {
-            "fr": "OECD upgrades UK growth outlook but  says inflation risks remain",
-            "en": "OECD upgrades UK growth outlook but  says inflation risks remain"
+            "fr": "Nvidia shares tumble and US markets slide on ongoing AI concerns",
+            "en": "Nvidia shares tumble and US markets slide on ongoing AI concerns"
           },
-          "url": "https://www.bbc.co.uk/news/articles/ckj05n9p4v3mo?at_medium=RSS&at_campaign=rss",
-          "theme": "monetary",
-          "time": "<1h",
-          "publishedAt": "2026-12-04T10:18:39+00:00",
+          "url": "https://www.bbc.co.uk/news/articles/cqgm340l8x41o?at_medium=RSS&at_campaign=rss",
+          "theme": "tech",
+          "time": "2h",
+          "publishedAt": "2026-12-04T18:33:59+00:00",
           "impact": "medium",
           "source": "BBC"
         },
         {
           "title": {
-            "fr": "Wall St Week Ahead Fed interest rate outlook set to test US stock market's rebound",
-            "en": "Wall St Week Ahead Fed interest rate outlook set to test US stock market's rebound"
+            "fr": "Slower jobs growth won't thwart Fed's rate plans",
+            "en": "Slower jobs growth won't thwart Fed's rate plans"
           },
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOMHNFaXh0S0JlOFJXZkVGbnIxeDd4T2pJMmpocnhjLW9hcU5ELVBrWWtLMV93WlY5TjFITmxHSTh1THdCT0c4anFNUGsxMVBNOFkzaHh3MTdjWGdLcm1hcS11N3Jmb2U3QlBROUQtc2ZkaGtLMGVlWDBwdUsydF92ZTNGbldMeHFhYVdGVjVsSmxxcTNUTUFrSkUxQnRqUGplN3B2Y0xEN1VqaUw1c1ZxNUVhNUZkMDFvU2dwTGpubkkwSE9KaVhSMU5JNA?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9Pb3RET1B6eEFWcHdENFh2YU1RVHRYWVdtT2RiYmNNbnZXcnpEaTNmVVkwb1h2WmpnRFVPNkd0d3JZTHV5MlFBYmtGUW1uUXA1TE9FTEluakJYeGJGMUR0ZGxmNWZMcVR5a0Flb2VwLU5sNmVKWW9paDRGSkhNQQ?oc=5",
           "theme": "monetary",
-          "time": "<1h",
-          "publishedAt": "2026-12-04T10:02:26+00:00",
-          "impact": "medium",
-          "source": "Reuters"
+          "time": "3h",
+          "publishedAt": "2026-12-04T17:23:06+00:00",
+          "impact": "high",
+          "source": "Axios"
         },
         {
           "title": {
-            "fr": "Global economy to add 89 million net new jobs by 2032 — but worker skills gap looms",
-            "en": "Global economy to add 89 million net new jobs by 2032 — but worker skills gap looms"
+            "fr": "Why the Russian exclave of Kaliningrad is back in the spotlight as a NATO flashpoint",
+            "en": "Why the Russian exclave of Kaliningrad is back in the spotlight as a NATO flashpoint"
           },
-          "url": "https://www.cnbc.com/2026/12/03/global-economy-jobs-skills-gap.html",
-          "theme": "monetary",
-          "time": "<1h",
-          "publishedAt": "2026-12-04T09:46:44+00:00",
+          "url": "https://www.cnbc.com/2026/12/04/kaliningrad-russia-nato-burnham-macron-call.html",
+          "theme": "geopolitics",
+          "time": "4h",
+          "publishedAt": "2026-12-04T16:56:13+00:00",
           "impact": "medium",
           "source": "CNBC"
         },
         {
           "title": {
-            "fr": "Trump says Federal Reserve chair Warsh reached out to praise economic growth",
-            "en": "Trump says Federal Reserve chair Warsh reached out to praise economic growth"
+            "fr": "Jobs market hits the brakes with 'shocking' 6,000 drop in November, clouding the picture for the Fed",
+            "en": "Jobs market hits the brakes with 'shocking' 6,000 drop in November, clouding the picture for the Fed"
           },
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQSXBtUmFYaXJEY2xBOWh0cHk5b0JIdEZLLUx4eTIwZUhwNXQ1VDV4VWFRYXRRNGpyd0ozbW94U01yS21ZNVp0S0pwY25waU1xMTFxS3RCNlJwRGd1aGZQdDk5U3A2endJQ3YxVlR2THdLdG14cTNFbXdCTWdxQUVxX0UtYUppdUFvZlJUUXI2MG1RX09DM0V6X2xxaXRqWmUzTVpTb3lnWER0Z9IBrwFBVV95cUxQOFBKY0FvMldDTE42enlPS1RKZkhFajhnbXc3ekxYMGpIdWVYNzA1dW5MeVZ0LThGeDV6SndIZ191cWJnVGdlYjZrb2w3Z0ZaRWs5Ukc0SF9XQVIwWC15N1ZDcERuaUEwVGhMRi13RWFvS041NlpLZnMwY1JVd1ZqYl95SHl6V19IcXRDTHNHYjEzT3BhRUhOR0FETXZmcVRmR2l5eXlYTUtWaHoySzM0?oc=5",
+          "url": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html",
           "theme": "monetary",
-          "time": "2h",
-          "publishedAt": "2026-12-04T07:48:11+00:00",
+          "time": "5h",
+          "publishedAt": "2026-12-04T15:52:20+00:00",
           "impact": "high",
-          "source": "ABC News - Breaking News, Latest News and Videos"
-        },
-        {
-          "title": {
-            "fr": "Should lower interest rates: Trump after Fed Chair Warsh spoke to him about strong U.S. economy",
-            "en": "Should lower interest rates: Trump after Fed Chair Warsh spoke to him about strong U.S. economy"
-          },
-          "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPUFhSVXFOUnphMG5PWDF2aUNoMEI4dzBsOUZzZWJWUVNJRTlEU0dpZ0d2aG9mb0tyOWxVUDg2VDFOTDRfLWJtV0gzQ2VMNEt2VVVLc2drRG1ZVE1vSFN6NEFaQmxOdlpNYlRmdXEyVF95ZTM0Z09sNUZWdnJmSHZyN2VESzBLN0V2dzRSY3lHaWtTU3RRT3hyMWRyVU85OU14YVcxMUZRd2c5eTBKUDBLNTB2VGNvT3RibVV0cnBmbENraXVBanZSbGllaXZSMV9aSkJ3ZVlMVTh0Y0lxZmxpa1ZtZDk4SEcxV3dj0gHyAUFVX3lxTE01cFFhb3JkVjYwb2Z0SnljV29QSG1FRVJGRGVzVTFTdW9RdHlQaGhZbERuUVlRVm8zd1lCZGM4c2Npek0tc2NjbkhMaUZWV3k1MmpScEFTS1pLQlFrSmVXSE02ZnJ6eW9PQXFhLUJoZF9NdEtLZ0hROGpjWVB5ZFE4WjFzNXlEVERBeTVWUzZzWHM1eDYwZ1RUcDB0bTZrOG16dW5lMHlZajV5TUQxc1NhV1ZyNTJxYzdfWGFhT0g0bDY3a081a01VMGtNVlhoZWRxVnU2ZVU2U2YxSXhYOEZxY2YyNkFzZ21DRUZEWlBIYWNB?oc=5",
-          "theme": "monetary",
-          "time": "11h",
-          "publishedAt": "2026-12-03T23:12:02+00:00",
-          "impact": "high",
-          "source": "The Hindu"
+          "source": "CNBC"
         }
       ],
       "headlinesFr": [
         {
           "title": {
-            "fr": "« L’introduction en Bourse d’Anthropic accroît la pression sur son image »",
-            "en": "« L’introduction en Bourse d’Anthropic accroît la pression sur son image »"
+            "fr": "Aux Etats-Unis, le solde migratoire négatif contribue à la baisse du chômage",
+            "en": "Aux Etats-Unis, le solde migratoire négatif contribue à la baisse du chômage"
           },
-          "url": "https://www.lemonde.fr/idees/article/2026/12/03/l-introduction-en-bourse-d-anthropic-accroit-la-pression-sur-son-image_6817909_3232.html",
+          "url": "https://www.lemonde.fr/economie/article/2026/12/04/aux-etats-unis-le-solde-migratoire-negatif-contribue-a-la-baisse-du-chomage_6818296_3234.html",
           "theme": "monetary",
-          "time": "18h",
-          "publishedAt": "2026-12-03T16:00:35+00:00",
-          "impact": "medium",
+          "time": "2h",
+          "publishedAt": "2026-12-04T18:30:17+00:00",
+          "impact": "low",
           "source": "Le Monde"
         },
         {
           "title": {
-            "fr": "L'emploi américain à l'épreuve vendredi, avant une nouvelle hausse des taux de la Fed",
-            "en": "L'emploi américain à l'épreuve vendredi, avant une nouvelle hausse des taux de la Fed"
+            "fr": "Moins d'emplois mais aussi moins de chômage : le nouveau paradoxe des Etats-Unis",
+            "en": "Moins d'emplois mais aussi moins de chômage : le nouveau paradoxe des Etats-Unis"
           },
-          "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPMXNzUzNyTVkyN2t5WUFYazFwSWpFQmxsUzFQcm1BdHR1SDNLWlpXR3JoaWZSRWJsZ1JnZlZEOGVjeVNSWjFmaHZrTS1vblZlTnZZSVFFa0c0RVJnRE1WUW44R3ZDU2pPNk9RdUJhWlNQWDJZRDlhODFKbll4VXczOXNLejVydzMtT2tTd1dCUHJBVms5eDNFQkZmUDA4ZGxIbkthT2kzSUdWRXFqX2RhUVBPcXRvakFMZGVyaW1SdWRjdGN6SWVISzhGcDBrczhsTlVMRnhPcWRXUkpGVFhSX0l3YkdhdjZw?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNYUIxeE16VU41TldoeWU0b3Q1V2g0YnI2VGxqamdma0VLcld0djdaOVpFZ1lUU2VZajlPa1Z0NTNzY1lORHBtLXphZU9UcGpyZEdvc0hFMEl0VzZweWdMbm9VY3dkUkRPMVpMby02SFRETy0zYlY3MEFyNFBfUDNxWjhrTFBhc29hNnE2MVlINzlTbGdXT181NTNXaG9sazE0QjdhRndoNmdiQ3lhR2duMGFaV2U0THBoWWozRlRjTlMtT1c4?oc=5",
           "theme": "monetary",
-          "time": "19h",
-          "publishedAt": "2026-12-03T14:55:34+00:00",
+          "time": "5h",
+          "publishedAt": "2026-12-04T16:13:37+00:00",
           "impact": "medium",
           "source": "Les Echos"
         },
         {
           "title": {
-            "fr": "Comment la ruée vers les data centers expose les banques au risque de sanctions américaines",
-            "en": "Comment la ruée vers les data centers expose les banques au risque de sanctions américaines"
+            "fr": "Les « entreprises de l’arrière » profitent de la montée en cadence de l’industrie de la défense",
+            "en": "Les « entreprises de l’arrière » profitent de la montée en cadence de l’industrie de la défense"
           },
-          "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQMUY3UXNqVkpibHFORTJmS0VuVEs3SjdORXJvajlETEN6SlpjYnhuNWxaX3lBZWNtZk5kNDFiZ2c2X21FZHhzZ1NYbWRYN05kYkprcngtamloU0VKeV9XOGJwWnpVbFVkOHFzX1V4WXliOGpaTWMwT3hjTGFSNjdJcVU4bl9Idjk0YVRQbmw5ZjdOZG9EWkdrT1lPRzkyUkUwOGFTX1R4SWt6QUpfY043UGtyMkZIaVp6UzVFYjRXUWw5TkNHUW1qUERLWVN4R1dRNU1xM2I4ZnJSdkJJci1xT3pUV2pvMnVKSUNYUFl3?oc=5",
+          "url": "https://www.lemonde.fr/economie/article/2026/12/04/les-entreprises-de-l-arriere-profitent-de-la-montee-en-cadence-de-l-industrie-de-la-defense_6818258_3234.html",
+          "theme": "trade",
+          "time": "6h",
+          "publishedAt": "2026-12-04T15:00:05+00:00",
+          "impact": "low",
+          "source": "Le Monde"
+        },
+        {
+          "title": {
+            "fr": "Aéroports, SNCF, énergie : comment la filiale cloud de Thales et IBM sécurisent la maintenance des infrastructures critiques en France",
+            "en": "Aéroports, SNCF, énergie : comment la filiale cloud de Thales et IBM sécurisent la maintenance des infrastructures critiques en France"
+          },
+          "url": "https://www.latribune.fr/article/tech/22195057828641/aeroports-sncf-energie-comment-la-filiale-cloud-de-thales-et-ibm-securisent-la-maintenance-des-infrastructures-critiques-en-france",
+          "theme": "energy",
+          "time": "3h",
+          "publishedAt": "2026-12-04T17:24:27+00:00",
+          "impact": "low",
+          "source": "La Tribune"
+        },
+        {
+          "title": {
+            "fr": "La planète finance bousculée par les cyberattaques dopées à l’IA : « C’est une course contre la montre entre les banques et leurs attaquants »",
+            "en": "La planète finance bousculée par les cyberattaques dopées à l’IA : « C’est une course contre la montre entre les banques et leurs attaquants »"
+          },
+          "url": "https://www.lemonde.fr/economie/article/2026/12/04/la-planete-finance-bousculee-par-les-cyberattaques-dopees-a-l-ia-c-est-une-course-contre-la-montre-entre-les-banques-et-leurs-attaquants_6818252_3234.html",
           "theme": "tech",
-          "time": "1j",
-          "publishedAt": "2026-12-03T10:31:47+00:00",
+          "time": "7h",
+          "publishedAt": "2026-12-04T14:13:21+00:00",
           "impact": "high",
-          "source": "Les Echos"
+          "source": "Le Monde"
+        },
+        {
+          "title": {
+            "fr": "L’allemand Boehringer Ingelheim investit 160 millions dans son usine à Toulouse pour les médicaments vétérinaires",
+            "en": "L’allemand Boehringer Ingelheim investit 160 millions dans son usine à Toulouse pour les médicaments vétérinaires"
+          },
+          "url": "https://www.latribune.fr/article/entreprises-finance/industrie/33610645319652/l-allemand-boehringer-ingelheim-investit-160-millions-dans-son-usine-a-toulouse-pour-les-medicaments-veterinaires",
+          "theme": "trade",
+          "time": "10h",
+          "publishedAt": "2026-12-04T11:04:54+00:00",
+          "impact": "low",
+          "source": "La Tribune"
         },
         {
           "title": {
@@ -948,7 +984,7 @@
           },
           "url": "https://air-cosmos.latribune.fr/article/strategies/28299695778793/otan-pourquoi-lacces-a-la-nspa-reste-un-defi-pour-les-industriels-francais",
           "theme": "geopolitics",
-          "time": "1h",
+          "time": "12h",
           "publishedAt": "2026-12-04T08:59:37+00:00",
           "impact": "medium",
           "source": "La Tribune"
@@ -960,46 +996,10 @@
           },
           "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQNmoyWVI2N3BLSFdqY1RlaEpCR0MzWW1ZRnNvNDJMZWV4OXU5ODBWWDVQWjF4M1pTNUdBYWZUNm1ZVEh5RHBHMEx4MFlsSXhBV21NQUpoNW1WN1pmaVc4TEhPRUpYb3ktU1dqUlUxb0JmVi14QnhQRFVQV2ctTDM2LWpuOWhkeVZDS2lTd3B4OUJCZTdFMEd0dGpTZ1hPaUMzM0VlejN2dHRNQlZaWEotRlFUcE96aFMxTERHZ2RTZFJJd0UwS1VkZG5WV0xhX19MRXl1bGlnQ1ZWZFgxTW5LQXZaN0xXUFhpb01Wc0RkVVlHUdIB8gFBVV95cUxQNmoyWVI2N3BLSFdqY1RlaEpCR0MzWW1ZRnNvNDJMZWV4OXU5ODBWWDVQWjF4M1pTNUdBYWZUNm1ZVEh5RHBHMEx4MFlsSXhBV21NQUpoNW1WN1pmaVc4TEhPRUpYb3ktU1dqUlUxb0JmVi14QnhQRFVQV2ctTDM2LWpuOWhkeVZDS2lTd3B4OUJCZTdFMEd0dGpTZ1hPaUMzM0VlejN2dHRNQlZaWEotRlFUcE96aFMxTERHZ2RTZFJJd0UwS1VkZG5WV0xhX19MRXl1bGlnQ1ZWZFgxTW5LQXZaN0xXUFhpb01Wc0RkVVlHUQ?oc=5",
           "theme": "monetary",
-          "time": "2h",
+          "time": "12h",
           "publishedAt": "2026-12-04T08:22:00+00:00",
           "impact": "high",
           "source": "Boursorama"
-        },
-        {
-          "title": {
-            "fr": "Défense aérienne : le Luxembourg vise le SAMP/T NG pour un contrat record de 3 milliards d'euros",
-            "en": "Défense aérienne : le Luxembourg vise le SAMP/T NG pour un contrat record de 3 milliards d'euros"
-          },
-          "url": "https://www.latribune.fr/article/defense-aerospatiale/defense/1663094691426514/le-luxembourg",
-          "theme": "monetary",
-          "time": "5h",
-          "publishedAt": "2026-12-04T05:00:03+00:00",
-          "impact": "high",
-          "source": "La Tribune"
-        },
-        {
-          "title": {
-            "fr": "La Fed doit trouver un équilibre délicat",
-            "en": "La Fed doit trouver un équilibre délicat"
-          },
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOb3hSWHNmWWJSeVotQ2ZjYkJkN2EwVjZidlk4c1ZFaDFnZHRKdjZsMUt4UDEzOFpxOWtMNWE2OHBfcG9hSlFHOUlxak9RdXRjRGpSdlliQkVxbkZyN292QU9mckI2dXptQmRuemdNMWZRb19mUjBIWjM3clUzVWtMUzdXYmhSVEpkUkM2bXN0TkdfWUVtY2lqZnNhMVY4NTVraFJ6WXh3dHVVWEU2NzM3ODhnb2RuYzBOMDNBOTZQUdIBvwFBVV95cUxOb3hSWHNmWWJSeVotQ2ZjYkJkN2EwVjZidlk4c1ZFaDFnZHRKdjZsMUt4UDEzOFpxOWtMNWE2OHBfcG9hSlFHOUlxak9RdXRjRGpSdlliQkVxbkZyN292QU9mckI2dXptQmRuemdNMWZRb19mUjBIWjM3clUzVWtMUzdXYmhSVEpkUkM2bXN0TkdfWUVtY2lqZnNhMVY4NTVraFJ6WXh3dHVVWEU2NzM3ODhnb2RuYzBOMDNBOTZQUQ?oc=5",
-          "theme": "monetary",
-          "time": "16h",
-          "publishedAt": "2026-12-03T18:05:37+00:00",
-          "impact": "low",
-          "source": "Boursorama"
-        },
-        {
-          "title": {
-            "fr": "Drones, robots, blocs chirurgicaux augmentés... À Bordeaux, la 5G dessine l'hôpital de demain",
-            "en": "Drones, robots, blocs chirurgicaux augmentés... À Bordeaux, la 5G dessine l'hôpital de demain"
-          },
-          "url": "https://www.latribune.fr/article/tech/10443600205881/drones-robots-blocs-chirurgicaux-augmentes-a-bordeaux-la-5g-dessine-lhopital-de-demain",
-          "theme": "tech",
-          "time": "1j",
-          "publishedAt": "2026-12-03T06:55:02+00:00",
-          "impact": "medium",
-          "source": "La Tribune"
         }
       ]
     },
@@ -1049,13 +1049,13 @@
           "manual": false
         },
         "exchange": {
-          "value": 6.659,
+          "value": 6.671,
           "unit": "CNY/USD",
-          "trend": "stable",
-          "period": "2026-12-03",
+          "trend": "up",
+          "period": "2026-12-04",
           "source": "Frankfurter/BCE",
           "manual": false,
-          "periodEn": "2026-12-03"
+          "periodEn": "2026-12-04"
         },
         "stockIndex": {
           "name": "SSE Composite",
@@ -1137,10 +1137,34 @@
         ]
       },
       "summary": {
-        "fr": "L'économie chinoise progresse à un rythme de 4,5 % (2026 cible). L'inflation ressort à 0,7 % (oct. 2026) pour un taux directeur de 3,0 % (déc. 2026). SSE Composite cède 1,34 % sur la séance. Sur les 8 nouvelles retenues aujourd'hui, 4 relèvent du thème « politique monétaire ».",
-        "en": "The Chinese economy is growing at 4.5% (2026 target). Inflation is 0.7% (Oct. 2026) against a policy rate of 3.0% (Dec. 2026). SSE Composite is down 1.34% on the session. Of the 8 stories retained today, 4 fall under monetary policy."
+        "fr": "L'économie chinoise progresse à un rythme de 4,5 % (2026 cible). L'inflation ressort à 0,7 % (oct. 2026) pour un taux directeur de 3,0 % (déc. 2026). SSE Composite cède 1,34 % sur la séance. Sur les 8 nouvelles retenues aujourd'hui, 6 relèvent du thème « politique monétaire ».",
+        "en": "The Chinese economy is growing at 4.5% (2026 target). Inflation is 0.7% (Oct. 2026) against a policy rate of 3.0% (Dec. 2026). SSE Composite is down 1.34% on the session. Of the 8 stories retained today, 6 fall under monetary policy."
       },
       "headlines": [
+        {
+          "title": {
+            "fr": "US economy sheds 6,000 jobs in November, missing expectations",
+            "en": "US economy sheds 6,000 jobs in November, missing expectations"
+          },
+          "url": "https://www.scmp.com/news/world/united-states-canada/article/3376924/us-economy-sheds-6000-jobs-november-missing-expectations",
+          "theme": "monetary",
+          "time": "6h",
+          "publishedAt": "2026-12-04T14:20:47+00:00",
+          "impact": "high",
+          "source": "South China Morning Post"
+        },
+        {
+          "title": {
+            "fr": "In a first, Chinese court cites data sovereignty to block multimillion-dollar US claim",
+            "en": "In a first, Chinese court cites data sovereignty to block multimillion-dollar US claim"
+          },
+          "url": "https://www.scmp.com/economy/china-economy/article/3376873/first-chinese-court-cites-data-sovereignty-block-multimillion-dollar-us-claim",
+          "theme": "monetary",
+          "time": "9h",
+          "publishedAt": "2026-12-04T12:00:14+00:00",
+          "impact": "medium",
+          "source": "South China Morning Post"
+        },
         {
           "title": {
             "fr": "Yuen Kee Food Group drops 5% in early grey market trading ahead of Hong Kong IPO",
@@ -1148,22 +1172,22 @@
           },
           "url": "https://www.scmp.com/business/banking-finance/article/3376863/yuen-kee-food-group-drops-5-early-grey-market-trading-ahead-hong-kong-ipo",
           "theme": "monetary",
-          "time": "1h",
+          "time": "12h",
           "publishedAt": "2026-12-04T08:58:02+00:00",
           "impact": "high",
           "source": "South China Morning Post"
         },
         {
           "title": {
-            "fr": "Chinese EV battery maker Eve Energy to fight Panasonic unit’s US patent claim",
-            "en": "Chinese EV battery maker Eve Energy to fight Panasonic unit’s US patent claim"
+            "fr": "The Yuan’s Borrowing Boom Alone Won’t Make It a Global Currency",
+            "en": "The Yuan’s Borrowing Boom Alone Won’t Make It a Global Currency"
           },
-          "url": "https://www.scmp.com/business/china-evs/article/3376850/chinese-ev-battery-maker-eve-energy-fight-panasonic-units-us-patent-claim",
-          "theme": "tech",
-          "time": "2h",
-          "publishedAt": "2026-12-04T08:00:07+00:00",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxORDI5VlVVdjg4d0JhUXJlSmtEMndJUGh4N0htSFA3aUxMVi11WVJGdDZvekJOWEJmRUNGSTQ4OEhZY1k4OXRmVVZUTXlkWFROZjlCOEhEbm56Tk54VDRzME02QzVtSlgyQlM3UGRaeXBRV0xvZjNwaXRLNUZwQU5pb1BaaElOTnpBY0UwRUktV3VWSFlmS2xqTmxR?oc=5",
+          "theme": "monetary",
+          "time": "5h",
+          "publishedAt": "2026-12-04T15:59:08+00:00",
           "impact": "medium",
-          "source": "South China Morning Post"
+          "source": "The Diplomat – Asia-Pacific Current Affairs Magazine"
         },
         {
           "title": {
@@ -1172,46 +1196,10 @@
           },
           "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPX1R2RUdMM1ZkT19nRWlucnBKZFJfdF83bE5KOEVpSmpFSGl0d3l1aVlCS3kzUmxkeWdDVTllRWJINlg1bU9NRkVJRW04dlVtN0Z4Zm1wVlFvakptTGVjeHVKTlFKbXh4ZGhqZ2lkbjFPTVBIWTBFd0NDbUJQMlVpRnpBQ2M3X3VxYU95ejlfLWpEdkMzUVk2b19YQzlRS2o0R1NDamhycXNkZHdtb2pfTDJnZzE?oc=5",
           "theme": "monetary",
-          "time": "5h",
+          "time": "15h",
           "publishedAt": "2026-12-04T05:37:00+00:00",
           "impact": "medium",
           "source": "Bloomberg"
-        },
-        {
-          "title": {
-            "fr": "OECD lifts global growth forecasts as economy weathers energy shock",
-            "en": "OECD lifts global growth forecasts as economy weathers energy shock"
-          },
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPdkJ6WHByLUdJM0dHYlVOWndCQjdwMFZCelNzVnZjLUx5dmRkNmtrbmZsd210UHNsNFFNd1ctSEYwY3lGbjJfeHl4X0dkeERBTDh6TTBQQ2dsTlBYZDFxODBLRGJBTHhnWUZidVNCdVJ1czFHS2VtemVJQ0tBNjdaYzVMLW1fQk9kOXFhSHBZVWFKZE40Q3JZY3pCVkt6bm1RV2RJZUoweVYzY1BfUTRkX0Rn?oc=5",
-          "theme": "monetary",
-          "time": "<1h",
-          "publishedAt": "2026-12-04T10:15:09+00:00",
-          "impact": "medium",
-          "source": "Reuters"
-        },
-        {
-          "title": {
-            "fr": "Amundi is bullish on China's economy, but wary of its stocks",
-            "en": "Amundi is bullish on China's economy, but wary of its stocks"
-          },
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPTDd3M211Szl5UDhoUkI5MmREZFQ0V1Y5R214MDdzWWhvRHpoNmtWR1NBZmlKU000aHhreHRrUHp2OU1pMGE5dEE2djZVXzNwXy1PSlF5STdkNFUyVC1jSTc2bXU1XzZoUldyZ0tqWk14QklWTWJtc2s5aGFET21wdHJJYzJpYlplQ0ZZajdvLXFPZGU2aFVuc0lnWkJEcUtQdHFF?oc=5",
-          "theme": "monetary",
-          "time": "2h",
-          "publishedAt": "2026-12-04T08:01:48+00:00",
-          "impact": "high",
-          "source": "Reuters"
-        },
-        {
-          "title": {
-            "fr": "Huawei warning missing from Jensen Huang’s Senate remarks, as chip scrutiny grows",
-            "en": "Huawei warning missing from Jensen Huang’s Senate remarks, as chip scrutiny grows"
-          },
-          "url": "https://www.scmp.com/tech/tech-war/article/3376815/huawei-warning-missing-jensen-huangs-senate-remarks-chip-scrutiny-grows",
-          "theme": "tech",
-          "time": "5h",
-          "publishedAt": "2026-12-04T04:49:47+00:00",
-          "impact": "high",
-          "source": "South China Morning Post"
         },
         {
           "title": {
@@ -1220,22 +1208,34 @@
           },
           "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOZkpZbDB3aVRkTzdIeVQzWnZ6SVpLSTVnZDBNcS1VNHVXT1JxX1Q2ZnJ5SHdVbC1QaHpfMlRVVDJGUmtSM1gxRjZwRFlXZnJCYW51MkdicU12Q3ctUVdVWndCWHpOU21DZWlGWUlpZzZHRmZHZ3lDZm5GTjNQSjRoVDhpbHoxT2tUcXVMX3pEQlRJeElIVmZCNGNvR0JLaVc4TjZqZlYzaGlLaks5SnJ0dm1uLUxXVW5GVEdPR3lRcVRhSWhZWmZKbUxjQ25GdFRaN1IzUTFYVFdJVWtXRXc?oc=5",
           "theme": "energy",
-          "time": "10h",
+          "time": "21h",
           "publishedAt": "2026-12-03T23:58:48+00:00",
           "impact": "high",
           "source": "S&P Global"
         },
         {
           "title": {
-            "fr": "'Made in Thailand' but actually made in China: How tariffs have rewired global trade - and the threat to UK industry",
-            "en": "'Made in Thailand' but actually made in China: How tariffs have rewired global trade - and the threat to UK industry"
+            "fr": "Watch Nvidia Faces Bipartisan Scrutiny Over China Chip Exports as Jensen Huang Testifies | Closing Bell",
+            "en": "Watch Nvidia Faces Bipartisan Scrutiny Over China Chip Exports as Jensen Huang Testifies | Closing Bell"
           },
-          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPU0pZYzlXc25QZnhyRm1JQmV4bmRTZHF1U2QtWVFlRVhwQUtsRTRyamxFR3IzWkQ3V0tZa25tdXJyM1AxR0FHUzQwU1hmYl9ZNGYyTmg0bmdZdGptNl90RU8tWENUUnBIZ3VlNC1nLUprQWpTRWhrbWRhdGpfN19McEdwWERpaXgwVGVzal9IN0VLeHlvRzU0VXN6MWZSc2dWOWVmRGZGd0FFa2QxVDFVOXFZdU5idlBUN25XazB5VEE2dGN0MUZ5VXN5T3RmUHcyb25JSHhYT1ptQ2daY2k1RA?oc=5",
-          "theme": "trade",
-          "time": "11h",
-          "publishedAt": "2026-12-03T23:34:23+00:00",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQZmpPVFZibHVoUDFyeGVpUW5EWkFzT2Fua08xZmFNYTF3a2pDUVN3YTFUQWl3R3lZakZvMDBnWEFrcFlucmQ1Q1pKSG9lZ2dUN1U0NnVhaVNTbUdudGxnVS1JVjl1X3FCWFpKcVVwVUVIQUZtQWlqUnc0NkN0M25DTDFXVXFLcW1XVGpIOGdFRDVteEd5NDRlMFp2Vi1TYnRZeHc?oc=5",
+          "theme": "tech",
+          "time": "23h",
+          "publishedAt": "2026-12-03T21:29:55+00:00",
+          "impact": "medium",
+          "source": "Bloomberg"
+        },
+        {
+          "title": {
+            "fr": "Amundi is bullish on China's economy, but wary of its stocks",
+            "en": "Amundi is bullish on China's economy, but wary of its stocks"
+          },
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPTDd3M211Szl5UDhoUkI5MmREZFQ0V1Y5R214MDdzWWhvRHpoNmtWR1NBZmlKU000aHhreHRrUHp2OU1pMGE5dEE2djZVXzNwXy1PSlF5STdkNFUyVC1jSTc2bXU1XzZoUldyZ0tqWk14QklWTWJtc2s5aGFET21wdHJJYzJpYlplQ0ZZajdvLXFPZGU2aFVuc0lnWkJEcUtQdHFF?oc=5",
+          "theme": "monetary",
+          "time": "1j",
+          "publishedAt": "2026-12-03T17:27:00+00:00",
           "impact": "high",
-          "source": "Sky News"
+          "source": "Reuters"
         }
       ],
       "headlinesFr": [
@@ -1246,10 +1246,22 @@
           },
           "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQR2tEZ09mR2tfdzZnbllhVnZVSmFFcUNOOGxCYV9NanJwNWwzV2FhTEZyMUQwU0tNNzdjTEVXUkN2MHpwLVNrRC1aV2Z0RkxGTmJqeXZSTHNMSnhKdEFyclMwR21SekN2czFTZS1sSnBuZDBrMWdpb3ZoQXhSRndTV2FZSm9SRzdlei11cG0wTVBveC1KQnRodDRYSkJzaGp6OExpRnZDUXN5VmtNZDdiVFd1VE4xZDBoM0hxemYxLXZPS0FXOXpuSmdCNWhvLTZUc1ExMGVsWGpqc3kxSmQwcWNla2loTVU0?oc=5",
           "theme": "tech",
-          "time": "1j",
+          "time": "2j",
           "publishedAt": "2026-12-02T14:05:45+00:00",
           "impact": "low",
           "source": "Les Echos"
+        },
+        {
+          "title": {
+            "fr": "Économie mondiale: l'OCDE revoit sa prévision de croissance à la hausse malgré la flambée de l'énergie",
+            "en": "Économie mondiale: l'OCDE revoit sa prévision de croissance à la hausse malgré la flambée de l'énergie"
+          },
+          "url": "https://www.rfi.fr/fr/%C3%A9conomie/20261204-%C3%A9conomie-mondiale-l-ocde-revoit-sa-pr%C3%A9vision-de-croissance-%C3%A0-la-hausse-malgr%C3%A9-la-flamb%C3%A9e-de-l-%C3%A9nergie",
+          "theme": "monetary",
+          "time": "6h",
+          "publishedAt": "2026-12-04T15:12:27+00:00",
+          "impact": "medium",
+          "source": "RFI"
         },
         {
           "title": {
@@ -1258,10 +1270,22 @@
           },
           "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPaWhnUXl6QjY2dGhTSWlkR1MwOUlNcTZuWmowRFBYVFpsM3VQSWZvUkhEdjFtc1lFTklDTWJyN05CZ2JqVmttcEo5NGxUSWltRjkwdkp6UFZVNF9qdXRUeFNHczBqZEZ5UGM3OGRRUF9VQy1rRF9raGZZcUdFN2dzSDhabEpkcGtfRHgtUXpfOUJIZG9WNEdLVnViYw?oc=5",
           "theme": "tech",
-          "time": "1h",
+          "time": "12h",
           "publishedAt": "2026-12-04T08:52:48+00:00",
           "impact": "medium",
           "source": "Le Journal de Montréal"
+        },
+        {
+          "title": {
+            "fr": "Flotte fantôme russe: les alliés de Kiev veulent élargir les sanctions contre Moscou",
+            "en": "Flotte fantôme russe: les alliés de Kiev veulent élargir les sanctions contre Moscou"
+          },
+          "url": "https://www.rfi.fr/fr/%C3%A9conomie/20261204-face-%C3%A0-la-flotte-fant%C3%B4me-russe-une-quarantaine-de-pays-se-r%C3%A9unissent-%C3%A0-paris",
+          "theme": "geopolitics",
+          "time": "12h",
+          "publishedAt": "2026-12-04T08:33:28+00:00",
+          "impact": "high",
+          "source": "RFI"
         },
         {
           "title": {
@@ -1270,7 +1294,7 @@
           },
           "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxPRmU2YWxUQk9oLXBtSkl4OFpqd0psNXp0VzRFS0RFS3RMSElid1VWZU0tb0YzR0xWUmpIdm1XRDlYWW5qdmcxMzExbTZ4NUJFczZWMktXdFMwQzVCdVB4X25SRGJjWUlxYlJxTUtSVm5neTBuVXlpYWNMQmxzNXRHVFZ5R2o5Z2VjQXZmVnZ2LU9UT0JPOWhqSUo2b2MzOHdLZ29oRUhZMnVGMk1sMFJQWlVPUGc5cks4QjVqZVc3aGRHblZqS0RTZ3pDdVBMNmhBdXRIN0hvWXlFMHRIcWVKWTMwZEQtVUlzLXJ0NXdCR1lJZzVmWHF5bWY4MWFKWWZSVi01WU1FaXF0VlpGRkhsX25EbHhwUdIBlgJBVV95cUxPRmU2YWxUQk9oLXBtSkl4OFpqd0psNXp0VzRFS0RFS3RMSElid1VWZU0tb0YzR0xWUmpIdm1XRDlYWW5qdmcxMzExbTZ4NUJFczZWMktXdFMwQzVCdVB4X25SRGJjWUlxYlJxTUtSVm5neTBuVXlpYWNMQmxzNXRHVFZ5R2o5Z2VjQXZmVnZ2LU9UT0JPOWhqSUo2b2MzOHdLZ29oRUhZMnVGMk1sMFJQWlVPUGc5cks4QjVqZVc3aGRHblZqS0RTZ3pDdVBMNmhBdXRIN0hvWXlFMHRIcWVKWTMwZEQtVUlzLXJ0NXdCR1lJZzVmWHF5bWY4MWFKWWZSVi01WU1FaXF0VlpGRkhsX25EbHhwUQ?oc=5",
           "theme": "monetary",
-          "time": "2h",
+          "time": "13h",
           "publishedAt": "2026-12-04T08:02:22+00:00",
           "impact": "medium",
           "source": "Boursorama"
@@ -1282,33 +1306,9 @@
           },
           "url": "https://www.rfi.fr/fr/podcasts/afrique-%C3%A9conomie/20261203-l-intelligence-artificielle-au-secours-des-petites-et-moyennes-entreprises-africaines",
           "theme": "tech",
-          "time": "11h",
+          "time": "22h",
           "publishedAt": "2026-12-03T23:00:43+00:00",
           "impact": "low",
-          "source": "RFI"
-        },
-        {
-          "title": {
-            "fr": "L’industrie des puces électroniques serait-elle plus importante que celle du pétrole?",
-            "en": "L’industrie des puces électroniques serait-elle plus importante que celle du pétrole?"
-          },
-          "url": "https://www.rfi.fr/fr/podcasts/aujourd-hui-l-%C3%A9conomie/20261203-l-industrie-des-puces-%C3%A9lectroniques-serait-elle-plus-importante-que-celle-du-p%C3%A9trole",
-          "theme": "tech",
-          "time": "1j",
-          "publishedAt": "2026-12-03T06:57:15+00:00",
-          "impact": "medium",
-          "source": "RFI"
-        },
-        {
-          "title": {
-            "fr": "Transport de pétrole brut: les navires d'occasion ont la cote",
-            "en": "Transport de pétrole brut: les navires d'occasion ont la cote"
-          },
-          "url": "https://www.rfi.fr/fr/podcasts/chronique-des-mati%C3%A8res-premi%C3%A8res/20261203-transport-de-p%C3%A9trole-brut-les-navires-d-occasion-ont-la-cote",
-          "theme": "energy",
-          "time": "1j",
-          "publishedAt": "2026-12-03T06:05:27+00:00",
-          "impact": "medium",
           "source": "RFI"
         },
         {
@@ -1322,18 +1322,6 @@
           "publishedAt": "2026-12-01T23:03:00+00:00",
           "impact": "high",
           "source": "France 24"
-        },
-        {
-          "title": {
-            "fr": "La Chine va contrôler les exportations de certains robots",
-            "en": "La Chine va contrôler les exportations de certains robots"
-          },
-          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOal9PblFOYWJ3X214NWc4R2FOMm1oYWkxY3A1TEFsMVcwLV9iOFRtcklPcDlBaGp5S0szamtRSTRjZzFHVUwzeHpjc2JpTFFMQUlRRFZvWVBCWUNDZEJibEl0b2d1bWNuMGdJcVM5Z1hfVFg3ZmRtZkFfMmE3TVl0M3lRNzNRbkdXUlFmVUIyU2U4ODBxeWdReHplSmFkX0RWTnc?oc=5",
-          "theme": "trade",
-          "time": "3j",
-          "publishedAt": "2026-12-01T08:00:33+00:00",
-          "impact": "low",
-          "source": "L'Agefi"
         }
       ]
     },
@@ -1383,13 +1371,13 @@
           "manual": false
         },
         "exchange": {
-          "value": 92.97,
+          "value": 92.98,
           "unit": "INR/USD",
-          "trend": "stable",
-          "period": "2026-12-03",
+          "trend": "up",
+          "period": "2026-12-04",
           "source": "Frankfurter/BCE",
           "manual": false,
-          "periodEn": "2026-12-03"
+          "periodEn": "2026-12-04"
         },
         "stockIndex": {
           "name": "SENSEX",
@@ -1471,10 +1459,22 @@
         ]
       },
       "summary": {
-        "fr": "L'économie indienne progresse à un rythme de 7,5 % (FY26F). L'inflation ressort à 6,1 % (oct. 2026) pour un taux directeur de 5,5 % (oct. 2026). SENSEX gagne 0,2 % sur la séance. Sur les 8 nouvelles retenues aujourd'hui, 6 relèvent du thème « politique monétaire ».",
-        "en": "The Indian economy is growing at 7.5% (FY26F). Inflation is 6.1% (Oct. 2026) against a policy rate of 5.5% (Oct. 2026). SENSEX is up 0.2% on the session. Of the 8 stories retained today, 6 fall under monetary policy."
+        "fr": "L'économie indienne progresse à un rythme de 7,5 % (FY26F). L'inflation ressort à 6,1 % (oct. 2026) pour un taux directeur de 5,5 % (oct. 2026). SENSEX gagne 0,2 % sur la séance. Sur les 8 nouvelles retenues aujourd'hui, 7 relèvent du thème « politique monétaire ».",
+        "en": "The Indian economy is growing at 7.5% (FY26F). Inflation is 6.1% (Oct. 2026) against a policy rate of 5.5% (Oct. 2026). SENSEX is up 0.2% on the session. Of the 8 stories retained today, 7 fall under monetary policy."
       },
       "headlines": [
+        {
+          "title": {
+            "fr": "RBI’s Half-Point Rate Shock Signals More Tightening Ahead",
+            "en": "RBI’s Half-Point Rate Shock Signals More Tightening Ahead"
+          },
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQMDA0YnRNN0l6bUxUWFlHbEZFREhTNGRMLUVzdmpRUDREemRYay16MEotZ3p0dEREMXgyU0VnN1FDT3hCX3ZISlVSczhwMDVQQUl2M0RVXzlsYnlSeG56eEJUVk5jNUxFZC1DdExKVWt0ZzM1T2YtNlFtc1NSazgtY3pGbjREZ2FzOTQxTFVrT0p5dXFaUE90TXFNZnllRGRIMUpnTjdLTkN4YUZPeC1XOA?oc=5",
+          "theme": "monetary",
+          "time": "2h",
+          "publishedAt": "2026-12-04T18:58:03+00:00",
+          "impact": "low",
+          "source": "Bloomberg"
+        },
         {
           "title": {
             "fr": "India’s RBI Delivers Bigger-Than-Forecast Half-Point Hike",
@@ -1482,97 +1482,97 @@
           },
           "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQZS05N0Z1VUxhSXVqMFRVczZLRHpVRUFEM0U2eGJfYVI0bnZpeHpvdGFsZmV4NkRCQ010WG1YY2pJdnFCSjlxV3hOcEVWNnVNQjVyNnZ5dzdqR3VNeURlcV9JVHhoZ3E5S3NpQ29mNnJMekFCeUxOenh0OWVadTBrSXc3eFlOY0VZQnFhMVAweENFWXctTXJ1aFFfdnpDXzdZZ2ZLMHNWOWpTRTVl?oc=5",
           "theme": "monetary",
-          "time": "<1h",
+          "time": "11h",
           "publishedAt": "2026-12-04T10:09:08+00:00",
           "impact": "medium",
           "source": "Bloomberg"
         },
         {
           "title": {
-            "fr": "Why Trump’s tariff ‘pressure tactic’ offers India slim gains at steep cost",
-            "en": "Why Trump’s tariff ‘pressure tactic’ offers India slim gains at steep cost"
+            "fr": "India’s RBI Set for a Second Consecutive Interest-Rate Hike",
+            "en": "India’s RBI Set for a Second Consecutive Interest-Rate Hike"
           },
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQRGJFOEU2ZUgxcEtnbjdFWXNPLVJ4ZFlwdEVFeFBHY1BWWEdaRjI3NHNWNURDLThhRVFHT1JOZzE5Um84eGNfODRzZXZvVkNMUHVpVUo5dXYwV2U1TEFSeWtsM1VGRGVZUTZ2SXQzSnI5WEY5QkRBb09tYlNYZUI0OEloOUxSWm1EOVp0Qko2WG03SUZuSFF6SGs4QlplRkFJaXFWQWtfVE1tcVBGVG5PUWhnNVlTNm5yMlY1dkZ5SE8zdXU4WEhwWm1pWUFmWFpa0gHQAUFVX3lxTE1fT05BTG44UmJkOGNIMGZwb0g5TTlKNUl0cnpSeUVxVTk4Zk9Nck9OSlBmbW92SjNDZjk4Zl9hQ3owMVpDS29naDlQb1RTYk9vWTZXaFRoS1F5YTZ4M2UzV21fRHRmRUcySDNiUkh6NjYybTE1dXotaS1UMGp4OVZvQm05RWtjcVVfVHF3MzB4MkxJVFNoTDBBWmhreXpxRDJZY0F5OEdTX3JfaGtRTlJOczZxVVBIUlBRb0djT25UY3E5d3BpWVdIWEZRbVFwX3c?oc=5",
-          "theme": "trade",
-          "time": "<1h",
-          "publishedAt": "2026-12-04T09:46:32+00:00",
-          "impact": "high",
-          "source": "South China Morning Post"
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPM3psNlVCcjNsckNVSWtXdTZvcHJHOVg5dVU5S1REV2tGSDFSTXNqcGZlWmYtU3JfSldsYS1DTGFfTlZjMzQ1QWxyX1NzckRGWENBZmFjQkFRV1plWkhyNGZUby1mWU5pa2FMUXUtMjdWblpBemlOZFRNMDJWa09qSW9Bb2tSLTIxLS1kNXRoMTJ1NmhYQU95eXJacVo3OUpleHJBTFN4QTB2dTFzd3Y4?oc=5",
+          "theme": "monetary",
+          "time": "1j",
+          "publishedAt": "2026-12-03T11:42:48+00:00",
+          "impact": "medium",
+          "source": "Bloomberg"
         },
         {
           "title": {
-            "fr": "India Central Bank’s Jumbo Rate Hike Means It’s Serious About Inflation",
-            "en": "India Central Bank’s Jumbo Rate Hike Means It’s Serious About Inflation"
+            "fr": "Oracle's five-year CDS widens to new peak, bond yield hits record high",
+            "en": "Oracle's five-year CDS widens to new peak, bond yield hits record high"
           },
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNU2NkM1JYaHpQRjJXbF9qLWxEaFJTSDM3a2N5Qng5SU5EUk1Xc3B0RnFmZXFGN1d0MEo1NVpHX3pxbEtZT2NPRXhUWlM5MXZqVE5XWTlPdHBzVGNZODNyNkRlQXd6QWxYN2tyOThMMUthMFhHSXA1NUdpbk53Sjc2RWRxRVMwS3lmTHpqWDRCZ3M3ZjRVbDE5WXlEVGJHQzBhZWs2N2Y3MjFiZw?oc=5",
-          "theme": "monetary",
-          "time": "2h",
-          "publishedAt": "2026-12-04T08:43:00+00:00",
-          "impact": "high",
-          "source": "WSJ"
-        },
-        {
-          "title": {
-            "fr": "Outsized RBI rate hike helps Indian rupee hold ground in face of firmer dollar",
-            "en": "Outsized RBI rate hike helps Indian rupee hold ground in face of firmer dollar"
-          },
-          "url": "https://economictimes.indiatimes.com/markets/forex/forex-news/outsized-rbi-rate-hike-helps-indian-rupee-hold-ground-in-face-of-firmer-dollar/articleshow/136449679.cms",
+          "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/oracles-five-year-cds-widens-to-new-peak-bond-yield-hits-record-high/articleshow/136465251.cms",
           "theme": "monetary",
           "time": "<1h",
-          "publishedAt": "2026-12-04T10:31:45+00:00",
+          "publishedAt": "2026-12-04T20:23:42+00:00",
           "impact": "high",
           "source": "Economic Times"
         },
         {
           "title": {
-            "fr": "EXCLUSIVE: Pernod accuses India of breaching UK trade pact as Britain criticises Scotch tariffs",
-            "en": "EXCLUSIVE: Pernod accuses India of breaching UK trade pact as Britain criticises Scotch tariffs"
+            "fr": "PM Modi to visit Canada on December 11-12 to seal trade deal",
+            "en": "PM Modi to visit Canada on December 11-12 to seal trade deal"
           },
-          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPNm1xT0tkeTZQOTlDRWhJcVFQbUV0dl9sN0luODlielJya0V6UlBhODZSbVdWdTczTzJrMXFWSVgtSzZsTkRhUF9uQWZzU2lGQ0w3OGVqZUI5TUhFWmNpUkJadEJMTERTdXJSZjRkSkhfNEtiblU2NVUzWUp0bnJWRDFrUHFadmVscVpFMmxyWkpQYkRQcU1nTWUtTmJmNnc2S2JXOGdITmFfZGRrUjdwSFRLeXk0eFdTNUd0dkpCS2ZFSWRH?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOVWViRFR0T0lYd09VSFJnUndHWGJjUW9qRm1wQkYwQkpMZzM1dDc2cmtpTUxMN0NEOHdUMjQzNHUwdjBwZmt0ZjZwSUR4S0RQc3hiTlpSWlI0dU8xWnF3V2luSkdJQXRINy1aRHNDamhUYktYVEN4S3BHSnJIMnJaZVY2cTVaQ0ItZnRsNW55Z2d1UFQ0aHg3c1NCOS1lOXBqRGpGSnhMdi1lUHlxZGRvMUd2R1hSN1VYNlZz0gHCAUFVX3lxTE9zVW9uYXZLaTFHdUtzdDRpRThuUG9LNjRkUF9EQ01KMVRwV3NsRVRFSXg2bUNlMFNFSHZDZ3pUR1JtcDR0cFdpWjY5ZlphOXV4bFpYTDQ2T2pTUU1renBfUW1SNlJ5TVR1VTZYUk1vYzllYVpSMEdSblZ5RzVSQktzNHpwWWpKN3pLWWFpODEzNzNEemEyQXRGRzJNa1J1Y0IxSV95UXFvVkhSVGVaRWlGWk9YREhVd2RRbzBXNEVkVEh3?oc=5",
           "theme": "trade",
-          "time": "<1h",
-          "publishedAt": "2026-12-04T10:02:10+00:00",
+          "time": "2h",
+          "publishedAt": "2026-12-04T18:31:42+00:00",
+          "impact": "medium",
+          "source": "The Hindu"
+        },
+        {
+          "title": {
+            "fr": "Sending money abroad from India? New RBI rules require banks to disclose forex charges, documents and timelines",
+            "en": "Sending money abroad from India? New RBI rules require banks to disclose forex charges, documents and timelines"
+          },
+          "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNbzhFNHhNNlk2V090cGdSaEJ1QVoyLWRNZmpaYnBpMFY4SlMtTll3czNQTEFaUXBJMnlSV3BsdVJtNnUtcFlsUTM4WFlkdTlRb01KVFhINVJic3c2VS12LWFkbDVIdnpSbmFhRVVLT3dkQ0tFejh5NXdmclhiSVZ1SzFrNExxWkpLRWR2VU5UV0R0TExya21yYVdVd1RHNEpaV2xHOU14ZHhOS3BUaWVhdU83VlR0YUxrYWRLVVNuRG1GcXZsSlZyWG43RTBEWDFBV1FMUWNwMjhoejNxVG9obE5pZzhNOXZHVklmQWpWUW9jT3lOWk91MG5vTnp0aHJpM1Z3NHZJUm_SAY4CQVVfeXFMTVk1YmdubDZpWEhpbzF5eFo3eGRwSUJremE0M1RyaWpIenJyRUtVVnVJMTlydFNReVRxOXpSUkhuNExKX1VjVV9VSklYa05jTnBFRFV2b2pxN2l3anVCMlJZbnBjaGpZTXRIVXBQelVST3JZMVpXbEpoT2lJODBrU0M3V3hlYklqZTdZcWNvU1NSZlFNRzNaVFd5RHVVcHlTV0lKRXI1cHJGRF93TERWeUdsaTExMnlxcmw1QU54VXVmNTh2Ry12TGdrT3o2YTNsU2NDQXdwVTlaMlBtN2FOdlBsTUtoTzBkSzN2aVVybHdSMWRIdjFHU0N1NUFpVXd5ZHYwTG5MbXpSRTlGMzhB?oc=5",
+          "theme": "monetary",
+          "time": "4h",
+          "publishedAt": "2026-12-04T17:03:36+00:00",
           "impact": "high",
+          "source": "Mint"
+        },
+        {
+          "title": {
+            "fr": "India lenders may get deposit relief as RBI allows general-purpose bonds",
+            "en": "India lenders may get deposit relief as RBI allows general-purpose bonds"
+          },
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQQS05WE1JeXVlakZ3TUdpdnNmTkdXUE0tTUxQNldJdDVhVkpkTkl0cEVhWlo4SVRublllNEJnbUU2Mk5WYUxFZUY0MUZDMXQwcVRIZGlIYWNIcWdOTXNyc2J3dG8zc0lvbl9YeGNXLU9UU2FhUEpBR2REY0xWWjdMT0dWUURkOHd6QWtjRFNKYVRzVHF3VzVHc21lSEljX2hwYXZ6LTRzNTBYbnJBWFBkeEtfc2psQnkyTU1UNWFDNA?oc=5",
+          "theme": "monetary",
+          "time": "4h",
+          "publishedAt": "2026-12-04T16:50:33+00:00",
+          "impact": "medium",
           "source": "Reuters"
         },
         {
           "title": {
-            "fr": "High yields to lure investors back to India's long bonds, state debt",
-            "en": "High yields to lure investors back to India's long bonds, state debt"
+            "fr": "Walmart-backed Flipkart seeks RBI nod to transfer lending unit to PhonePe, sources say",
+            "en": "Walmart-backed Flipkart seeks RBI nod to transfer lending unit to PhonePe, sources say"
           },
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQMXlfTWo5RTdvaGtnTVJOS3R3amtnRnNpeGJNaEpSMHZRUExUMG9UNHphMXYtOFNEOEU3bFBDZkk3VmNQWGNvVUxNeXpjalBLZW0zVXR3SkJQMTlsMzlOU196Skh0Ny1vQkVmb21CVmFjTGdwd1JkSnQ4YUhlcEVwR0JVYXQtMkhFbnBGbUZYdnA2ajY5QjIyQ1RGQzktUHZwQUQ4aEZQLVlPMk5F?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNTXF5TzBsME1GcnVuSDNXOHlCcDRBV3VYZmJNNGUwOFBMMmRlVVVaRmJFRXpaVjNUNHg3YmthbjdpNWJ5R1VfdGpZaGhoRXc1UllPaVhNRWlIZjNfUGM5Ui1TSmlhbHVXTXlKV1V3MVRuc2RUVGZ5MHhVcy1GcE5oeXdUa2otS01JbVktSTNFTUZHUHI5NU1keVJGMjgxUDFoYV91S3VrZW1ibDBMSG1ZUjlPWUN3VmtzcTFLSE1NMlA1Wl8za2c?oc=5",
           "theme": "monetary",
-          "time": "<1h",
-          "publishedAt": "2026-12-04T09:51:22+00:00",
+          "time": "5h",
+          "publishedAt": "2026-12-04T16:03:49+00:00",
           "impact": "low",
           "source": "Reuters"
-        },
-        {
-          "title": {
-            "fr": "Rupee gets immediate lift from RBI's rate surprise, traders look beyond initial reaction",
-            "en": "Rupee gets immediate lift from RBI's rate surprise, traders look beyond initial reaction"
-          },
-          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxON1pCVVN1Rm1pZG9KaVRKODM5UzN6Ti13Wmppdldtd010blRQQTlWMURGTEFoVzhrXzNYNGNDUm03SlB5VUNUT2Qtb1k2aG5TQlk1OWJZUUthd2FpbnVuQzRmM0FUUVdEZWJPdEZoSFNEN3FIaW1qTHRTOGZET1MtanhPOS1CbzJNSmFHblpqenBKQkFhMkk2YW9IVnFxcUJTM0JaenpKTncwdUU0Z3BFcGNMTTRXa2JVRGc?oc=5",
-          "theme": "monetary",
-          "time": "<1h",
-          "publishedAt": "2026-12-04T09:50:26+00:00",
-          "impact": "medium",
-          "source": "Reuters"
-        },
-        {
-          "title": {
-            "fr": "RBI raises repo rate to 6%: Farms, factories and a world full of risks",
-            "en": "RBI raises repo rate to 6%: Farms, factories and a world full of risks"
-          },
-          "url": "https://economictimes.indiatimes.com/news/economy/policy/rbi-raises-repo-rate-to-6-farms-factories-and-a-world-full-of-risks/videoshow/136445264.cms",
-          "theme": "monetary",
-          "time": "2h",
-          "publishedAt": "2026-12-04T07:48:03+00:00",
-          "impact": "medium",
-          "source": "Economic Times"
         }
       ],
       "headlinesFr": [
+        {
+          "title": {
+            "fr": "EN EXCLUSIVITÉ-Pernod accuse l'Inde d'avoir enfreint l'accord commercial avec le Royaume-Uni, tandis que ce de",
+            "en": "EN EXCLUSIVITÉ-Pernod accuse l'Inde d'avoir enfreint l'accord commercial avec le Royaume-Uni, tandis que ce de"
+          },
+          "url": "https://news.google.com/rss/articles/CBMi6AJBVV95cUxPNm92bDB1c0JnaUhMZXktcnVZcjc5UW5kampkdWlXUXRqeGNoUi02ZkdzNW5aVng1NkdoY1ZhV3RGd09oVV93aGJqUTBtQ1d6WjdqY1VQOWlSVmdkRnVpNmxmb01aU1JJMTlYVEkyNXprNE5UWmZTWnAxMWFYZ0pnMUFmOXhiV2RVSlFNRVZjUkpzSzBRd0d6Ym5qTGxPbVNVZ0F1MjQyb2RYX3N2dzRzbzF0Xy16YXdRMnJfME9teExQV2xjZHBOcExiWldPQ0p3VkJtRmRsY25hOHRuZVoyN1RjNXkzWDBNd0xSOFlZZS1ubEk0WU5mOXVXU25vc3hDa2FtNGtmTUlVNXJLTjJhUnIzQWZONzl5X09RdGNIdmhaYXhrbW5sUWJOb2E1dVFGVjNlMEpMYWJGRW5KeEE0RnpEdWoyX3hvZ1p2em1nbzlGdVZrQ0otaFcxUmc2LXkxZUdkM1IzVHbSAegCQVVfeXFMTzZvdmwwdXNCZ2lITGV5LXJ1WXI3OVFuZGpqZHVpV1F0anhjaFItNmZHczVuWlZ4NTZHaGNWYVd0RndPaFVfd2hialEwbUNXelo3amNVUDlpUlZnZEZ1aTZsZm9NWlNSSTE5WFRJMjV6azROVFpmU1pwMTFhWGdKZzFBZjl4YldkVUpRTUVWY1JKc0swUXdHemJuakxsT21TVWdBdTI0Mm9kWF9zdnc0c28xdF8temF3UTJyXzBPbXhMUFdsY2RwTnBMYlpXT0NKd1ZCbUZkbGNuYTh0bmVaMjdUYzV5M1gwTXdMUjhZWWUtbmxJNFlOZjl1V1Nub3N4Q2thbTRrZk1JVTVyS04yYVJyM0FmTjc5eV9PUXRjSHZoWmF4a21ubFFiTm9hNXVRRlYzZTBKTGFiRkVuSnhBNEZ6RHVqMl94b2dadnptZ285RnVWa0NKLWhXMVJnNi15MWVHZDNSM1R2?oc=5",
+          "theme": "trade",
+          "time": "11h",
+          "publishedAt": "2026-12-04T09:53:53+00:00",
+          "impact": "medium",
+          "source": "Boursorama"
+        },
         {
           "title": {
             "fr": "Inde : la Banque centrale relève son taux directeur à 6 % pour contenir l'inflation",
@@ -1580,7 +1580,7 @@
           },
           "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPX09BY1h4ejAwWHNXd2JOVFBVWk85dHl2WmVDMzVacFAzdDVoQkl3YUFETVhvOF83WEYyZm1kRF83ZFBzM3kyMjVFUTVObkQ1TlNLWkFLejFhNDBEMVUtWVZISTVqLWVYU0ZtMU9MLXpuekRQbTZVVEpQRzNOdEo4QWpqT1ZSRHo1Tmc5ZnpsZ3dwN21WZmQwbnlTX19TQzFhT2UweGc3dnE4cHlFVlQxVklzZXR5MGRham1sM2I0a0R0cmM3RXNxVldWVnl6cWJlXzBuT1ZqbXVfYk1VdFlVSWFRZUE5OWowY3NZUTJZVmlCOHo4dU5zeWl0YUFCNmF6YmJDWGdn0gGGAkFVX3lxTE9fT0FjWHh6MDBYc1d3Yk5UUFVaTzl0eXZaZUMzNVpwUDN0NWhCSXdhQURNWG84XzdYRjJmbWREXzdkUHMzeTIyNUVRNU5uRDVOU0taQUt6MWE0MEQxVS1ZVkhJNWotZVhTRm0xT0wtem56RFBtNlVUSlBHM050SjhBampPVlJEejVOZzlmemxnd3A3bVZmZDBueVNfX1NDMWFPZTB4Zzd2cThweUVWVDFWSXNldHkwZGFqbWwzYjRrRHRyYzdFc3FWV1ZWeXpxYmVfMG5PVmptdV9iTVV0WVVJYVFlQTk5ajBjc1lRMllWaUI4ejh1TnN5aXRhQUI2YXpiYkNYZ2c?oc=5",
           "theme": "monetary",
-          "time": "3h",
+          "time": "14h",
           "publishedAt": "2026-12-04T07:07:26+00:00",
           "impact": "high",
           "source": "Boursorama"
@@ -1594,30 +1594,6 @@
           "theme": "trade",
           "time": "2j",
           "publishedAt": "2026-12-02T10:42:54+00:00",
-          "impact": "high",
-          "source": "Boursorama"
-        },
-        {
-          "title": {
-            "fr": "Droits de douane américains : Pékin et Bruxelles rejettent le grief de surcapacité, Hanoï et New Delhi misent sur un accord",
-            "en": "Droits de douane américains : Pékin et Bruxelles rejettent le grief de surcapacité, Hanoï et New Delhi misent sur un accord"
-          },
-          "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOU3lleXVlLTlTNVlZbDdHWXUwUGNMZEx3MHc5OGtxdzZ5SE9abnc3MDVUX0V4ejlLcFhPTEhQNU9HQ2tTcUFVV1BjYUl5MExic0p2WndEWEVGWDF1bWZjaWRXb0FGRFJBTlE5NUxqa3h5anlmZ3J0elIyUUFVSjNoYjZPcFQ5YzJLRnRjS2hWcDdoOU5rRkZrUDRTdjdEZU0yNnd4X2FvUllmNVJuMHMtLWhkNjFxZ0dzc3ZHbW1rWWZQaVRhTmZFZnZKd0QwMGh6TW41eFRfYUV1Z0E5eGhYZDd1ZWowaGo4cm9hck1B?oc=5",
-          "theme": "trade",
-          "time": "6j",
-          "publishedAt": "2026-11-27T20:29:38+00:00",
-          "impact": "high",
-          "source": "Challenges TN"
-        },
-        {
-          "title": {
-            "fr": "Guerre commerciale : malgré la menace de nouveaux droits de douane américains, l'Inde et les Etats-Unis proche",
-            "en": "Guerre commerciale : malgré la menace de nouveaux droits de douane américains, l'Inde et les Etats-Unis proche"
-          },
-          "url": "https://news.google.com/rss/articles/CBMitwJBVV95cUxPN290QTcxcWszcXRIbWFhMERQZEUtXzNkV1R2RkNkcV9RMXVEZjFEdHRLeDJoVWM1MFY0M3o5cU43TGRPaUJoaFJ4RFUzSG9mVTFkV29hRU9LMWF5Vy0zSHcxejV2YTg1NGJJVHRaREFBeVJxQXFMckJDZXc0RVhsVFBtTm1NSmFmWGJsV1RqdGs4THdMaHZMcWIxbUFJRHhCQ0xhZGg0MWtBSXctajlXMEFsNVB4bVJodktEUllqNVZkZkJYVXVSbXBlNnZkVEFpSEZwcFFxSmY5RlY0dGdLaEdsa1J6V3M1UHNkaWt4dFhsN2F0VkpUYWpPaHhTWDZONkFSRUd4VnZJODVSMnE3RXo4Y1lqLWxXaGIxWlhPWC04Um9IdUc1OU9naUl3alF5ZXcxRGlSSdIBvAJBVV95cUxNLVlsdHpfb2ctX0NoNmExQnRKOGVIQVBKWGtGNnJJQ21sMW5jbXc2X3U2TTVud1FwaDhpbS11WXBMWTlnYVFUcW1iVmE3TkNyVkhmcG4yek1Md3FUZHlBZmY5N0R4Y0VuNGtRX3pnQTgzSDEyelA2YkYxaF9lcHhnSmVIRkpUMWRoaHlDeHhadWcwX25ORVctd0FRLUFFcklTX3FSU3l1Z0VIQllvMFVrekZwN1NDYlZjT1dqbEl3cmtNRUdjZmtqT0VVQmZwTURHLTlQUUlvV1NEVmJtaGNLMmF4NFY4ZnJ0YnlLWlExaERwV1NBaFU4VVIwaTNDeXdNRVU1Q1l2WFRWdF9KNExscTFnYzRjVjB0NjBTamtSRkd0YWJZYnJWUWUwUERaX2NHd3hoRUpQaGtXX2FR?oc=5",
-          "theme": "trade",
-          "time": "6j",
-          "publishedAt": "2026-11-27T10:57:14+00:00",
           "impact": "high",
           "source": "Boursorama"
         }
@@ -1675,9 +1651,9 @@
         },
         "stockIndex": {
           "name": "MSCI World",
-          "value": 153,
-          "trend": "up",
-          "change": 0.16,
+          "value": 151,
+          "trend": "down",
+          "change": -1.28,
           "period": "2026-12-04",
           "periodEn": "2026-12-04"
         }
@@ -1696,7 +1672,7 @@
           90.49,
           103.53,
           117.64,
-          90.73
+          91.63
         ],
         "labels": [
           {
@@ -1738,108 +1714,168 @@
         ]
       },
       "summary": {
-        "fr": "L'économie mondiale progresse à un rythme de 3,0 % (2026F). L'inflation ressort à 4,7 % (2026F). MSCI World gagne 0,16 % sur la séance. Sur les 8 nouvelles retenues aujourd'hui, 3 relèvent du thème « politique monétaire ».",
-        "en": "The global economy is growing at 3.0% (2026F). Inflation is 4.7% (2026F). MSCI World is up 0.16% on the session. Of the 8 stories retained today, 3 fall under monetary policy."
+        "fr": "L'économie mondiale progresse à un rythme de 3,0 % (2026F). L'inflation ressort à 4,7 % (2026F). MSCI World cède 1,28 % sur la séance. Sur les 8 nouvelles retenues aujourd'hui, 3 relèvent du thème « commerce ».",
+        "en": "The global economy is growing at 3.0% (2026F). Inflation is 4.7% (2026F). MSCI World is down 1.28% on the session. Of the 8 stories retained today, 3 fall under trade."
       },
       "headlines": [
         {
           "title": {
-            "fr": "AI-led attacks pose ‘significant’ threat to economies, OECD warns",
-            "en": "AI-led attacks pose ‘significant’ threat to economies, OECD warns"
+            "fr": "Lula says Brazil will pursue solo trade talks as Mercosur schism grows",
+            "en": "Lula says Brazil will pursue solo trade talks as Mercosur schism grows"
           },
-          "url": "https://www.ft.com/content/e679c206-424e-4ccb-a84d-33278344b0ab?syn-25a6b1a6=1",
-          "theme": "tech",
+          "url": "https://www.ft.com/content/0145506d-2ac9-4035-a68a-4cc9495c965e?syn-25a6b1a6=1",
+          "theme": "trade",
           "time": "<1h",
-          "publishedAt": "2026-12-04T10:00:04+00:00",
-          "impact": "high",
-          "source": "Financial Times"
-        },
-        {
-          "title": {
-            "fr": "UK’s growth upgraded most of any G7 country",
-            "en": "UK’s growth upgraded most of any G7 country"
-          },
-          "url": "https://www.ft.com/content/5c1f846f-1999-46c4-bf54-650f5dca1ad0?syn-25a6b1a6=1",
-          "theme": "geopolitics",
-          "time": "<1h",
-          "publishedAt": "2026-12-04T10:00:04+00:00",
+          "publishedAt": "2026-12-04T20:16:00+00:00",
           "impact": "medium",
           "source": "Financial Times"
         },
         {
           "title": {
-            "fr": "US doubles down on threats to major shipping nations over carbon tax",
-            "en": "US doubles down on threats to major shipping nations over carbon tax"
+            "fr": "US economy unexpectedly loses 6,000 jobs in November",
+            "en": "US economy unexpectedly loses 6,000 jobs in November"
+          },
+          "url": "https://www.ft.com/content/6d88cf08-9b7b-419e-b8f9-dab49c6552ba?syn-25a6b1a6=1",
+          "theme": "monetary",
+          "time": "3h",
+          "publishedAt": "2026-12-04T18:04:11+00:00",
+          "impact": "high",
+          "source": "Financial Times"
+        },
+        {
+          "title": {
+            "fr": "Global carbon tax on ice as US doubles down on threats to shipping nations",
+            "en": "Global carbon tax on ice as US doubles down on threats to shipping nations"
           },
           "url": "https://www.ft.com/content/7aec1521-4470-4f48-b0dc-3019ee81b220?syn-25a6b1a6=1",
           "theme": "monetary",
-          "time": "5h",
-          "publishedAt": "2026-12-04T05:00:13+00:00",
-          "impact": "medium",
+          "time": "9h",
+          "publishedAt": "2026-12-04T12:14:29+00:00",
+          "impact": "high",
           "source": "Financial Times"
         },
         {
           "title": {
-            "fr": "China Warns Against Tech 'Iron Curtain' Of Export Controls",
-            "en": "China Warns Against Tech 'Iron Curtain' Of Export Controls"
+            "fr": "Nvidia’s Jensen Huang and America’s AI Chip Supply Chain",
+            "en": "Nvidia’s Jensen Huang and America’s AI Chip Supply Chain"
           },
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNUHJrZUQyMXhfMmhWUVNHQk9hR0Y0VXl1YTY0LTgzN1FnU3ZyNWxxeXVhTmVUbXZnWVlGUzc1OTYxMjdGcURjVFRsR3NrenlGVHFONllLLU5mUHFGdDZrUWdNRklIZzFFQTJoOVFYS1RWNUh3Z1RTdlI5ek9lV0ZRUHNPVDBWZ0pIY2Z3cUN0RU5sRGZZZWF1R0d3?oc=5",
-          "theme": "trade",
-          "time": "<1h",
-          "publishedAt": "2026-12-04T10:30:00+00:00",
-          "impact": "high",
-          "source": "Barron's"
-        },
-        {
-          "title": {
-            "fr": "OECD upgrades UK growth outlook but  says inflation risks remain",
-            "en": "OECD upgrades UK growth outlook but  says inflation risks remain"
-          },
-          "url": "https://www.bbc.co.uk/news/articles/ckj05n9p4v3mo?at_medium=RSS&at_campaign=rss",
-          "theme": "monetary",
-          "time": "<1h",
-          "publishedAt": "2026-12-04T10:18:39+00:00",
-          "impact": "medium",
-          "source": "BBC"
-        },
-        {
-          "title": {
-            "fr": "EXCLUSIVE: Pernod accuses India of breaching UK trade pact as Britain criticises Scotch tariffs",
-            "en": "EXCLUSIVE: Pernod accuses India of breaching UK trade pact as Britain criticises Scotch tariffs"
-          },
-          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPNm1xT0tkeTZQOTlDRWhJcVFQbUV0dl9sN0luODlielJya0V6UlBhODZSbVdWdTczTzJrMXFWSVgtSzZsTkRhUF9uQWZzU2lGQ0w3OGVqZUI5TUhFWmNpUkJadEJMTERTdXJSZjRkSkhfNEtiblU2NVUzWUp0bnJWRDFrUHFadmVscVpFMmxyWkpQYkRQcU1nTWUtTmJmNnc2S2JXOGdITmFfZGRrUjdwSFRLeXk0eFdTNUd0dkpCS2ZFSWRH?oc=5",
-          "theme": "trade",
-          "time": "<1h",
-          "publishedAt": "2026-12-04T10:02:10+00:00",
-          "impact": "high",
-          "source": "Reuters"
-        },
-        {
-          "title": {
-            "fr": "Boris Vujčić: The AI opportunity for the euro area and the ECB",
-            "en": "Boris Vujčić: The AI opportunity for the euro area and the ECB"
-          },
-          "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204~b7cc128979.en.html",
-          "theme": "monetary",
-          "time": "2h",
-          "publishedAt": "2026-12-04T08:15:00+00:00",
-          "impact": "medium",
-          "source": "BCE"
-        },
-        {
-          "title": {
-            "fr": "Jensen Huang says AI chips were smuggled into China in bruising Senate hearing",
-            "en": "Jensen Huang says AI chips were smuggled into China in bruising Senate hearing"
-          },
-          "url": "https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo?at_medium=RSS&at_campaign=rss",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNS1o5ODU4Wm9pU2NabkRhOTNGazQtNnhuNG14eXVJWlBRaG03dU91aVZxRFZxN2x0dmVhVDRQai1BdE9vei1mVmhXUjdmQTFOeGhTWkVHQ0l4TDNBS29DYXkyXzF3RUVSb0ExSHFXVzNGb0NKcXZwaWlyOWZ0SXJWeEJQUkhwaXhtYUkyRGpkMzg0V0JvaWY1VHpKdVNFLXpuSWdMai11ODl0OU5jLXJ3Ui1waw?oc=5",
           "theme": "tech",
-          "time": "3h",
-          "publishedAt": "2026-12-04T07:16:32+00:00",
+          "time": "<1h",
+          "publishedAt": "2026-12-04T20:36:40+00:00",
+          "impact": "medium",
+          "source": "Forbes"
+        },
+        {
+          "title": {
+            "fr": "Nvidia shares tumble and US markets slide on ongoing AI concerns",
+            "en": "Nvidia shares tumble and US markets slide on ongoing AI concerns"
+          },
+          "url": "https://www.bbc.co.uk/news/articles/cqgm340l8x41o?at_medium=RSS&at_campaign=rss",
+          "theme": "tech",
+          "time": "2h",
+          "publishedAt": "2026-12-04T18:33:59+00:00",
           "impact": "medium",
           "source": "BBC"
+        },
+        {
+          "title": {
+            "fr": "‘Exceptionally unwise’: Dutch PM slams US bill on chip export controls",
+            "en": "‘Exceptionally unwise’: Dutch PM slams US bill on chip export controls"
+          },
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOc0JuUkRtaG52MGZ1WlA3Smx3T003U3hPaDJkbVk4VGE2Tl9Ic2JmN0FRVTdTSEM5cVVoSUZBSk1QdzVGT1FSdzFiRlNzUnB1bXNMa3gxTUUwR2l4X0t3RzlkMnV3NnhFeGxUbTBqQmlLbFViTF9MTENmZVhFVjNFQnJjYUlkNG5Cb3hXRC04U01KOGlXR1JRNGpEUVYwd1JFakdiRlIxRlA0N3hPbDFWWGZSMkI?oc=5",
+          "theme": "trade",
+          "time": "3h",
+          "publishedAt": "2026-12-04T17:36:00+00:00",
+          "impact": "medium",
+          "source": "POLITICO.eu"
+        },
+        {
+          "title": {
+            "fr": "Ukrainian allies push new sanctions on Russia's shadow fleet",
+            "en": "Ukrainian allies push new sanctions on Russia's shadow fleet"
+          },
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQZlBHbWh3YlN4amhfV0dhbDZrUFgzQl9mUVdtaHZXc251S19SN1FWdVB5alhHaFJyX0Y1THFKU25nRlJHQjJhRUFGT2trcnYzbHctRjF4YzZSUnJnMVFrd25tdm0tSDI3cW82RnNqcGFJd1JSd0hqcnNzbUwyckNWSEFQa25ENGZJdk9XTS11bHRXWW9UR0NXeGRIZGw?oc=5",
+          "theme": "geopolitics",
+          "time": "4h",
+          "publishedAt": "2026-12-04T16:38:30+00:00",
+          "impact": "high",
+          "source": "Deutsche Welle"
+        },
+        {
+          "title": {
+            "fr": "Trump’s tariffs have a congressional Achilles’ heel",
+            "en": "Trump’s tariffs have a congressional Achilles’ heel"
+          },
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOUnBZamhsVDhBMkJBRC1iU2U2aE52VzZ3Z29JT0tudHFaejUxeWJMdkdwR3dYUTF5X2FxbUN3Q3ZkdzJlR3EtNWpVVjNoSjJ5NktPNGdINU44WlFxem1wUVNrM0tZdXh5NlFWdHl2NDZVSmJOcnpHMHdiR1o0RU5qLXoxMGE4SnMzelBYTHA4Z3PSAZYBQVVfeXFMT1dvSTg0Z1Z5RlZScHVtcmpNcVJudXlEUVktOTFJWHFHcTktZUFmaUxWSW55VnBwcXpCZndBNFViZlZoR2ZLeXlTcmp5bzFuUzYtLTVrSHpNR3hLa05sSFE4SGFCTTNaSm9qOXIyOEpQS2ZTdjhOdWF3RnFNekdWTFMtbUxKdDI3RGl4NVJmLS1jOWp2cE5B?oc=5",
+          "theme": "trade",
+          "time": "6h",
+          "publishedAt": "2026-12-04T15:00:00+00:00",
+          "impact": "high",
+          "source": "The Hill"
         }
       ],
       "headlinesFr": [
+        {
+          "title": {
+            "fr": "À quoi servira l’enveloppe de 6,5G$ du fédéral pour le secteur forestier?",
+            "en": "À quoi servira l’enveloppe de 6,5G$ du fédéral pour le secteur forestier?"
+          },
+          "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQeHlNc2NIdmxRTUxZNDdVcW9tMC05SWZoMWJRZkZpajFlZnJsZy1UUzVuMnc0XzlFa3FoSTRLNjdSX1pvS3k3bTloejF1dXFTa2dxRkRHQlpCS3F6N1hKM201U2puYS1YalNZUURnaEE0VGhiVmVOaXppZEF1Mk40MFJrbkFnWG9USkdZcGtHQW5pLXN1Vk84N1B1ZlJ4czdDQUZSMjZ0eEwzZVlaN2J1M1BnXzJEV0d0ODdIQ2xWaUxZX1NDTkRrclpyQVFMdmlmTThVcFIxUElXeENnTWJtTHlZVQ?oc=5",
+          "theme": "tech",
+          "time": "<1h",
+          "publishedAt": "2026-12-04T20:21:54+00:00",
+          "impact": "medium",
+          "source": "Les Affaires"
+        },
+        {
+          "title": {
+            "fr": "Rogers échappe à une sanction du CRTC après une plainte de Telus",
+            "en": "Rogers échappe à une sanction du CRTC après une plainte de Telus"
+          },
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxObC1ZbDJhVzZVUmE5WGwxRGxGVXpNUzY0Z1RSQnRWcVB2dHpCdUxSR2l0VGh2dDlpa3ZqNWRlbXdlVEgydE00dVdsa1ZlTjFtdjR2b0dVWEgxQ2xWWExwakE3X1RWdXZ3M05GM1pJQ2tOZ05CdWluaGVpeWk0MXdFMEFOQXhudS1oeXBELTRibXhzZGlzOFRZVWNoWVZmWU9SNkxMMnRGVi1NWk9ScXkwVWQ3ZXhleTBLRURsQXFTUQ?oc=5",
+          "theme": "geopolitics",
+          "time": "2h",
+          "publishedAt": "2026-12-04T18:19:23+00:00",
+          "impact": "high",
+          "source": "Les Affaires"
+        },
+        {
+          "title": {
+            "fr": "Aéroports, SNCF, énergie : comment la filiale cloud de Thales et IBM sécurisent la maintenance des infrastructures critiques en France",
+            "en": "Aéroports, SNCF, énergie : comment la filiale cloud de Thales et IBM sécurisent la maintenance des infrastructures critiques en France"
+          },
+          "url": "https://www.latribune.fr/article/tech/22195057828641/aeroports-sncf-energie-comment-la-filiale-cloud-de-thales-et-ibm-securisent-la-maintenance-des-infrastructures-critiques-en-france",
+          "theme": "energy",
+          "time": "3h",
+          "publishedAt": "2026-12-04T17:24:27+00:00",
+          "impact": "low",
+          "source": "La Tribune"
+        },
+        {
+          "title": {
+            "fr": "Économie mondiale: l'OCDE revoit sa prévision de croissance à la hausse malgré la flambée de l'énergie",
+            "en": "Économie mondiale: l'OCDE revoit sa prévision de croissance à la hausse malgré la flambée de l'énergie"
+          },
+          "url": "https://www.rfi.fr/fr/%C3%A9conomie/20261204-%C3%A9conomie-mondiale-l-ocde-revoit-sa-pr%C3%A9vision-de-croissance-%C3%A0-la-hausse-malgr%C3%A9-la-flamb%C3%A9e-de-l-%C3%A9nergie",
+          "theme": "monetary",
+          "time": "6h",
+          "publishedAt": "2026-12-04T15:12:27+00:00",
+          "impact": "medium",
+          "source": "RFI"
+        },
+        {
+          "title": {
+            "fr": "L’allemand Boehringer Ingelheim investit 160 millions dans son usine à Toulouse pour les médicaments vétérinaires",
+            "en": "L’allemand Boehringer Ingelheim investit 160 millions dans son usine à Toulouse pour les médicaments vétérinaires"
+          },
+          "url": "https://www.latribune.fr/article/entreprises-finance/industrie/33610645319652/l-allemand-boehringer-ingelheim-investit-160-millions-dans-son-usine-a-toulouse-pour-les-medicaments-veterinaires",
+          "theme": "trade",
+          "time": "10h",
+          "publishedAt": "2026-12-04T11:04:54+00:00",
+          "impact": "low",
+          "source": "La Tribune"
+        },
         {
           "title": {
             "fr": "Otan : pourquoi l'accès à la NSPA reste un défi pour les industriels français ?",
@@ -1847,22 +1883,22 @@
           },
           "url": "https://air-cosmos.latribune.fr/article/strategies/28299695778793/otan-pourquoi-lacces-a-la-nspa-reste-un-defi-pour-les-industriels-francais",
           "theme": "geopolitics",
-          "time": "1h",
+          "time": "12h",
           "publishedAt": "2026-12-04T08:59:37+00:00",
           "impact": "medium",
           "source": "La Tribune"
         },
         {
           "title": {
-            "fr": "Défense aérienne : le Luxembourg vise le SAMP/T NG pour un contrat record de 3 milliards d'euros",
-            "en": "Défense aérienne : le Luxembourg vise le SAMP/T NG pour un contrat record de 3 milliards d'euros"
+            "fr": "Flotte fantôme russe: les alliés de Kiev veulent élargir les sanctions contre Moscou",
+            "en": "Flotte fantôme russe: les alliés de Kiev veulent élargir les sanctions contre Moscou"
           },
-          "url": "https://www.latribune.fr/article/defense-aerospatiale/defense/1663094691426514/le-luxembourg",
-          "theme": "monetary",
-          "time": "5h",
-          "publishedAt": "2026-12-04T05:00:03+00:00",
+          "url": "https://www.rfi.fr/fr/%C3%A9conomie/20261204-face-%C3%A0-la-flotte-fant%C3%B4me-russe-une-quarantaine-de-pays-se-r%C3%A9unissent-%C3%A0-paris",
+          "theme": "geopolitics",
+          "time": "12h",
+          "publishedAt": "2026-12-04T08:33:28+00:00",
           "impact": "high",
-          "source": "La Tribune"
+          "source": "RFI"
         },
         {
           "title": {
@@ -1871,70 +1907,10 @@
           },
           "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNVDNkMVJJQXg5QzR6T3pBN1VlSlRZR0tTZHAtdHNOZzZxRmNKdFFJMXpuQXdGSldscXplZDd4cEFiNWl0SFJ6YkN6NVl1bk1ySmZVbzBSR1BEWWM0QUR1QVpOeWFkX3NnTkFDbUhJZ3ZHQ19kZDdIcGhEYy1vMkxlb2VkWnVrbWpEdjRTNmdqSl8wMkNHem1PakpWVlZOTENIZkxqbjdOY3FUMWgzR0VkaDliNDZ6TDM0bE1Jd0IyODY4QWVfdzhaWTlEdTlPb0x3bVM0Tw?oc=5",
           "theme": "trade",
-          "time": "8h",
+          "time": "18h",
           "publishedAt": "2026-12-04T02:25:50+00:00",
           "impact": "low",
           "source": "Le Journal de Montréal"
-        },
-        {
-          "title": {
-            "fr": "Deux importateurs américains demandent en justice le remboursement des tarifs douaniers",
-            "en": "Deux importateurs américains demandent en justice le remboursement des tarifs douaniers"
-          },
-          "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQVS1Lc1kxczNKaXlQMlVFSXo3bjdudFBrVEp2VTdtYXR3WFFjbHg5N2lycDRtczZpTk9uNG1Sd1RSMUNzcjZtcUJZa0phTkhmTjRxdlpBVUlqcUVkclhNVmFzcFJUNUNieWFfcFpuTUxqdllaTV9DdmxCUWNXLW56cjU4TFR3cnhVQUJjRDJHUmxEVHpfVUdjVnJBUWlRWURGN195Wk1QMzZZaXc1aWhZNVhHRkZXaEM5WmhGSXIzcnJOVXR2S0VYWjNnUUYyaE5zRnRrUFZsMlIxMlJ0RUt1b09ialdSTk43akE?oc=5",
-          "theme": "trade",
-          "time": "9h",
-          "publishedAt": "2026-12-04T00:44:54+00:00",
-          "impact": "high",
-          "source": "Les Affaires"
-        },
-        {
-          "title": {
-            "fr": "L'intelligence artificielle au secours des petites et moyennes entreprises africaines?",
-            "en": "L'intelligence artificielle au secours des petites et moyennes entreprises africaines?"
-          },
-          "url": "https://www.rfi.fr/fr/podcasts/afrique-%C3%A9conomie/20261203-l-intelligence-artificielle-au-secours-des-petites-et-moyennes-entreprises-africaines",
-          "theme": "tech",
-          "time": "11h",
-          "publishedAt": "2026-12-03T23:00:43+00:00",
-          "impact": "low",
-          "source": "RFI"
-        },
-        {
-          "title": {
-            "fr": "L’industrie des puces électroniques serait-elle plus importante que celle du pétrole?",
-            "en": "L’industrie des puces électroniques serait-elle plus importante que celle du pétrole?"
-          },
-          "url": "https://www.rfi.fr/fr/podcasts/aujourd-hui-l-%C3%A9conomie/20261203-l-industrie-des-puces-%C3%A9lectroniques-serait-elle-plus-importante-que-celle-du-p%C3%A9trole",
-          "theme": "tech",
-          "time": "1j",
-          "publishedAt": "2026-12-03T06:57:15+00:00",
-          "impact": "medium",
-          "source": "RFI"
-        },
-        {
-          "title": {
-            "fr": "Drones, robots, blocs chirurgicaux augmentés... À Bordeaux, la 5G dessine l'hôpital de demain",
-            "en": "Drones, robots, blocs chirurgicaux augmentés... À Bordeaux, la 5G dessine l'hôpital de demain"
-          },
-          "url": "https://www.latribune.fr/article/tech/10443600205881/drones-robots-blocs-chirurgicaux-augmentes-a-bordeaux-la-5g-dessine-lhopital-de-demain",
-          "theme": "tech",
-          "time": "1j",
-          "publishedAt": "2026-12-03T06:55:02+00:00",
-          "impact": "medium",
-          "source": "La Tribune"
-        },
-        {
-          "title": {
-            "fr": "Transport de pétrole brut: les navires d'occasion ont la cote",
-            "en": "Transport de pétrole brut: les navires d'occasion ont la cote"
-          },
-          "url": "https://www.rfi.fr/fr/podcasts/chronique-des-mati%C3%A8res-premi%C3%A8res/20261203-transport-de-p%C3%A9trole-brut-les-navires-d-occasion-ont-la-cote",
-          "theme": "energy",
-          "time": "1j",
-          "publishedAt": "2026-12-03T06:05:27+00:00",
-          "impact": "medium",
-          "source": "RFI"
         }
       ]
     }
@@ -1991,8 +1967,8 @@
         "en": "Hormuz, reopened then re-closed, keeps the rupee under pressure"
       },
       "description": {
-        "fr": "Le conflit autour du détroit d'Ormuz fait osciller le Brent depuis février 2026 : culminant près de 118 $ en mars, retombé sous 70 $ le 1er juillet après un protocole d'entente américano-iranien, puis reparti à la hausse après le 10 juillet quand des attaques contre des navires marchands ont refermé le détroit au trafic courant. Le Brent se négocie à 91 $ au dernier passage. L'Inde, importatrice nette de pétrole, encaisse chaque à-coup par sa monnaie et ses prix : la roupie s'échange à 92,97 INR/USD, et l'inflation est ressortie à 4,8 % en juin selon l'OCDE, contre 2,7 % affiché en début d'année sur une donnée qui datait de janvier.",
-        "en": "The standoff over the Strait of Hormuz has swung Brent since February 2026: peaking near $118 in March, falling below $70 on 1 July after a US-Iran understanding, then climbing again after 10 July when attacks on merchant vessels re-closed the strait to routine traffic. Brent last traded at $91. India, a net oil importer, absorbs each swing through its currency and its prices: the rupee trades at 92.97 INR/USD, and inflation came in at 4.8% in June per the OECD, against a 2.7% figure shown earlier in the year that dated back to January."
+        "fr": "Le conflit autour du détroit d'Ormuz fait osciller le Brent depuis février 2026 : culminant près de 118 $ en mars, retombé sous 70 $ le 1er juillet après un protocole d'entente américano-iranien, puis reparti à la hausse après le 10 juillet quand des attaques contre des navires marchands ont refermé le détroit au trafic courant. Le Brent se négocie à 92 $ au dernier passage. L'Inde, importatrice nette de pétrole, encaisse chaque à-coup par sa monnaie et ses prix : la roupie s'échange à 92,98 INR/USD, et l'inflation est ressortie à 4,8 % en juin selon l'OCDE, contre 2,7 % affiché en début d'année sur une donnée qui datait de janvier.",
+        "en": "The standoff over the Strait of Hormuz has swung Brent since February 2026: peaking near $118 in March, falling below $70 on 1 July after a US-Iran understanding, then climbing again after 10 July when attacks on merchant vessels re-closed the strait to routine traffic. Brent last traded at $92. India, a net oil importer, absorbs each swing through its currency and its prices: the rupee trades at 92.98 INR/USD, and inflation came in at 4.8% in June per the OECD, against a 2.7% figure shown earlier in the year that dated back to January."
       },
       "impact": "high"
     },

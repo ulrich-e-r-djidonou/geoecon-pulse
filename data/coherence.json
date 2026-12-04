@@ -5,30 +5,30 @@
       "indicateur": "Taux de change CA",
       "type": "source_double",
       "sourceA": "Frankfurter/BCE",
-      "valeurA": 1.426,
+      "valeurA": 1.4269,
       "sourceB": "Yahoo Finance",
-      "valeurB": 1.4284,
-      "ecart": 0.0017,
+      "valeurB": 1.4225,
+      "ecart": 0.0031,
       "suspect": false
     },
     {
       "indicateur": "Taux de change CN",
       "type": "source_double",
       "sourceA": "Frankfurter/BCE",
-      "valeurA": 6.6587,
+      "valeurA": 6.6706,
       "sourceB": "Yahoo Finance",
-      "valeurB": 6.6583,
-      "ecart": 0.0001,
+      "valeurB": 6.6548,
+      "ecart": 0.0024,
       "suspect": false
     },
     {
       "indicateur": "Taux de change IN",
       "type": "source_double",
       "sourceA": "Frankfurter/BCE",
-      "valeurA": 92.97,
+      "valeurA": 92.98,
       "sourceB": "Yahoo Finance",
-      "valeurB": 92.97,
-      "ecart": 0.0,
+      "valeurB": 92.96,
+      "ecart": 0.0002,
       "suspect": false
     },
     {
@@ -102,10 +102,20 @@
       "suspect": false
     },
     {
+      "indicateur": "Chômage CA",
+      "type": "borne_plausibilite",
+      "sourceA": "Statistique Canada",
+      "valeurA": 6.4,
+      "sourceB": null,
+      "valeurB": "[1, 40]",
+      "ecart": null,
+      "suspect": false
+    },
+    {
       "indicateur": "Chômage US",
       "type": "borne_plausibilite",
       "sourceA": "BLS",
-      "valeurA": 4.1,
+      "valeurA": 4.0,
       "sourceB": null,
       "valeurB": "[1, 40]",
       "ecart": null,
