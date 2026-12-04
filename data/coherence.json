@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "controles": [
     {
       "indicateur": "Taux de change CA",
@@ -7,8 +7,8 @@
       "sourceA": "Frankfurter/BCE",
       "valeurA": 1.426,
       "sourceB": "Yahoo Finance",
-      "valeurB": 1.4268,
-      "ecart": 0.0006,
+      "valeurB": 1.4284,
+      "ecart": 0.0017,
       "suspect": false
     },
     {
@@ -17,8 +17,8 @@
       "sourceA": "Frankfurter/BCE",
       "valeurA": 6.6587,
       "sourceB": "Yahoo Finance",
-      "valeurB": 6.66,
-      "ecart": 0.0002,
+      "valeurB": 6.6583,
+      "ecart": 0.0001,
       "suspect": false
     },
     {
@@ -27,8 +27,28 @@
       "sourceA": "Frankfurter/BCE",
       "valeurA": 92.97,
       "sourceB": "Yahoo Finance",
-      "valeurB": 92.874,
-      "ecart": 0.001,
+      "valeurB": 92.97,
+      "ecart": 0.0,
+      "suspect": false
+    },
+    {
+      "indicateur": "Taux directeur CA",
+      "type": "source_double",
+      "sourceA": "Banque du Canada",
+      "valeurA": 2.5,
+      "sourceB": "BRI",
+      "valeurB": 2.5,
+      "ecart": 0.0,
+      "suspect": false
+    },
+    {
+      "indicateur": "Inflation CA",
+      "type": "source_double",
+      "sourceA": "Banque du Canada",
+      "valeurA": 3.1,
+      "sourceB": "OCDE",
+      "valeurB": 3.1,
+      "ecart": 0.0,
       "suspect": false
     },
     {
@@ -78,16 +98,6 @@
       "valeurA": 5.5,
       "sourceB": null,
       "valeurB": "[0, 20]",
-      "ecart": null,
-      "suspect": false
-    },
-    {
-      "indicateur": "Chômage CA",
-      "type": "borne_plausibilite",
-      "sourceA": "Statistique Canada",
-      "valeurA": 6.7,
-      "sourceB": null,
-      "valeurB": "[1, 40]",
       "ecart": null,
       "suspect": false
     },
