@@ -1,33 +1,33 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "controles": [
     {
       "indicateur": "Taux de change CA",
       "type": "source_double",
       "sourceA": "Frankfurter/BCE",
-      "valeurA": 1.4269,
+      "valeurA": 1.4217,
       "sourceB": "Yahoo Finance",
-      "valeurB": 1.4236,
-      "ecart": 0.0023,
+      "valeurB": 1.4267,
+      "ecart": 0.0035,
       "suspect": false
     },
     {
       "indicateur": "Taux de change CN",
       "type": "source_double",
       "sourceA": "Frankfurter/BCE",
-      "valeurA": 6.6706,
+      "valeurA": 6.6657,
       "sourceB": "Yahoo Finance",
-      "valeurB": 6.6666,
-      "ecart": 0.0006,
+      "valeurB": 6.6726,
+      "ecart": 0.001,
       "suspect": false
     },
     {
       "indicateur": "Taux de change IN",
       "type": "source_double",
       "sourceA": "Frankfurter/BCE",
-      "valeurA": 92.98,
+      "valeurA": 92.73,
       "sourceB": "Yahoo Finance",
-      "valeurB": 92.96,
+      "valeurB": 92.715,
       "ecart": 0.0002,
       "suspect": false
     },
