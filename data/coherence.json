@@ -1,44 +1,44 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "controles": [
     {
       "indicateur": "Taux de change CA",
       "type": "source_double",
       "sourceA": "Frankfurter/BCE",
-      "valeurA": 1.4307,
+      "valeurA": 1.4348,
       "sourceB": "Yahoo Finance",
-      "valeurB": 1.4338,
-      "ecart": 0.0022,
+      "valeurB": 1.4382,
+      "ecart": 0.0024,
       "suspect": false
     },
     {
       "indicateur": "Taux de change CN",
       "type": "source_double",
       "sourceA": "Frankfurter/BCE",
-      "valeurA": 6.6722,
+      "valeurA": 6.6806,
       "sourceB": "Yahoo Finance",
-      "valeurB": 6.6776,
-      "ecart": 0.0008,
+      "valeurB": 6.6762,
+      "ecart": 0.0007,
       "suspect": false
     },
     {
       "indicateur": "Taux de change IN",
       "type": "source_double",
       "sourceA": "Frankfurter/BCE",
-      "valeurA": 92.78,
+      "valeurA": 92.42,
       "sourceB": "Yahoo Finance",
       "valeurB": 92.42,
-      "ecart": 0.0039,
+      "ecart": 0.0,
       "suspect": false
     },
     {
       "indicateur": "Taux directeur CA",
       "type": "source_double",
       "sourceA": "Banque du Canada",
-      "valeurA": 2.5,
+      "valeurA": 2.75,
       "sourceB": "BRI",
       "valeurB": 2.5,
-      "ecart": 0.0,
+      "ecart": 0.25,
       "suspect": false
     },
     {
@@ -55,10 +55,10 @@
       "indicateur": "Taux directeur US",
       "type": "source_double",
       "sourceA": "Federal Reserve (NY Fed)",
-      "valeurA": 3.875,
+      "valeurA": 4.125,
       "sourceB": "BRI",
       "valeurB": 3.875,
-      "ecart": 0.0,
+      "ecart": 0.25,
       "suspect": false
     },
     {
