@@ -2,36 +2,6 @@
   "date": "2026-12-18",
   "controles": [
     {
-      "indicateur": "Taux de change CA",
-      "type": "source_double",
-      "sourceA": "Frankfurter/BCE",
-      "valeurA": 1.4438,
-      "sourceB": "Yahoo Finance",
-      "valeurB": 1.4434,
-      "ecart": 0.0003,
-      "suspect": false
-    },
-    {
-      "indicateur": "Taux de change CN",
-      "type": "source_double",
-      "sourceA": "Frankfurter/BCE",
-      "valeurA": 6.7051,
-      "sourceB": "Yahoo Finance",
-      "valeurB": 6.7047,
-      "ecart": 0.0001,
-      "suspect": false
-    },
-    {
-      "indicateur": "Taux de change IN",
-      "type": "source_double",
-      "sourceA": "Frankfurter/BCE",
-      "valeurA": 92.3,
-      "sourceB": "Yahoo Finance",
-      "valeurB": 92.283,
-      "ecart": 0.0002,
-      "suspect": false
-    },
-    {
       "indicateur": "Taux directeur CA",
       "type": "source_double",
       "sourceA": "Banque du Canada",
