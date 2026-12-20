@@ -148,10 +148,34 @@
         ]
       },
       "summary": {
-        "fr": "L'économie canadienne a créé 23 900 emplois en novembre, le taux de chômage s'établit à 6,4 % (nov. 2026). L'inflation ressort à 2,4 % (nov. 2026) pour un taux directeur de 2,75 % (déc. 2026). S&P/TSX gagne 0,72 % sur la séance. Sur les 8 nouvelles retenues aujourd'hui, 5 relèvent du thème « commerce ».",
-        "en": "The Canadian economy added 23,900 jobs in November, unemployment stands at 6.4% (Nov. 2026). Inflation is 2.4% (Nov. 2026) against a policy rate of 2.75% (Dec. 2026). S&P/TSX is up 0.72% on the session. Of the 8 stories retained today, 5 fall under trade."
+        "fr": "L'économie canadienne a créé 23 900 emplois en novembre, le taux de chômage s'établit à 6,4 % (nov. 2026). L'inflation ressort à 2,4 % (nov. 2026) pour un taux directeur de 2,75 % (déc. 2026). S&P/TSX gagne 0,72 % sur la séance. Sur les 8 nouvelles retenues aujourd'hui, 4 relèvent du thème « commerce ».",
+        "en": "The Canadian economy added 23,900 jobs in November, unemployment stands at 6.4% (Nov. 2026). Inflation is 2.4% (Nov. 2026) against a policy rate of 2.75% (Dec. 2026). S&P/TSX is up 0.72% on the session. Of the 8 stories retained today, 4 fall under trade."
       },
       "headlines": [
+        {
+          "title": {
+            "fr": "Marie, 32, took a low price for her Ottawa townhouse after two months on the market",
+            "en": "Marie, 32, took a low price for her Ottawa townhouse after two months on the market"
+          },
+          "url": "https://www.theglobeandmail.com/investing/personal-finance/article-low-price-for-ottawa-townhouse-after-two-months-on-market/",
+          "theme": "monetary",
+          "time": "<1h",
+          "publishedAt": "2026-12-20T17:42:00+00:00",
+          "impact": "medium",
+          "source": "The Globe and Mail"
+        },
+        {
+          "title": {
+            "fr": "Australia’s Department of Home Affairs responds to cyberattack on online services",
+            "en": "Australia’s Department of Home Affairs responds to cyberattack on online services"
+          },
+          "url": "https://www.theglobeandmail.com/business/article-australia-home-affairs-cyberattack-hack/",
+          "theme": "tech",
+          "time": "<1h",
+          "publishedAt": "2026-12-20T17:29:39+00:00",
+          "impact": "medium",
+          "source": "The Globe and Mail"
+        },
         {
           "title": {
             "fr": "Stellantis: A subsidy too far for an ailing car maker",
@@ -166,36 +190,12 @@
         },
         {
           "title": {
-            "fr": "South Bow to acquire remaining 50% stake in Alberta pipeline from PetroChina",
-            "en": "South Bow to acquire remaining 50% stake in Alberta pipeline from PetroChina"
-          },
-          "url": "https://www.theglobeandmail.com/business/article-south-bow-to-buy-interest-in-grand-rapids-pipeline-from-petrochina/",
-          "theme": "energy",
-          "time": "2j",
-          "publishedAt": "2026-12-18T13:56:36+00:00",
-          "impact": "low",
-          "source": "The Globe and Mail"
-        },
-        {
-          "title": {
-            "fr": "Ottawa’s funding for indoor farms could reduce reliance on imports",
-            "en": "Ottawa’s funding for indoor farms could reduce reliance on imports"
-          },
-          "url": "https://www.theglobeandmail.com/business/article-ottawas-funding-for-indoor-farms-could-reduce-reliance-on-imports/",
-          "theme": "trade",
-          "time": "2j",
-          "publishedAt": "2026-12-18T12:08:33+00:00",
-          "impact": "medium",
-          "source": "The Globe and Mail"
-        },
-        {
-          "title": {
             "fr": "Trump's 50% tariffs on Canada take effect as Carney vows to retaliate",
             "en": "Trump's 50% tariffs on Canada take effect as Carney vows to retaliate"
           },
           "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNeDdPQV9hVEo4eEFTSlhrVkowRE9mVVlJQzJkZTJnOG1TTUl1ZWYtNG1CcWk2MWlmZG51eVd2S0NJT0pWeHphblVQWThQMTc2OVhDd3VQQXZRU0gteVYtQlkxa29fcVpVV3VKSkl6NVdRTWhvT0E5X3VfVVI0UlVVdnhoUERGMFpxWVR1YXFiSENWQ2lTUTFNLTBEcU1ObHlfTW9OZ01VcmLSAa4BQVVfeXFMT0NxQThhZzl5Q29YNEt0Nl9FV3NrYzRMa1JXX0Vmd2pROGhvVHM3TFJ5NGRrOWVnY0FCOS1LM25MdVdINW8tNjZSS2NDSmhZbUZ4cFdOMWU4N1RObVVpNG43YTJRelY2R21VRDVjcm51cVk0b0ZISVdmNWFFcTdVOFJRdEZLamtrZXg0eER4cW9RbEt2R0lONGxjSXpYZ3RZbXRxbk9iaWdmREw0YVZB?oc=5",
           "theme": "trade",
-          "time": "6h",
+          "time": "7h",
           "publishedAt": "2026-12-20T10:47:59+00:00",
           "impact": "high",
           "source": "ABC News - Breaking News, Latest News and Videos"
@@ -809,6 +809,18 @@
       "headlines": [
         {
           "title": {
+            "fr": "Fed to Look Beyond Moderation in Preferred Inflation Gauge",
+            "en": "Fed to Look Beyond Moderation in Preferred Inflation Gauge"
+          },
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPcEhmNDlQY1pEd2xBelRNYkxqSmFuTE91ZU9fVFFlcTNYd3FrNlkxaXNSd0Z4MFpPU3B2ZWlWb1RCcUtFUDBWbklKOVYxNHluVGVQMlR1REowVkxVNEkwZXU5aUNFU0Z6MFF4SExMdERYWUpTNHpUUHd1cG1IbTVodmMyLWxvMVU5emlxSm1CMDFSY1JoajZvTGFJQWJTTHhQWld1c0pJNlZsZ0NXS1E?oc=5",
+          "theme": "monetary",
+          "time": "20h",
+          "publishedAt": "2026-12-19T21:00:00+00:00",
+          "impact": "medium",
+          "source": "Bloomberg"
+        },
+        {
+          "title": {
             "fr": "Kevin Warsh’s battle against inflation spells ‘tough love’ for Wall Street",
             "en": "Kevin Warsh’s battle against inflation spells ‘tough love’ for Wall Street"
           },
@@ -821,87 +833,75 @@
         },
         {
           "title": {
-            "fr": "ECB raises interest rates a quarter point to 2.75%",
-            "en": "ECB raises interest rates a quarter point to 2.75%"
+            "fr": "Opinion | The Fed’s Inflation Target Will Hurt Our Kids",
+            "en": "Opinion | The Fed’s Inflation Target Will Hurt Our Kids"
           },
-          "url": "https://www.ft.com/content/123215b3-f2d6-4384-893d-9215f625a83a?syn-25a6b1a6=1",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNVmVYUWY0dEc2bkRXNEVHNU5qMnJ4YXNod1FMUjR0ZzBPTjNTNEhuTXFiY2pkeG45SXlpbDNDZk5sRW9IbnczVUp5QURtcGh5NVVoRU4zSDR3T0tjcUJVR1JWRGNYR3NadEVDbFY5QnNYTEtmdk1RdnZjd0Z3SjMxWVdOaFBXaUtq?oc=5",
           "theme": "monetary",
-          "time": "3j",
-          "publishedAt": "2026-12-17T16:47:17+00:00",
-          "impact": "low",
-          "source": "Financial Times"
-        },
-        {
-          "title": {
-            "fr": "The ECB raises rates again and forecasts higher inflation next year",
-            "en": "The ECB raises rates again and forecasts higher inflation next year"
-          },
-          "url": "https://www.ft.com/content/cf98e7a3-ebf2-4cae-9ddd-8236ce59b7bd",
-          "theme": "monetary",
-          "time": "3j",
-          "publishedAt": "2026-12-17T13:32:30+00:00",
+          "time": "1j",
+          "publishedAt": "2026-12-18T19:42:00+00:00",
           "impact": "medium",
-          "source": "Financial Times"
+          "source": "WSJ"
         },
         {
           "title": {
-            "fr": "Can the Avengers assemble more job opportunities in the UK's film industry?",
-            "en": "Can the Avengers assemble more job opportunities in the UK's film industry?"
+            "fr": "Gold, silver prices outlook: US inflation data, Fed signals to keep bullion volatile next week",
+            "en": "Gold, silver prices outlook: US inflation data, Fed signals to keep bullion volatile next week"
           },
-          "url": "https://www.bbc.co.uk/news/articles/c6vg2y7zye99o?at_medium=RSS&at_campaign=rss",
+          "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQQ2NCZHo0UWhmUWxkanRjWXZ2bUpwblpzd0dWUERYcjhDM0dxTzcwRy1LZ1ZRTVVYOWNUaVlCc21tVTZyZ3BmNXExSnFxTjdyUXFhZnE3d3B6VEpFTjNld0F5VEJoNWFkWmxOOWJPajJWTnlYZUJDSGJsazUydlpRVmpya3JZc0M3YXN4eXNmLVc3QzhFdFNyR3Zpa29sR1llZFZmd0tzaC1lbnAwNUlrTy1FTVhNdVFLTG9JZ2E4dl9xQm5WNGtjMEt2dW5wY091aHlHSHR4ckVMVnNJRThwZXd5blJnelRpcndYbmY0eXVGRjBWV0c2SFhOQlU1UFJZa1VnX000V3nSAY4CQVVfeXFMTWg2S19QQmJ3R01OQWpDS09PTUxSZ0JlcDNza0ExNWx1Q0dacURsTVlIRzRmUTFnOFctRHcwZXZMVE1qZmZ6QzVuOHd2OVlScFg0ejNzYzZBN29YOFN6Q3FrTXk1Z1E4WHdVdTRoTE9lNFR2N1dIMGNuSjhpVDEzVmR3cGhkNXFaZTF1U0x0eWoxQVZjb0tCaExrQ2RoVEVGa0lDWUdlUGVtVkdweVhjTmtFYUlZUURZdy1UN1BmcVZ1Ukh4OS1GeGxHQjlZeUticXJzNnJrclU2WU1rT0FQLXN6TDNxUC1WenRxN1hkcjktVVlBeXE4SEdpMEFjSERTTVkzVTNBMy1ta1RidHBR?oc=5",
           "theme": "monetary",
-          "time": "2j",
-          "publishedAt": "2026-12-18T00:42:47+00:00",
+          "time": "5h",
+          "publishedAt": "2026-12-20T12:23:00+00:00",
+          "impact": "high",
+          "source": "The Times of India"
+        },
+        {
+          "title": {
+            "fr": "Federal Reserve raises interest rates for the 1st time since 2023",
+            "en": "Federal Reserve raises interest rates for the 1st time since 2023"
+          },
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOYktxZlJxRVNrdUZFRWViQjVMLUh3OGJwNGhrVFpJY2E5QTAyajNfcnFSb09rZUVkSnVMUHd4WkpsYktvZGczX05nRzVhSTdKNWtfU2hWb09IYnNQQ01tTlMwMV95YzJkbWVDMklwZ19XMC1RNmVsckpGS3FpNUpiRlUxZkVtNXk5NE5YRnpBSTI4eEhVOWxaUlBzZDlxb3p1ZVBFeHFR0gGrAUFVX3lxTFBrZzU3UXhjRlBBblFYNzJZZ3dINVFwMnpIOFQwRlJ1NmRTa3JNUGlkamJyS08wRjM5UlFuMkRJcHAtUEQxYjF3b2Yyc2E2V1hOOEhQRHRPckpidllEOHpLRG9VUTFxSUwyaE95SzNNZ0pkemQwQkNBYkZPbTBpN0ZMYTBWU25nT3FrUVNNal9Eb0lCNnJwZTVFUVVhM0dDRlMzQ1pQTF8xRTV6bw?oc=5",
+          "theme": "monetary",
+          "time": "8h",
+          "publishedAt": "2026-12-20T09:21:16+00:00",
           "impact": "medium",
-          "source": "BBC"
+          "source": "ABC News - Breaking News, Latest News and Videos"
         },
         {
           "title": {
-            "fr": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
-            "en": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy"
+            "fr": "Federal Reserve raises rates again, with 2 more hikes expected in 2027",
+            "en": "Federal Reserve raises rates again, with 2 more hikes expected in 2027"
           },
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOemRqUWpIMHhHVjNBVVJ0QVViRm5qWEJKWnBCWDZGNWdNRGhHVnQ2Snp2T2hpS3ZTLWoyVS03eUNjZGM2YnV6V05lcm1icm5RZ1ZnT2hBUXVkU0tDZ1VYTVYxekFzV1N1LXZ3MU5GZnBwbU5pdnVqcVhUVXUxS1ZucjlxVFpkLXpJSzktei1Ha1pZUF9PN0prc19IOWJGVmt4QnJuU1NlY0NyOXNtQWZCSlVnNTjSAboBQVVfeXFMTmlqX2NPWnU3TlNWOUU0MlkzR2FmUzZ4eGo2VDFJSXljSnRvTFhlSnJQUUl4aVdEdjM1NEtyclVFa1dCZS1YTXFGcTNpWDZnYmFjRl9wc3Y5bU1fejNPcGpIZGhudDhTY3RGRlBEdU1ZcWRYeWh3Q2toUUNCQ0ZrM2FLRjJWcFl0a0FOUUJyN1hWM2pTcGFNUEQ5b0hXLXNFcHNUdF9LZHFuTnNqYk5NOGJoTWpmY050Tlln?oc=5",
           "theme": "monetary",
-          "time": "2j",
-          "publishedAt": "2026-12-17T20:30:00+00:00",
-          "impact": "high",
-          "source": "Federal Reserve"
-        },
-        {
-          "title": {
-            "fr": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
-            "en": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank"
-          },
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
-          "theme": "monetary",
-          "time": "3j",
-          "publishedAt": "2026-12-17T16:00:00+00:00",
-          "impact": "high",
-          "source": "Federal Reserve"
-        },
-        {
-          "title": {
-            "fr": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
-            "en": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank"
-          },
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
-          "theme": "monetary",
-          "time": "3j",
-          "publishedAt": "2026-12-17T16:00:00+00:00",
-          "impact": "high",
-          "source": "Federal Reserve"
-        },
-        {
-          "title": {
-            "fr": "Poundland rescued in last-minute deal that will save more than 10,000 jobs",
-            "en": "Poundland rescued in last-minute deal that will save more than 10,000 jobs"
-          },
-          "url": "https://www.bbc.co.uk/news/articles/cwkgrxjz08gmo?at_medium=RSS&at_campaign=rss",
-          "theme": "monetary",
-          "time": "3j",
-          "publishedAt": "2026-12-17T14:04:59+00:00",
+          "time": "9h",
+          "publishedAt": "2026-12-20T08:24:02+00:00",
           "impact": "medium",
-          "source": "BBC"
+          "source": "ABC News - Breaking News, Latest News and Videos"
+        },
+        {
+          "title": {
+            "fr": "US Q3 GDP revised strongly upward, Fed's inflation gauge hits three-year high",
+            "en": "US Q3 GDP revised strongly upward, Fed's inflation gauge hits three-year high"
+          },
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE15WlRBSVBXTmFjUXY2YXllN0VYdzU3aWQxWUdaN0FnX0JrSmc4NFhPdWc5RnR3TE9GMU5UOGhVX1hnN092RjNYYUpSWQ?oc=5",
+          "theme": "monetary",
+          "time": "17h",
+          "publishedAt": "2026-12-19T23:59:18+00:00",
+          "impact": "high",
+          "source": "Afp"
+        },
+        {
+          "title": {
+            "fr": "Fed's preferred gauge of inflation climbs ahead of possible rate hike",
+            "en": "Fed's preferred gauge of inflation climbs ahead of possible rate hike"
+          },
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQbFd6dlZlV25JVlBjcjRXWWdYUTdqd2ZBeG1WbGI3Z1dGRjhwN0pCWEJteUN2YVBvSHFXbHl2M3VPcS05WU9TTWlQaVpZS3BVTTV1Sk1kVTNDSXQyOWlMLUJOT1ViUnhGUnM0Qkhxc3BGUlFMeUU2aHVBYy1SQTJPNVZDZUJwWkdhLUVUdWZNREdxaHI2R1BROTZlbTliVHZCVFdUWGMzaU02UdIBrwFBVV95cUxPWE1jU1l6LVdTcGhmTWp6aUROSnFNX0tsQVF2Q0FRam85VGs4SS1CNlg3VUpSRF95Y0Z1cnRzdGtGOWM0YWJLUTNhRElWVTNaQzdjVHA3TzYyN25yOTlyMV9qZzhzLTRZNHlDMFF4emdVQU9UbGZnWnktMC1tNTFQUURsN1NxRW05TUhyNW1odXcwbWI0T2xnYXlkdXkyaXNpS0VXMGlVZDVHcGNpamkw?oc=5",
+          "theme": "monetary",
+          "time": "1j",
+          "publishedAt": "2026-12-19T15:37:04+00:00",
+          "impact": "high",
+          "source": "ABC News - Breaking News, Latest News and Videos"
         }
       ],
       "headlinesFr": [
@@ -943,8 +943,8 @@
         },
         {
           "title": {
-            "fr": "Le Sénat américain adopte des restrictions d'exportations de puces, après le scandale Nvidia",
-            "en": "Le Sénat américain adopte des restrictions d'exportations de puces, après le scandale Nvidia"
+            "fr": "Le Sénat américain adopte des restrictions à l'exportation de puces après le scandale Nvidia",
+            "en": "Le Sénat américain adopte des restrictions à l'exportation de puces après le scandale Nvidia"
           },
           "url": "https://www.latribune.fr/article/tech/2670835532766/le-senat-americain-adopte-des-restrictions-dexportations-de-puces-apres-le-scandale-nvidia",
           "theme": "trade",
@@ -996,7 +996,7 @@
           },
           "url": "https://news.google.com/rss/articles/CBMiygJBVV95cUxOdmY1dmpTbGpZUGcyVzFoMGRENzNiTV9FNVJVRFBHMmw1djN6ZEt3My1sOHZ4QUJvWDZtLWNkZ2ZzOGhlYmM2NEpuRDBSaURfWVptY2M1cHVnNW4tSFhla0phUEx6VFFlRWppYkNHZ1lmc2licEE0SUdiaHVYMERpNHRKMFBjMDR3dDRGdHNuVGVVZ2pqSWpOR3ZKNVI0Sk9LQ3pnbVI2TEt1cFJEa3NCZGg1YWd4RHN2VFVTWjZwN0tGQXJjZzVCNkJpRGQxYmRsSWJEYzZGZ2VndG13WlhxU3kyYkktMGN3WENxYkpLN3BkN2tnU3loRGJWWllDc0VEMG40T0VGQi16ODFtU2cxS3Y2b2FISjVFUENROHItTmQ4TEpDSTE2TDVnMXlnNXJIOFhPazN0WnU4aWU0UzZCLW9TX1VZeXZGM2fSAc8CQVVfeXFMT0h1Smh3UW45UGp6QmlBazB6Z09wOXF3N2VYemt1WmJXNWhSZnVMekRSbDRRYlZ0bjdVeUJyZzBvNEhybmlqRkFtc3pxeEpTdVB5Y0hWWUpjd3pFWU1kcDJNZ01pbTZvdGYzZEZhZXF6R0M3bEROaUdqeTBCVVpzUl9CUlp2MllwbzYtU1c3UTg1alp1VUR0bnVvT1M1R0lUN3dCQzJMcUdOV0V4b0Q5TTlFMUtSRkdITmNnRkxFbkplcktIRzcxVEV0enlVbmNMUk9mTmozajRRRVJGVHZSdkljZUdkUTBGTjJUT2YzR1FnenJ0RW1IZEhlNmR3Z21OTDJ3bk1rR1MybEoydW9EdVE0OXF0Uk81R2ZuZjc2RUV2ckV4a2V4TmE0andoRGFlZjY5RjJvUGh4bHdvbVZ4WVI1VGk2amhCLVVLOWc1dTQ?oc=5",
           "theme": "monetary",
-          "time": "2j",
+          "time": "3j",
           "publishedAt": "2026-12-17T17:44:19+00:00",
           "impact": "medium",
           "source": "Boursorama"
@@ -1143,6 +1143,18 @@
       "headlines": [
         {
           "title": {
+            "fr": "US Senate passes chip export restrictions in wake of Nvidia scandal",
+            "en": "US Senate passes chip export restrictions in wake of Nvidia scandal"
+          },
+          "url": "https://www.scmp.com/news/world/united-states-canada/article/3378776/us-senate-passes-chip-export-restrictions-wake-nvidia-scandal",
+          "theme": "trade",
+          "time": "<1h",
+          "publishedAt": "2026-12-20T17:31:13+00:00",
+          "impact": "high",
+          "source": "South China Morning Post"
+        },
+        {
+          "title": {
             "fr": "World badminton champion Shi Yuqi outlasts robot in real-world AI showdown",
             "en": "World badminton champion Shi Yuqi outlasts robot in real-world AI showdown"
           },
@@ -1167,24 +1179,12 @@
         },
         {
           "title": {
-            "fr": "China’s mine-to-port supply chain in Peru opens direct channel for major minerals",
-            "en": "China’s mine-to-port supply chain in Peru opens direct channel for major minerals"
-          },
-          "url": "https://www.scmp.com/economy/global-economy/article/3378635/chinas-mine-port-supply-chain-peru-opens-direct-channel-major-minerals",
-          "theme": "trade",
-          "time": "19h",
-          "publishedAt": "2026-12-19T22:00:09+00:00",
-          "impact": "medium",
-          "source": "South China Morning Post"
-        },
-        {
-          "title": {
             "fr": "What is China doing to expand the Yuan’s global use?",
             "en": "What is China doing to expand the Yuan’s global use?"
           },
           "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxORTFWTnc3TS0zb1FvSGs4aUgySUZZQTZocnEyN3NERnhjcE9odHRYNFhtTmh5MmtfRFU1a2tNYXp0VV84YzJvSEF2VlR5VmlublRUTTh2a0tTN2dJaUNxZjVLbV9lQnFSLTJaUFJJY011OGhGenF6bXQ3R1dCcDZ0ZzZoRzhWdw?oc=5",
           "theme": "monetary",
-          "time": "5h",
+          "time": "6h",
           "publishedAt": "2026-12-20T11:49:39+00:00",
           "impact": "medium",
           "source": "The Business Standard"
@@ -1241,15 +1241,15 @@
       "headlinesFr": [
         {
           "title": {
-            "fr": "Le Sénat américain adopte des restrictions d'exportations de puces après le scandale Nvidia",
-            "en": "Le Sénat américain adopte des restrictions d'exportations de puces après le scandale Nvidia"
+            "fr": "Le Sénat américain vote trois lois pour bloquer les exportations de puces vers la Chine, défiant Donald Trump",
+            "en": "Le Sénat américain vote trois lois pour bloquer les exportations de puces vers la Chine, défiant Donald Trump"
           },
-          "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOY3hfTHJ5cUpmVXVkR2dZaTNXczZONkxkd1h4dl8yd1dMZWZZdTVrSkY1S3JtWThmbjIwU0FnNXhpWG4xa2piaUdJa1BZMTVsNXZwMUo4cndKaGVYQk1yNzlQdG50TFJvZFAzSFNnblRhanFmNjFyOU1pNEp3bmJJcE5wTkV2SXZkaURnYWsxLUVpRHUzNllIWGR2OWEtal9EbXFvU2tldW55NUs5YnhjdkJLNlFCaXlHcDVaTWJrTmRpWDlXUU5pNlBITmVwYkExQzZHbHF0a0VXd3RWUGZ6S2cya0gxSWYwZlZxTlpKY0Y?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNY3J2eUU3NlJjaTR3dExJZkNiNm1mMlZYMXN3M05udHBWbFNiVFRtU2YyU2tfbmpZZ3lEMmx6Z2FXZ0JFOUJpbzVOTUw5WWp1WWNpSF9rbWtjaUNuczh0eHVzWXp2dVVMTTVDTlFkcDNaTFhaWER3dTlvenlqa0lyRG9rTHJDaGkxSjRuRDJvM0tucFNWQldubUdYdVBXRmJtOVZPSU9yMVZMcVZIdE1KeXF1VHJfYlRrNTdiS2p3Rkx1Ry0yMk56aE53NUxEamViMlU1S0U3RWtpM011V3V6dHMzdzg5X1RHNEpnemUtLXExMXo2MFE?oc=5",
           "theme": "trade",
-          "time": "1h",
-          "publishedAt": "2026-12-20T15:43:47+00:00",
+          "time": "<1h",
+          "publishedAt": "2026-12-20T17:30:36+00:00",
           "impact": "medium",
-          "source": "France 24"
+          "source": "Le Temps"
         },
         {
           "title": {
@@ -1423,10 +1423,22 @@
         ]
       },
       "summary": {
-        "fr": "L'économie indienne progresse à un rythme de 7,5 % (FY26F). L'inflation ressort à 6,1 % (oct. 2026) pour un taux directeur de 5,5 % (oct. 2026). SENSEX gagne 0,14 % sur la séance. Sur les 8 nouvelles retenues aujourd'hui, 4 relèvent du thème « commerce ».",
-        "en": "The Indian economy is growing at 7.5% (FY26F). Inflation is 6.1% (Oct. 2026) against a policy rate of 5.5% (Oct. 2026). SENSEX is up 0.14% on the session. Of the 8 stories retained today, 4 fall under trade."
+        "fr": "L'économie indienne progresse à un rythme de 7,5 % (FY26F). L'inflation ressort à 6,1 % (oct. 2026) pour un taux directeur de 5,5 % (oct. 2026). SENSEX gagne 0,14 % sur la séance. Sur les 8 nouvelles retenues aujourd'hui, 5 relèvent du thème « commerce ».",
+        "en": "The Indian economy is growing at 7.5% (FY26F). Inflation is 6.1% (Oct. 2026) against a policy rate of 5.5% (Oct. 2026). SENSEX is up 0.14% on the session. Of the 8 stories retained today, 5 fall under trade."
       },
       "headlines": [
+        {
+          "title": {
+            "fr": "India at historic juncture with women’s reservation and trade deals: PM Modi",
+            "en": "India at historic juncture with women’s reservation and trade deals: PM Modi"
+          },
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOWlNwM29RQ2RSMjJoUmV3S0ZBaG5kN2h2MkhFaGhoNVhBZ05lb0lhcWVYNUFXR3RJQVBIcGEzZ3VCNWpXdjVNYmZDbjRJaGFhaGdKTW1sakpDU0ltZVE2eWNFZGE3RUs3UTdaUG5wd1dXT3FTLU5mNDRCVlhvMi1CMUdLTTQwSF9SVjBDMWNIMFRMV1VxTnpaMmVWN2VLcFBrTjNDdk5sNU1ENVlJTWtUWVdBWERYbkFkN056aktTRngzTkwzRHNEMnpzdW1ZZ9IB1AFBVV95cUxPZkpkOGY0SDlOSDBXa2JwQ0loaDRLRXhuTXl5UG40ZzdZX3dMRnJGZFN6QlluTTZzT2ZYZ0NfQUFLbE81M0Qxa1pJR1N6U2FkOEdNMEtRVi1EbklJa0hEVi0tNHo4QTlvUnBhd3RZeWVYYV93emJpRnZWekJUUFJueGM4SEI1MHdXd1NrSVFXMnZraFNqR2UxeVBuell4X2JhSFQxdGg1ZXNkLWhCZnVxVFIwTGFHSk1FNm5QM2lfT3FSLUFYaGtPVmNlcEdoUTVVRGkxcg?oc=5",
+          "theme": "trade",
+          "time": "<1h",
+          "publishedAt": "2026-12-20T17:37:56+00:00",
+          "impact": "medium",
+          "source": "The Hindu"
+        },
         {
           "title": {
             "fr": "PM Modi hails trade deals, says BJP govts in states key to women's quota legislation",
@@ -1458,7 +1470,7 @@
           },
           "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPVk05WTRHU0dvdTZnQzdQa0JtUnk0cHBZWTdHUUlmdmxVM0M4UElqMXd5TFA5RmstdjNGZGVTaGZ1UjFjUFlJQjJ1LWpZZjJ2VDg5Qnhfb0VIQXRvM2EwR1BRaG5lcGRrUjBZMWdQUzhFb3Z1SW40R09nWlROZThUaW5CSnc0SkgwQnFRajNNVXdlaWZKTDdYTXBTRm93LXlIWHktZmNwMW5fSDg0ZklFNmx3bmwySmvSAbwBQVVfeXFMTzFLTTQ3emcyNzk4UHFIOV9FbGI5TzFBMGlCbVhSTWN6SE1Ca08wUUxKdURkX1BPNGs1SmFwM3NoemFWQWJIMGh2VWtTb29fUUhyZE9TVXRRTE8wbkZCX0lwaWFDLW5TVFZUX05tUTZ5TjdBeVFmeDRrdFNPX05PZlRBMnlXa3pkaEdfVEQwcXNqc2F6bEhPU3dPV1hKMmFncVhIS1VsMjZlQU0ybnhpTXV5bk8ydDVwQ3lETU8?oc=5",
           "theme": "tech",
-          "time": "1h",
+          "time": "2h",
           "publishedAt": "2026-12-20T15:51:33+00:00",
           "impact": "medium",
           "source": "Business Standard"
@@ -1470,7 +1482,7 @@
           },
           "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOV3hYMV9XTndJUHZzZ3FzYVQtVVNpY2dGY196eml3NGU5S05TSkk3MTJTMEJtSXdjZjduSWF4d1A1elY1d1dIM3BMTkF2NXJPMHdRX2Q3SnRUeHFiSXBrNnFxX0oyMVoyUWZRV3hRbnVkUkdTQ0JaOTBKTURzYzZ3d0ZDbkFMaTl6aG9wN1ZoQnl4ZkpQeUVCQkhvWThlVkRtaUo1NnZPd3ZkVWVPSjE5aDdrOUhxb3dUdl9HTXlqOHfSAccBQVVfeXFMT2dNbDlaOHQwQ0NIUUF5ZFNvWjIxM3NCeGVGYm9BVkFXcEFVejRROVowQ2R3VXgtQ21raDUycGJNUmhtZDN3X2czMVV1VFhQMXlvMmFOOWllQi1DNDZ0TXUxTHFLLUplZGl3LWQ2QjU0dUlReEhHSFNzYmxrOG5BTjJISV9vQXRiWUVRdDZPck5uNGstM3lhaVRvX0FJNlJIcWI1aEp4Y25NU1o5dS1Scy1vWTFyMElTQUVhNE4zX0lHVW5ZWF9LZw?oc=5",
           "theme": "monetary",
-          "time": "1h",
+          "time": "2h",
           "publishedAt": "2026-12-20T15:41:04+00:00",
           "impact": "medium",
           "source": "The Indian Express"
@@ -1494,7 +1506,7 @@
           },
           "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQNGFmQVdHRUlRWWtTMjZ2b3c5ZlJwYy1pOEdnVjZUQ2lGRlR4WFoycjVmZnhUdVp5RnBMdm5kdU4tLWdwa0pBeXlacFNJNm4tTFItRzRxY2pFQ1lqZnFyQk4zWFVWQWowc2taN1ZZNHVkR0J4WGRpOC0wbm0wY3RvMk05aVVBVTdBOFdzbXlEbDNWaHhWSW16MmEtQUxyTEE4MGlCOHo1LS1RYno2SExPTU1PbG1hbmZNRVFmb2YwOU9DaEJwdFZaS0xsRGo0eFBmbUFjbDhPZjBvRmN5ZjczNnRYYmQxak5URHQ0ajlR0gHzAUFVX3lxTFAtU0hZalp3cGVOb3h3bF80dXpjR2VkYXMzZGdWOEdpZ0ZtNkppQnk1akltNHktRjBZb1RJWHlDUGVTa3QtM3FYMmdCLWZRWm1DZ2VBeUVCbFdVOVV5NlZjTm9VS1hKSXBrb1pTa0FUVFFpMDNHSm5IU1BMLXd6aVlyTDlKMHZwQnBMeXlSOHp2azdfaEUtRmxaOFFCLWIyekVXXy1FZ1YzTDRpdW1RMjhNaXNBRi1rTE5oNmFBN2k4QVNrdkJVcHZwR2paaVJzeGZ1bW5IdzFzcUQ1VjVzTmZVUmdMSFRRa21TWEhneUFrRERTaw?oc=5",
           "theme": "monetary",
-          "time": "2h",
+          "time": "3h",
           "publishedAt": "2026-12-20T14:46:42+00:00",
           "impact": "high",
           "source": "Economic Times"
@@ -1510,18 +1522,6 @@
           "publishedAt": "2026-12-20T14:23:34+00:00",
           "impact": "high",
           "source": "Business Today"
-        },
-        {
-          "title": {
-            "fr": "Budget 2027: Mohandas Pai says 75% of Indian jobs pay below  ₹25,000; urges FM to focus on employment",
-            "en": "Budget 2027: Mohandas Pai says 75% of Indian jobs pay below  ₹25,000; urges FM to focus on employment"
-          },
-          "url": "https://www.livemint.com/economy/budget-2027-mohandas-pai-says-75-of-indian-jobs-pay-below-rs-25-000-urges-fm-to-focus-on-employment-11797770232894.html",
-          "theme": "monetary",
-          "time": "4h",
-          "publishedAt": "2026-12-20T12:49:21+00:00",
-          "impact": "medium",
-          "source": "Mint"
         }
       ],
       "headlinesFr": [
@@ -1713,7 +1713,7 @@
           },
           "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxORHV4bTJ3dm9mZ0oyYnV1a19jRUVRaTJMcTE0VGVILTJWcnJsYjlfb0RZbGg5TndIVDFRSFhpNHg3SnR5MnJ2a2VJLUM1cUo5MlF0aXJIeVdCV3ZoNHROdFozVnZqWmFwMFRuS3hCem1HbGJHbWFKNUEycUx1Q3ZZZENIX24yOHNMVlFNRnhhZlZ4R0kza055QmxRU3hiaEwyRkhUdDU2MTVpNno2Z3MxbQ?oc=5",
           "theme": "trade",
-          "time": "1h",
+          "time": "2h",
           "publishedAt": "2026-12-20T15:57:54+00:00",
           "impact": "medium",
           "source": "Bloomberg"
@@ -1744,18 +1744,6 @@
         },
         {
           "title": {
-            "fr": "GM enters Tomahawk missile supply chain as Raytheon awards new manufacturing deal to defence arm",
-            "en": "GM enters Tomahawk missile supply chain as Raytheon awards new manufacturing deal to defence arm"
-          },
-          "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOQ1JjdklaWnNTT2ZqQ1J0QzlKRGpXRG9PNGVhYjZVSDZaNmpUUmpJOG1HXzdiWkxyTHNTNGUtMU43RElTSUdMNnR0UEc1UkpPUFJDd3VrZW1ESTBJUXRtcEpnNk1RM1o2cnk1X1F3ZTNSY1RVclVPeTRtSi01bUFkNl9SY2o3Q2dEWEF5QzlKa1ZMMHVSYTJEWFp4b2kzV3VJVENMaWNKODBmWkxqMjZNYlBmS3VSbzA5R0hfNXlEcVczQ0NCMzhISGUzSFQtRzk5ZWpCam5YUG5IM3FNMnJmQUNwQWdFTms0eGFLUtIB8gFBVV95cUxQU3REaTZZcFdJZ1B6NWtrMWdldTJMQjZmMktNR3ZNSG5seVJYbWR3TXhldjJ4OGpGZDRKU281Z0JwMXZ0b2JuRU54MVlzSExXVVZfM0l5ZnZpeG5mcnE2dThGekdWT3dvZ29hbFVCR2FKeXdyaU1nMXl0Yjh4blk5X0VoZDkwSDlObHFaMWwwNHVmSG1OZWxuVU5KS2lhS3ZpanlYWUEtQnZxdmk3R1dUdTl1RVBHUXoxREdHR2RiX2l2d19iYXpPcUpSUUZVV1Vrb3lOS1VfcGM5WDhIemZKclV0WmdmUFRXbGQ4VkhHT1RrQQ?oc=5",
-          "theme": "trade",
-          "time": "1h",
-          "publishedAt": "2026-12-20T16:23:15+00:00",
-          "impact": "high",
-          "source": "Mint"
-        },
-        {
-          "title": {
             "fr": "Iran orders government shutdown on Tuesday to save energy as U.S. sanctions tighten",
             "en": "Iran orders government shutdown on Tuesday to save energy as U.S. sanctions tighten"
           },
@@ -1773,7 +1761,7 @@
           },
           "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQdHFDcEJMTXZKcnN4MktaaEtWSGpMeTQtMERUcTJWSng2TktKMVRZcTZvQUVkMnJwcXA0bE44UEh3Z0pieFpoNnp3NjY2RVF5dWFqQ3M2R3A0cU9Va25kMVNsWkRzdERuZ1VVZkRfVkNNSVU5d2xNZjlqUG05eTFvaURSc2JSV0YtRjkyNEZGRkppVlVPWkdTcjNYdHlTOXZKNnZLTDZrQjlEVDBmWG1ZUE82b0_SAboBQVVfeXFMTVdrWDZKUVRCdEJvNFJHQ0Y2TXVOX0l5SDY5eW1RbUlsOEdRS1ducm9FZnc3MTlPb2lXeWY2dWNXWlRxTURRYm1abkEzcWVsTVNlYUhCZ09XSHI5S0lqczdsNnRwRWU3RE54STBzcG5kaFZhSmRlajBBVHNDZ3B3aWoxR05CbXFOY2kzc3hYMGN2OHFPRHp3SGw2b1JBbHlnbkJqS3plSHpQTGk0ZDhnTGtvY3BlSHJiLUF3?oc=5",
           "theme": "trade",
-          "time": "5h",
+          "time": "6h",
           "publishedAt": "2026-12-20T11:34:27+00:00",
           "impact": "medium",
           "source": "ABC News - Breaking News, Latest News and Videos"
@@ -1785,8 +1773,20 @@
           },
           "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNeDdPQV9hVEo4eEFTSlhrVkowRE9mVVlJQzJkZTJnOG1TTUl1ZWYtNG1CcWk2MWlmZG51eVd2S0NJT0pWeHphblVQWThQMTc2OVhDd3VQQXZRU0gteVYtQlkxa29fcVpVV3VKSkl6NVdRTWhvT0E5X3VfVVI0UlVVdnhoUERGMFpxWVR1YXFiSENWQ2lTUTFNLTBEcU1ObHlfTW9OZ01VcmLSAa4BQVVfeXFMT0NxQThhZzl5Q29YNEt0Nl9FV3NrYzRMa1JXX0Vmd2pROGhvVHM3TFJ5NGRrOWVnY0FCOS1LM25MdVdINW8tNjZSS2NDSmhZbUZ4cFdOMWU4N1RObVVpNG43YTJRelY2R21VRDVjcm51cVk0b0ZISVdmNWFFcTdVOFJRdEZLamtrZXg0eER4cW9RbEt2R0lONGxjSXpYZ3RZbXRxbk9iaWdmREw0YVZB?oc=5",
           "theme": "trade",
-          "time": "6h",
+          "time": "7h",
           "publishedAt": "2026-12-20T10:47:59+00:00",
+          "impact": "high",
+          "source": "ABC News - Breaking News, Latest News and Videos"
+        },
+        {
+          "title": {
+            "fr": "Trump set to impose sweeping tariffs on 60 trade partners",
+            "en": "Trump set to impose sweeping tariffs on 60 trade partners"
+          },
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNa1BDcjdFRHFWaGlkYlMzZi1ZY2hCaVR5dGRpalctVTI1Q2poOGxFcXZqdmZfX2lqaVZxRmo3MWZIZ2ZUU0xCMm44OFdibDRCNF9BOVNmT1VHNURxR0tabkNtaVdoNTRaTW81cVIyVUdvanhBUS1rX3pEZFdyQmNSbDVDa0VMM2tPVGhYbDkwR1VhcUJJTDJXVmhNZVVVNi1L0gGmAUFVX3lxTE5UdFo2TDl4c1R2ZWRuX1ZxbTA3UmdwQnlrbVh1OXUyd1pucVlQS2dqY2VsbnRNSGt3WWljNkZ3V2kySmZNUzJ4WVBaT2NXSGRuUFlqRmx1UXNzSlEwZkV1MGRWVWxNbHdBcnY3Vm9CMVFqSWZxdnI3TkZqbWxValByNzBMRWxBR3BraFBtbEVuUFBvNDNpUVNBdWVkN3V6enc1YjlIWXc?oc=5",
+          "theme": "trade",
+          "time": "7h",
+          "publishedAt": "2026-12-20T10:09:36+00:00",
           "impact": "high",
           "source": "ABC News - Breaking News, Latest News and Videos"
         }
@@ -1794,20 +1794,8 @@
       "headlinesFr": [
         {
           "title": {
-            "fr": "Les États-Unis évoquent un possible report de leurs tarifs du 1er janvier sur le Canada",
-            "en": "Les États-Unis évoquent un possible report de leurs tarifs du 1er janvier sur le Canada"
-          },
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOZ1FoeTBEUk1FcjVzdEQ3clNkYklnSm9FSmwwekd5eDV1ajBsWUJJVFVnVmdhWVhWcm9EZ3NtZXVjMTBvTXFVQ1E3MF9nM2NtV0VuSTA4U1ZFSkszU1F6cF9TMWtMdWpDRGNOTXRPbE1hREtPLXZRU1czZ3pGcUxVTzVtaENEb1J6TDVHMUpoUmk4WDY5dVRMTmxlZ3k2ZlBnT0h6M3ZR?oc=5",
-          "theme": "trade",
-          "time": "2j",
-          "publishedAt": "2026-12-17T17:52:07+00:00",
-          "impact": "high",
-          "source": "Le Devoir"
-        },
-        {
-          "title": {
-            "fr": "Le Sénat américain adopte des restrictions d'exportations de puces, après le scandale Nvidia",
-            "en": "Le Sénat américain adopte des restrictions d'exportations de puces, après le scandale Nvidia"
+            "fr": "Le Sénat américain adopte des restrictions à l'exportation de puces après le scandale Nvidia",
+            "en": "Le Sénat américain adopte des restrictions à l'exportation de puces après le scandale Nvidia"
           },
           "url": "https://www.latribune.fr/article/tech/2670835532766/le-senat-americain-adopte-des-restrictions-dexportations-de-puces-apres-le-scandale-nvidia",
           "theme": "trade",
@@ -1866,18 +1854,6 @@
         },
         {
           "title": {
-            "fr": "Les marchés immobiliers secondaires gagnent en importance",
-            "en": "Les marchés immobiliers secondaires gagnent en importance"
-          },
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPcG1uV2JxbDBqRzBoeXZTZXBrcEw2dTljSEhtSjFiVmI2NmpZRFdxa3FVczhWVnQ5OVZleUNKRVF0SS1GYW8yOEJxTjN0VFVseGh0N1lTWTliUTNEa2NEWF94bmlTX3hUTVVTbjJ2bWdwQkNKb0dsVHE0REtpMkF5MXBqVHI2U0xvcmRGUm5rd0hKSTVta0lPSG02czRDczE4UllDZEF1WGZ5SHp5QXo4bjZKd3pfby1n?oc=5",
-          "theme": "monetary",
-          "time": "1j",
-          "publishedAt": "2026-12-19T15:31:20+00:00",
-          "impact": "medium",
-          "source": "Les Affaires"
-        },
-        {
-          "title": {
             "fr": "Marché du jouet: les adultes, nouveau relais de croissance des fabricants",
             "en": "Marché du jouet: les adultes, nouveau relais de croissance des fabricants"
           },
@@ -1886,6 +1862,30 @@
           "time": "2j",
           "publishedAt": "2026-12-18T07:23:34+00:00",
           "impact": "low",
+          "source": "RFI"
+        },
+        {
+          "title": {
+            "fr": "Le fonds indiciel fête ses 50 ans: comment Jack Bogle a révolutionné le monde de l’investissement",
+            "en": "Le fonds indiciel fête ses 50 ans: comment Jack Bogle a révolutionné le monde de l’investissement"
+          },
+          "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPV0I3aW1jb3Z6Zk50XzBXbnB5OUtPcE9Pa0VweVdwUXpOQi1DdFFsUTg2UzJfYUhwV05kVEo5YXdrejZZdGI1WGlVc1lTTXRybkF1UEF6dXpWZUFhaFpiN1RiQzAxSXNXNl96am9wNXNrUzZ6XzFsUGNRTkNFaGNhMGhreVBOZFF0TzRnVm0xandxRUhQTGNjOFRoOVUwSlNGYjBQUmdubGNVMWpQei1CYUZQLXV5RnROdE1TU2pfV09WR0p1N2xHZkNqMTN6SDJqaEFBMmM4dw?oc=5",
+          "theme": "monetary",
+          "time": "2j",
+          "publishedAt": "2026-12-17T23:49:11+00:00",
+          "impact": "low",
+          "source": "Les Affaires"
+        },
+        {
+          "title": {
+            "fr": "Hausse des taux de la BCE: en France, le marché immobilier reste bloqué",
+            "en": "Hausse des taux de la BCE: en France, le marché immobilier reste bloqué"
+          },
+          "url": "https://www.rfi.fr/fr/%C3%A9conomie/20261217-hausse-des-taux-de-la-bce-en-france-le-march%C3%A9-immobilier-reste-bloqu%C3%A9",
+          "theme": "monetary",
+          "time": "2j",
+          "publishedAt": "2026-12-17T23:27:59+00:00",
+          "impact": "high",
           "source": "RFI"
         }
       ]
