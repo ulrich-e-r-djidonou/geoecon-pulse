@@ -7,8 +7,8 @@
       "sourceA": "Frankfurter/BCE",
       "valeurA": 1.4412,
       "sourceB": "Yahoo Finance",
-      "valeurB": 1.4373,
-      "ecart": 0.0027,
+      "valeurB": 1.4356,
+      "ecart": 0.0039,
       "suspect": false
     },
     {
@@ -17,8 +17,8 @@
       "sourceA": "Frankfurter/BCE",
       "valeurA": 6.7042,
       "sourceB": "Yahoo Finance",
-      "valeurB": 6.7062,
-      "ecart": 0.0003,
+      "valeurB": 6.694,
+      "ecart": 0.0015,
       "suspect": false
     },
     {
@@ -27,8 +27,8 @@
       "sourceA": "Frankfurter/BCE",
       "valeurA": 92.38,
       "sourceB": "Yahoo Finance",
-      "valeurB": 92.36,
-      "ecart": 0.0002,
+      "valeurB": 92.79,
+      "ecart": 0.0044,
       "suspect": false
     },
     {
@@ -134,8 +134,8 @@
     {
       "indicateur": "GDP CA",
       "type": "borne_plausibilite",
-      "sourceA": "Banque du Canada (RPM juillet 2026)",
-      "valeurA": 0.7,
+      "sourceA": "Banque du Canada (RPM octobre 2026)",
+      "valeurA": 1.0,
       "sourceB": null,
       "valeurB": "[-15, 20]",
       "ecart": null,
@@ -144,8 +144,8 @@
     {
       "indicateur": "GDP US",
       "type": "borne_plausibilite",
-      "sourceA": "Federal Reserve (SEP juin 2026)",
-      "valeurA": 2.2,
+      "sourceA": "Federal Reserve (SEP décembre 2026, T4 sur T4)",
+      "valeurA": 2.9,
       "sourceB": null,
       "valeurB": "[-15, 20]",
       "ecart": null,
@@ -154,7 +154,7 @@
     {
       "indicateur": "GDP CN",
       "type": "borne_plausibilite",
-      "sourceA": "Conseil d'État",
+      "sourceA": "FMI (WEO octobre 2026)",
       "valeurA": 4.5,
       "sourceB": null,
       "valeurB": "[-15, 20]",
@@ -164,7 +164,7 @@
     {
       "indicateur": "GDP IN",
       "type": "borne_plausibilite",
-      "sourceA": "Fitch Ratings",
+      "sourceA": "RBI (décembre 2026, exercice clos en mars 2027)",
       "valeurA": 7.5,
       "sourceB": null,
       "valeurB": "[-15, 20]",
@@ -174,8 +174,8 @@
     {
       "indicateur": "GDP WORLD",
       "type": "borne_plausibilite",
-      "sourceA": "FMI (WEO juillet 2026)",
-      "valeurA": 3.0,
+      "sourceA": "FMI (WEO octobre 2026)",
+      "valeurA": 3.1,
       "sourceB": null,
       "valeurB": "[-15, 20]",
       "ecart": null,
@@ -184,7 +184,7 @@
     {
       "indicateur": "INFLATION WORLD",
       "type": "borne_plausibilite",
-      "sourceA": "FMI (WEO juillet 2026)",
+      "sourceA": "FMI (WEO octobre 2026)",
       "valeurA": 4.7,
       "sourceB": null,
       "valeurB": "[-5, 30]",
