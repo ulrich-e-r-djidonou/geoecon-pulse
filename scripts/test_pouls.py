@@ -11,6 +11,7 @@ import random
 import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from types import SimpleNamespace
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
@@ -176,6 +177,62 @@ def test_voisins_et_exclus():
     assert reactions[jour[2]]["x"]["voisins"] == []
     assert reactions[jour[2] + "-2"] == {}
     assert bilan["cases"] == 3
+
+
+def tranche(*lignes, **plus):
+    """Réponse de PortWatch, telle que le service la rend."""
+    return {"features": [{"attributes": {"portid": p, "date": j, "n_total": n}}
+                         for p, j, n in lignes], **plus}
+
+
+# Reçu le 22 décembre 2026 avec un code HTTP 200.
+QUOTA = {"error": {"code": 429, "details": [],
+                   "message": "Unable to perform query. Too many requests."}}
+
+
+def rejouer(*reponses, patience=60):
+    """recuperer_passages au 1er juin 2022, donc en deux tranches, face à des
+    réponses écrites d'avance."""
+    attente, demandes = list(reponses), []
+
+    def get(url, params, **_):
+        demandes.append(params["where"].split("'")[1])
+        charge = attente.pop(0)
+        return SimpleNamespace(json=lambda: charge)
+
+    vrai, pouls.requests.get = pouls.requests.get, get
+    try:
+        return pouls.recuperer_passages(date(2022, 6, 1), patience, pause=0), demandes
+    finally:
+        pouls.requests.get = vrai
+
+
+def test_passages_repris_apres_un_refus():
+    """Le refus de quota arrive avec un code 200 : le lire comme un succès
+    viderait la carte."""
+    lus, demandes = rejouer(
+        QUOTA, tranche(("chokepoint6", "2021-12-31", 90)),
+        QUOTA, tranche(("chokepoint6", "2022-01-01", 4), ("chokepoint6", "2022-01-02", None)))
+    assert lus == {"chokepoint6": {date(2021, 12, 31): 90, date(2022, 1, 1): 4}}, lus
+    assert demandes == ["2019-01-01"] * 2 + ["2022-01-01"] * 2, demandes
+
+
+def test_passages_incomplets_refuses():
+    """Une tranche refusée ou coupée fait garder l'ancienne série entière."""
+    bonne = tranche(("chokepoint6", "2021-12-31", 90))
+    coupee = tranche(("chokepoint6", "2022-01-01", 4), exceededTransferLimit=True)
+    for mauvaise in (QUOTA, coupee, {}, {"features": [{"attributes": {}}]}):
+        assert rejouer(bonne, mauvaise, patience=-1)[0] == {}, mauvaise
+
+
+def test_lecture_plus_courte_ecartee():
+    jours = {date(2026, 12, 13): 1, date(2026, 12, 20): 3}
+    tous = {d["pw"]: jours for d in pouls.DETROITS}
+    assert pouls.dernier_jour(tous, "2026-12-13") == date(2026, 12, 20)
+    assert pouls.dernier_jour(tous, "") == date(2026, 12, 20)
+    assert pouls.dernier_jour(tous, "2026-12-27") is None
+    assert pouls.dernier_jour(dict(list(tous.items())[1:]), "") is None
+    assert pouls.dernier_jour({}, "") is None
 
 
 def test_moyennes_mensuelles():
