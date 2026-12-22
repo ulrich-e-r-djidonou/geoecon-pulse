@@ -2,7 +2,7 @@
 """Compose le corps de l'issue qui rappelle ce qui demande une intervention.
 
 Appelé par le workflow quand `update_data.py` sort en 2, ce qui couvre trois
-familles de problèmes distinctes : un indicateur manuel périmé, un écart
+familles de problèmes distinctes : un indicateur ou une série en retard, un écart
 suspect entre deux sources, un flux qui ne répond plus. Écrit sur stdout, en
 UTF-8 quel que soit l'encodage de la console.
 """
@@ -43,16 +43,17 @@ except Exception:
 
 lignes = [f"Dernière exécution du pipeline : {mise_a_jour}.", ""]
 
-lignes.append("### Indicateurs manuels périmés")
+lignes.append("### Indicateurs et séries en retard")
 lignes.append("")
 if perimes:
-    lignes.append("Ces indicateurs n'ont pas de source publique automatisable et ont "
-                  "dépassé le seuil de 100 jours :")
+    lignes.append("Un indicateur daté a dépassé 100 jours, ou une série du pouls "
+                  "(détroits, marchés, risque géopolitique) n'avance plus :")
     lignes.append("")
     lignes += [f"- `{p}`" for p in perimes]
     lignes.append("")
     lignes.append("La marche à suivre, source par source, est dans "
-                  "[MISE_A_JOUR_MANUELLE.md](../blob/master/MISE_A_JOUR_MANUELLE.md).")
+                  "[MISE_A_JOUR_MANUELLE.md](../blob/master/MISE_A_JOUR_MANUELLE.md). Pour une "
+                  "série du pouls, lire le journal de `scripts/pouls.py` dans l'onglet Actions.")
 else:
     lignes.append("Aucun.")
 lignes.append("")

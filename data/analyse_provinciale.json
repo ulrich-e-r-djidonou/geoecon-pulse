@@ -15,47 +15,58 @@
     "2026-08-08 (deuxieme passage) : les listes strengths/weaknesses",
     "ecrivaient encore « Brent a 90$+ » en dur, hors de portee de la",
     "substitution qui ne touchait que le texte `analysis`. Meme defaut que",
-    "celui deja corrige dans `analysis` : passees aux marqueurs."
+    "celui deja corrige dans `analysis` : passees aux marqueurs.",
+    "",
+    "2026-12-21 : textes relus. Les scores de la matrice n'ont pas bouge.",
+    "Corriges : tarifs sur les metaux (50 % depuis le 6 avril, 25 % etait",
+    "perime) ; pic du Brent (138 $ au comptant le 7 avril) ; revenus albertains",
+    "par dollar de WTI (Budget 2026) ; rang du Quebec dans l'aluminium",
+    "(quatrieme mondial, pas premier hors Chine) ; marges de raffinage (elevees",
+    "en 2026, pas comprimees) ; exportations du Nouveau-Brunswick (petrole",
+    "raffine d'abord, pas produits de la mer) ; perequation (20 a 25 % des",
+    "revenus, 35 a 40 % melangeait tous les transferts).",
+    "Non reverifies : parts de PIB, 55 % du canola, 46 % et 81 % pour",
+    "l'Ontario, 51 % des billes de bois, projection de la CPABC."
   ],
   "provincialAnalysis": {
     "shocks": [
       {
         "id": "iran_oil",
         "label": {
-          "fr": "Détroit d'Ormuz fermé, Brent à {{brent}} $",
-          "en": "Strait of Hormuz closed, Brent at ${{brentEn}}"
+          "fr": "Ormuz fermé, Brent à {{brent}} $",
+          "en": "Hormuz closed, Brent at ${{brentEn}}"
         },
         "theme": "energy"
       },
       {
         "id": "us_tariffs",
         "label": {
-          "fr": "Tarifs US 25% acier/aluminium",
-          "en": "US 25% steel/aluminum tariffs"
+          "fr": "Droits américains de 50 % sur l'acier, l'aluminium et le cuivre",
+          "en": "US 50% tariffs on steel, aluminum and copper"
         },
         "theme": "trade"
       },
       {
         "id": "china_canola",
         "label": {
-          "fr": "Accord Canada-Chine (canola/VÉ)",
-          "en": "Canada-China deal (canola/EVs)"
+          "fr": "Entente Canada-Chine sur le canola et les véhicules électriques",
+          "en": "Canada-China arrangement on canola and electric vehicles"
         },
         "theme": "trade"
       },
       {
         "id": "china_slowdown",
         "label": {
-          "fr": "Ralentissement chinois (cible 4,5%)",
-          "en": "Chinese slowdown (4.5% target)"
+          "fr": "4,5 % de croissance prévus en 2026",
+          "en": "4.5% growth forecast for 2026"
         },
         "theme": "trade"
       },
       {
         "id": "weak_cad",
         "label": {
-          "fr": "Dollar canadien à {{cad}} CAD/USD",
-          "en": "Canadian dollar at {{cadEn}} CAD/USD"
+          "fr": "{{cad}} $ CA pour un dollar américain",
+          "en": "C${{cadEn}} to the US dollar"
         },
         "theme": "monetary"
       }
@@ -150,35 +161,53 @@
         },
         "verdictType": "positive",
         "analysis": {
-          "fr": "Le Brent à {{brent}} $/baril reste un choc positif pour l'Alberta, la Saskatchewan et Terre-Neuve-et-Labrador, mais c'est un choc devenu instable : le baril a culminé près de 118 $ en mars après la fermeture du détroit d'Ormuz, est retombé sous 70 $ le 1er juillet à la faveur du protocole d'entente États-Unis – Iran, puis est reparti à la hausse quand l'entente s'est délitée. La rente est réelle, la planification budgétaire ne l'est plus. Le secteur pétrolier et gazier représente environ 25% du PIB albertain (88 Mds$ en 2024, Alberta Economic Dashboard) et 13% du PIB saskatchewanais (Statistique Canada, 2024). Chaque hausse de 10 USD/baril du Brent génère environ 1,2 Md$ de revenus additionnels pour l'Alberta seule (Trésor de l'Alberta, Budget 2025).\n\nLa Saskatchewan bénéficie d'un double avantage : la hausse pétrolière ET l'accord Canada-Chine sur le canola. La province produit 55% du canola canadien (Canola Council of Canada), et la réduction des tarifs chinois de 84% à 15% rouvre un marché de 4 Mds$/an (Affaires mondiales Canada, mars 2026).\n\nRisques : les tarifs américains de 25% sur l'acier affectent les investissements dans les infrastructures pétrolières. Le ralentissement chinois (cible de croissance la plus basse depuis les années 90) réduit la demande mondiale de brut à moyen terme.",
-          "en": "Brent at ${{brentEn}}/barrel remains a positive shock for Alberta, Saskatchewan and Newfoundland & Labrador, but an unstable one: the barrel peaked near $118 in March after the Strait of Hormuz closed, fell below $70 on 1 July under the US-Iran memorandum, then climbed again as that understanding unravelled. The windfall is real; budget planning against it is not. Oil and gas accounts for roughly 25% of Alberta's GDP ($88B in 2024, Alberta Economic Dashboard) and 13% of Saskatchewan's GDP (Statistics Canada, 2024). Each $10 USD/barrel increase in Brent generates approximately $1.2B in additional revenue for Alberta alone (Alberta Treasury, Budget 2025).\n\nSaskatchewan benefits from a double tailwind: oil price surge AND the Canada-China canola deal. The province produces 55% of Canadian canola (Canola Council of Canada), and the tariff reduction from 84% to 15% reopens a $4B/year market (Global Affairs Canada, March 2026).\n\nRisks: US 25% steel tariffs affect investment in oil infrastructure. Chinese slowdown (lowest growth target since the 90s) reduces global crude demand in the medium term."
+          "fr": "Un Brent à {{brent}} $ reste un choc favorable à l'Alberta, à la Saskatchewan et à Terre-Neuve-et-Labrador, mais un choc instable. Le baril au comptant a culminé à 138 $ le 7 avril 2026, est repassé sous 70 $ le 1er juillet, puis a dépassé 135 $ au début d'octobre. La rente est réelle ; bâtir un budget dessus reste un pari.\n\nLe pétrole et le gaz pèsent environ 25 % du PIB albertain (88 milliards de dollars en 2024, Alberta Economic Dashboard) et 13 % de celui de la Saskatchewan (Statistique Canada, 2024). Un dollar américain de plus sur le WTI, maintenu toute l'année, vaut environ 680 millions pour le Trésor albertain. La province attend maintenant 28,6 milliards de revenus tirés des ressources en 2026-2027, contre 13,2 milliards au budget.\n\nLa Saskatchewan gagne aussi par le canola : elle produit 55 % de la récolte canadienne (Canola Council of Canada) et les droits chinois sur la graine sont passés de 84 % à environ 15 %. L'entente court maintenant jusqu'à la fin de 2028.\n\nDeux freins demeurent. Les contre-tarifs canadiens de septembre visent surtout des intrants comme l'acier, ce qui renchérit les chantiers. Le ralentissement chinois pèse sur la demande de brut à moyen terme.",
+          "en": "Brent at ${{brentEn}} remains a favourable shock for Alberta, Saskatchewan and Newfoundland and Labrador, but an unstable one. Spot crude peaked at $138 on April 7, 2026, slipped below $70 on July 1, then climbed past $135 in early October. The windfall is real; building a budget on it is still a gamble.\n\nOil and gas account for roughly 25% of Alberta's GDP (C$88 billion in 2024, Alberta Economic Dashboard) and 13% of Saskatchewan's (Statistics Canada, 2024). One extra US dollar on WTI, sustained over a year, is worth about C$680 million to the Alberta treasury. The province now expects C$28.6 billion in resource revenue in 2026-27, against C$13.2 billion in the budget.\n\nSaskatchewan also gains through canola: it grows 55% of the Canadian crop (Canola Council of Canada), and Chinese duties on the seed fell from 84% to about 15%. The arrangement now runs to the end of 2028.\n\nTwo brakes remain. Canada's September counter-tariffs mostly target inputs such as steel, which makes construction more expensive. The Chinese slowdown weighs on crude demand over the medium term."
         },
         "strengths": {
           "fr": [
-            "Revenus pétroliers exceptionnels (Brent à {{brent}} $)",
-            "Saskatchewan : double gain pétrole + canola",
-            "Dollar canadien faible amplifie les revenus en CAD",
-            "Terre-Neuve : production offshore Hibernia/Terra Nova en pleine capacité"
+            "Revenus pétroliers élevés, avec un Brent à {{brent}} $",
+            "Saskatchewan : double gain, pétrole et canola",
+            "Huard faible, qui gonfle les recettes en dollars canadiens",
+            "Terre-Neuve-et-Labrador : production extracôtière (Hibernia, Terra Nova)"
           ],
           "en": [
-            "Exceptional oil revenues (Brent at ${{brentEn}})",
-            "Saskatchewan: double gain from oil + canola",
-            "Weak Canadian dollar amplifies CAD revenues",
-            "Newfoundland: Hibernia/Terra Nova offshore at full capacity"
+            "High oil revenue, with Brent at ${{brentEn}}",
+            "Saskatchewan: a double gain, oil and canola",
+            "Weak loonie, which lifts receipts in Canadian dollars",
+            "Newfoundland and Labrador: offshore production (Hibernia, Terra Nova)"
           ]
         },
         "weaknesses": {
           "fr": [
-            "Tarifs US de 25% sur l'acier ralentissent les projets d'infrastructure",
-            "Dépendance au cycle pétrolier, devenu instable : Ormuz a rouvert puis refermé en 2026",
-            "Ralentissement chinois réduit la demande structurelle de brut"
+            "Chantiers renchéris par les contre-tarifs sur l'acier",
+            "Dépendance à un cycle pétrolier devenu imprévisible",
+            "Demande chinoise de brut en ralentissement"
           ],
           "en": [
-            "US 25% steel tariffs slow infrastructure projects",
-            "Oil cycle dependence, now unstable: Hormuz reopened then re-closed in 2026",
-            "Chinese slowdown reduces structural crude demand"
+            "Construction made dearer by counter-tariffs on steel",
+            "Dependence on an oil cycle that has become unpredictable",
+            "Slowing Chinese demand for crude"
           ]
-        }
+        },
+        "sources": [
+          {
+            "nom": "Tombe, Université de Calgary",
+            "url": "https://news.ucalgary.ca/news/tombe-oil-price-volatility-upends-alberta-budget-revenue-forecast"
+          },
+          {
+            "nom": "Gouvernement de l'Alberta",
+            "url": "https://www.alberta.ca/revenue.aspx"
+          },
+          {
+            "nom": "EIA, série FRED",
+            "url": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+          },
+          {
+            "nom": "Banque du Canada",
+            "url": "https://www.bankofcanada.ca/publications/mpr-2026-10-28/tariff-assumptions"
+          }
+        ]
       },
       {
         "id": "manufacturing",
@@ -196,37 +225,51 @@
         },
         "verdictType": "negative",
         "analysis": {
-          "fr": "L'Ontario et le Québec subissent la convergence de deux chocs négatifs. Les tarifs américains de 25% sur l'acier et l'aluminium frappent directement le coeur industriel du pays : l'Ontario concentre 46% du PIB manufacturier canadien et 81% de ses exportations de machinerie vont aux États-Unis (Statistique Canada, 2023). Le PIB ontarien a reculé de 0,7% au T2 2025 sous l'impact initial des tarifs (FAO Ontario, 2025).\n\nLe Québec, premier producteur mondial d'aluminium en dehors de la Chine, est particulièrement exposé aux surtaxes américaines. Le secteur de l'aluminium représente 2,8 Mds$ d'exportations annuelles vers les États-Unis (Institut de la statistique du Québec). L'industrie aérospatiale québécoise (Bombardier, CAE, Pratt & Whitney) fait face à des coûts de matériaux en hausse.\n\nFacteur atténuant : le dollar canadien à {{cad}} CAD/USD améliore la compétitivité-prix des exportations non tarifées. La production manufacturière ontarienne a rebondi de 1,0% au T3 2025 après le choc initial.",
-          "en": "Ontario and Quebec face the convergence of two negative shocks. US 25% tariffs on steel and aluminum directly hit the country's industrial heartland: Ontario accounts for 46% of Canadian manufacturing GDP and 81% of its machinery exports go to the US (Statistics Canada, 2023). Ontario GDP contracted 0.7% in Q2 2025 under the initial tariff impact (FAO Ontario, 2025).\n\nQuebec, the world's largest aluminum producer outside China, is particularly exposed to US surcharges. The aluminum sector represents $2.8B in annual exports to the US (Institut de la statistique du Québec). Quebec's aerospace industry (Bombardier, CAE, Pratt & Whitney) faces rising material costs.\n\nMitigating factor: the Canadian dollar at {{cadEn}} CAD/USD improves price competitiveness for non-tariffed exports. Ontario manufacturing output rebounded 1.0% in Q3 2025 after the initial shock."
+          "fr": "L'Ontario et le Québec encaissent deux chocs tarifaires. Les droits américains de 50 % sur l'acier, l'aluminium et le cuivre touchent le cœur industriel du pays. Depuis le 22 août, ceux de l'article 338 s'y ajoutent sur d'autres biens, dont la machinerie, les plastiques et les meubles. La matrice ne note que le premier de ces deux chocs.\n\nL'Ontario concentre 46 % du PIB manufacturier canadien, et 81 % de ses exportations de machinerie vont aux États-Unis (Statistique Canada, 2023). Son PIB avait reculé de 0,7 % au deuxième trimestre de 2025, sous le premier choc tarifaire (FAO Ontario, 2025).\n\nLe Québec produit 90 % de l'aluminium canadien et se classe au quatrième rang mondial pour l'aluminium primaire. Son industrie aéronautique (Bombardier, CAE, Pratt & Whitney) paie ses matériaux plus cher.\n\nUn huard à {{cad}} $ CA pour un dollar américain aide les biens qui passent encore sans droits, soit environ 80 % des exportations canadiennes vers les États-Unis selon la Banque du Canada.",
+          "en": "Ontario and Quebec are absorbing two tariff shocks. The 50% US tariffs on steel, aluminum and copper hit the country's industrial core. Since August 22, the Section 338 tariffs have come on top for other goods, including machinery, plastics and furniture. The matrix scores only the first of these two shocks.\n\nOntario accounts for 46% of Canadian manufacturing GDP, and 81% of its machinery exports go to the United States (Statistics Canada, 2023). Its GDP shrank by 0.7% in the second quarter of 2025 under the first tariff shock (FAO Ontario, 2025).\n\nQuebec makes 90% of Canada's aluminum and ranks fourth in the world for primary aluminum. Its aerospace industry (Bombardier, CAE, Pratt & Whitney) is paying more for materials.\n\nA loonie at C${{cadEn}} to the US dollar helps the goods that still enter duty-free, about 80% of Canadian exports to the United States according to the Bank of Canada."
         },
         "strengths": {
           "fr": [
-            "Dollar faible améliore la compétitivité hors tarifs",
-            "Diversification sectorielle (tech, services financiers en Ontario)",
-            "Hydroélectricité québécoise : immunité partielle au choc pétrolier",
-            "Rebond manufacturier au T3 2025 (+1,0% en Ontario)"
+            "Environ 80 % des exportations canadiennes vers les États-Unis restent sans droits",
+            "Huard faible, favorable aux biens non tarifés",
+            "Services financiers et technologies en Ontario",
+            "Hydroélectricité québécoise, moins exposée au choc pétrolier"
           ],
           "en": [
-            "Weak dollar improves non-tariff competitiveness",
-            "Sectoral diversification (tech, financial services in Ontario)",
-            "Quebec hydroelectricity: partial immunity to oil shock",
-            "Manufacturing rebound in Q3 2025 (+1.0% in Ontario)"
+            "About 80% of Canadian exports to the United States remain duty-free",
+            "Weak loonie, a help for goods without tariffs",
+            "Financial services and technology in Ontario",
+            "Quebec hydroelectricity, less exposed to the oil shock"
           ]
         },
         "weaknesses": {
           "fr": [
-            "Tarifs de 25% : impact direct sur 46% du PIB manufacturier canadien",
-            "Aluminium québécois : 2,8 Mds$ d'exports vers les US menacés",
-            "Pétrole à {{brent}} $ : hausse des coûts de transport et d'intrants",
-            "Incertitude CUSMA pèse sur les décisions d'investissement"
+            "Droits de 50 % sur l'acier, l'aluminium et le cuivre",
+            "Article 338 : 50 % sur d'autres biens, même conformes à l'ACEUM",
+            "Transport et intrants plus chers avec un Brent à {{brent}} $",
+            "ACEUM soumis à des révisions annuelles"
           ],
           "en": [
-            "25% tariffs: direct impact on 46% of Canadian manufacturing GDP",
-            "Quebec aluminum: $2.8B in US exports threatened",
-            "Oil at ${{brentEn}}: rising transport and input costs",
-            "CUSMA uncertainty weighs on investment decisions"
+            "50% tariffs on steel, aluminum and copper",
+            "Section 338: 50% on other goods, even USMCA-compliant ones",
+            "Dearer transport and inputs with Brent at ${{brentEn}}",
+            "USMCA subject to yearly reviews"
           ]
-        }
+        },
+        "sources": [
+          {
+            "nom": "PwC Canada, article 232",
+            "url": "https://www.pwc.com/ca/en/services/tax/publications/tax-insights/us-tariffs-steel-aluminum-copper-imports-2026.html"
+          },
+          {
+            "nom": "Banque du Canada",
+            "url": "https://www.bankofcanada.ca/publications/mpr-2026-10-28/tariff-assumptions"
+          },
+          {
+            "nom": "Gouvernement du Québec, aluminium",
+            "url": "https://www.quebec.ca/gouvernement/ministeres-organismes/economie/publications/portraits-industries/aluminium"
+          }
+        ]
       },
       {
         "id": "resources",
@@ -245,37 +288,38 @@
         },
         "verdictType": "neutral",
         "analysis": {
-          "fr": "La Colombie-Britannique est la province la plus exposée au ralentissement chinois. La Chine absorbe 51% des exportations de billes de bois brut de la C.-B. (BC Forest Product Exports, 2025), et les exportations forestières ont reculé de 8% en 2025. Le secteur forestier est pris en étau entre les tarifs américains sur le bois d'oeuvre et la demande chinoise en berne. La province a signé un protocole d'entente avec la Chine pour développer le marché du bois d'oeuvre (gouvernement de la C.-B., 2025).\n\nLe Manitoba bénéficie modérément de l'accord canola avec la Chine — la province est le troisième producteur canadien. L'Île-du-Prince-Édouard, dont l'économie repose sur l'agriculture (pommes de terre) et la pêche, profite du dollar faible pour ses exportations mais subit la hausse des coûts énergétiques.\n\nLa croissance de la C.-B. est projetée à 1,5% en 2026 (CPABC, Q1 2026), sous la moyenne nationale, reflétant ces vents contraires.",
-          "en": "British Columbia is the province most exposed to the Chinese slowdown. China absorbs 51% of BC's raw log exports (BC Forest Product Exports, 2025), and forestry exports fell 8% in 2025. The forestry sector is caught between US lumber tariffs and declining Chinese demand. The province signed an MOU with China to develop the softwood lumber market (BC Government, 2025).\n\nManitoba moderately benefits from the canola deal with China — the province is Canada's third-largest canola producer. Prince Edward Island, whose economy relies on agriculture (potatoes) and fishing, benefits from the weak dollar for exports but faces rising energy costs.\n\nBC growth is projected at 1.5% in 2026 (CPABC, Q1 2026), below the national average, reflecting these headwinds."
+          "fr": "La Colombie-Britannique est la province la plus exposée au ralentissement chinois. La Chine absorbe 51 % de ses exportations de billes de bois brut (BC Forest Product Exports, 2025), et les exportations forestières ont reculé de 8 % en 2025. Le secteur est pris entre les droits américains sur le bois d'œuvre et une demande chinoise en baisse.\n\nLe Manitoba profite modérément de l'entente sur le canola, dont il est le troisième producteur canadien. L'Île-du-Prince-Édouard, qui vit de la pomme de terre et de la pêche, gagne au huard faible et perd à l'énergie chère.\n\nLa croissance britanno-colombienne était projetée à 1,5 % pour 2026 au premier trimestre (CPABC).",
+          "en": "British Columbia is the province most exposed to the Chinese slowdown. China takes 51% of its raw log exports (BC Forest Product Exports, 2025), and forestry exports fell by 8% in 2025. The sector is caught between US softwood duties and falling Chinese demand.\n\nManitoba gains moderately from the canola arrangement, as Canada's third-largest producer. Prince Edward Island, which lives off potatoes and fishing, gains from the weak loonie and loses from expensive energy.\n\nIn the first quarter, British Columbia's growth was projected at 1.5% for 2026 (CPABC)."
         },
         "strengths": {
           "fr": [
-            "C.-B. : diversification vers les marchés asiatiques (protocole avec la Chine)",
-            "Manitoba : bénéficiaire de l'accord canola",
-            "Dollar faible stimule les exports agricoles et halieutiques",
-            "C.-B. : secteur tech (Vancouver) peu exposé aux tarifs"
+            "C.-B. : protocole d'entente avec la Chine sur le bois d'œuvre (2025)",
+            "Manitoba : bénéficiaire de l'entente sur le canola",
+            "Huard faible, favorable aux ventes agricoles et halieutiques",
+            "C.-B. : secteur technologique de Vancouver peu exposé aux droits"
           ],
           "en": [
-            "BC: diversifying to Asian markets (MOU with China)",
-            "Manitoba: canola deal beneficiary",
-            "Weak dollar boosts agricultural and fishery exports",
-            "BC: tech sector (Vancouver) less exposed to tariffs"
+            "BC: memorandum with China on softwood lumber (2025)",
+            "Manitoba: a beneficiary of the canola arrangement",
+            "Weak loonie, a help for farm and fishery sales",
+            "BC: Vancouver's tech sector, little exposed to tariffs"
           ]
         },
         "weaknesses": {
           "fr": [
-            "C.-B. : 51% des exports de bois brut vont en Chine — vulnérable au ralentissement",
-            "Exports forestières en recul de 8% en 2025",
-            "Hausse des coûts énergétiques pour les provinces importatrices",
-            "Î.-P.-É. : économie trop petite pour absorber les chocs"
+            "C.-B. : 51 % des billes de bois brut partent en Chine",
+            "Exportations forestières en recul de 8 % en 2025",
+            "Énergie plus chère pour les provinces importatrices",
+            "Î.-P.-É. : petite économie, peu de marge pour absorber un choc"
           ],
           "en": [
-            "BC: 51% of raw log exports go to China — vulnerable to slowdown",
+            "BC: 51% of raw logs go to China",
             "Forestry exports down 8% in 2025",
-            "Rising energy costs for importing provinces",
-            "PEI: economy too small to absorb shocks"
+            "Dearer energy for importing provinces",
+            "PEI: a small economy with little room to absorb a shock"
           ]
-        }
+        },
+        "sources": []
       },
       {
         "id": "atlantic",
@@ -293,37 +337,47 @@
         },
         "verdictType": "negative",
         "analysis": {
-          "fr": "Le Nouveau-Brunswick et la Nouvelle-Écosse sont les provinces les plus vulnérables au choc pétrolier par le canal des coûts. Importatrices nettes d'énergie, elles subissent la hausse du Brent sans en tirer de revenus. Le Nouveau-Brunswick héberge la seule raffinerie majeure de l'Est (Irving Oil, Saint John), qui traite 320 000 barils/jour, mais les marges de raffinage sont comprimées par la volatilité des prix du brut.\n\nL'exposition directe aux tarifs américains est limitée : les exportations atlantiques sont dominées par les produits de la mer (homard, crabe), largement exemptés des surtaxes. Le dollar faible est un facteur positif pour ces exportations.\n\nLe risque principal est indirect : le ralentissement manufacturier en Ontario et au Québec réduit les transferts fédéraux de péréquation dont dépendent ces provinces (35 à 40% des revenus provinciaux, Finances Canada).",
-          "en": "New Brunswick and Nova Scotia are the most vulnerable provinces to the oil shock through the cost channel. As net energy importers, they bear higher Brent prices without earning revenues. New Brunswick hosts the only major eastern refinery (Irving Oil, Saint John), processing 320,000 barrels/day, but refining margins are squeezed by crude price volatility.\n\nDirect exposure to US tariffs is limited: Atlantic exports are dominated by seafood (lobster, crab), largely exempt from surcharges. The weak dollar is a positive factor for these exports.\n\nThe main risk is indirect: the manufacturing slowdown in Ontario and Quebec reduces federal equalization transfers on which these provinces depend (35 to 40% of provincial revenues, Finance Canada)."
+          "fr": "Importatrices nettes d'énergie, le Nouveau-Brunswick et la Nouvelle-Écosse subissent le choc pétrolier par les coûts, sans en tirer de redevances.\n\nLe Nouveau-Brunswick amortit le choc par sa raffinerie de Saint John (Irving Oil, 320 000 barils par jour). Le pétrole raffiné lui a rapporté 8,3 milliards de dollars d'exportations en 2025, loin devant les crustacés (1,0 milliard), et la Banque du Canada juge les marges de raffinage élevées en 2026.\n\nL'exposition aux tarifs reste limitée, même si 90 % des exportations néo-brunswickoises vont aux États-Unis : l'énergie et certains poissons échappent aux droits de l'article 338.\n\nLe risque principal est indirect. La péréquation représente de 20 à 25 % des revenus des provinces maritimes en 2026-2027 (Institut Fraser). Un ralentissement prolongé en Ontario et au Québec freinerait la croissance de cette enveloppe.",
+          "en": "As net energy importers, New Brunswick and Nova Scotia take the oil shock through costs, without earning royalties from it.\n\nNew Brunswick cushions the shock with its Saint John refinery (Irving Oil, 320,000 barrels a day). Refined oil earned it C$8.3 billion in exports in 2025, far ahead of crustaceans (C$1.0 billion), and the Bank of Canada describes refining margins as elevated in 2026.\n\nTariff exposure remains limited, even though 90% of New Brunswick's exports go to the United States: energy and some fish are exempt from the Section 338 duties.\n\nThe main risk is indirect. Equalization represents 20 to 25% of Maritime provincial revenue in 2026-27 (Fraser Institute). A prolonged slowdown in Ontario and Quebec would slow the growth of that envelope."
         },
         "strengths": {
           "fr": [
-            "Faible exposition directe aux tarifs US",
-            "Exports de produits de la mer peu affectés",
-            "Dollar faible bénéficie aux exports de homard/crabe",
-            "Irving Oil : capacité de raffinage stratégique"
+            "Énergie et certains poissons exemptés des droits de l'article 338",
+            "Nouveau-Brunswick : 8,3 milliards d'exportations de pétrole raffiné en 2025",
+            "Huard faible, favorable au homard et au crabe"
           ],
           "en": [
-            "Low direct exposure to US tariffs",
-            "Seafood exports largely unaffected",
-            "Weak dollar benefits lobster/crab exports",
-            "Irving Oil: strategic refining capacity"
+            "Energy and some fish exempt from the Section 338 duties",
+            "New Brunswick: C$8.3 billion in refined oil exports in 2025",
+            "Weak loonie, a help for lobster and crab"
           ]
         },
         "weaknesses": {
           "fr": [
-            "Importatrices nettes d'énergie — plein impact du pétrole à {{brent}} $",
-            "Dépendance aux transferts fédéraux (35-40% des revenus)",
-            "Ralentissement ON/QC réduit la base de péréquation",
-            "Marges de raffinage comprimées par la volatilité du brut"
+            "Facture énergétique alourdie par un Brent à {{brent}} $",
+            "Péréquation : de 20 à 25 % des revenus provinciaux",
+            "Nouveau-Brunswick : 90 % des exportations vont à un seul client"
           ],
           "en": [
-            "Net energy importers — full impact of oil at ${{brentEn}}",
-            "Dependence on federal transfers (35-40% of revenues)",
-            "ON/QC slowdown reduces equalization base",
-            "Refining margins squeezed by crude price volatility"
+            "Heavier energy bill with Brent at ${{brentEn}}",
+            "Equalization: 20 to 25% of provincial revenue",
+            "New Brunswick: 90% of exports go to a single customer"
           ]
-        }
+        },
+        "sources": [
+          {
+            "nom": "Bibliothèque du Parlement",
+            "url": "https://lop.parl.ca/sites/PublicWebsite/default/en_CA/ResearchPublications/TradeAndInvestment/2026506E"
+          },
+          {
+            "nom": "Institut Fraser",
+            "url": "https://www.fraserinstitute.org/fr/commentary/new-equalization-schedule-shows-maritimes-remain-heavily-reliant-ottawa"
+          },
+          {
+            "nom": "Maison-Blanche, article 338",
+            "url": "https://www.whitehouse.gov/fact-sheets/2026/07/fact-sheet-president-donald-j-trump-imposes-additional-tariffs-on-canada/"
+          }
+        ]
       }
     ]
   }

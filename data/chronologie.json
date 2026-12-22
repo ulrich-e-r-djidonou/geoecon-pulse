@@ -1,85 +1,161 @@
 {
   "_lisezMoi": [
-    "Chronologie des chocs geoeconomiques. Source unique de verite : ce",
-    "fichier est recopie tel quel dans indicators.json a chaque passage du",
-    "pipeline, ce qui evite qu'une mise a jour automatique ecrase une entree",
-    "ecrite a la main.",
+    "Chronologie des chocs geoeconomiques. Source unique de verite : lue par",
+    "scripts/pouls.py, qui mesure la reaction des marches a chaque evenement,",
+    "et recopiee dans indicators.json par scripts/update_data.py.",
     "",
     "Regle : chaque evenement doit etre verifiable. Le champ `source` porte",
-    "l'URL consultee. Ne rien ajouter qui ne soit pas date et attribuable.",
+    "l'URL consultee ; elle est publiee sur le site. Ne rien ajouter qui ne",
+    "soit pas date et attribuable.",
     "",
-    "Derniere revision manuelle : 2026-08-08. La version precedente s'arretait",
-    "au 14 mars 2026 et decrivait encore le detroit d'Ormuz comme ferme depuis",
-    "mars, sans mentionner ni la reouverture de juin ni sa refermeture de",
-    "juillet."
+    "`etude`: false exclut de l'etude d'evenement les entrees qui decrivent",
+    "elles-memes un cours : mesurer la reaction du Brent au pic du Brent",
+    "n'aurait pas de sens. `majeur`: true marque un arret dans la relecture ;",
+    "`court` est alors le nom abrege de l'evenement, pour les phrases du site.",
+    "",
+    "Derniere revision manuelle : 2026-12-21. Corrections de cette revision :",
+    "- le pic du Brent etait date du 2 mars 2026 ; ce jour-la le baril valait",
+    "  77 $. Le comptant a culmine a 138,21 $ le 7 avril (EIA, serie FRED",
+    "  DCOILBRENTEU) et le contrat a terme a 118 $ le 31 mars ;",
+    "- la cible de croissance chinoise date du 5 mars, pas du 6 ;",
+    "- le protocole Etats-Unis - Iran date du 17 juin, pas du 18 ;",
+    "- l'entree « Bloomberg : -1,5 a 2 % de PIB canadien » est retiree, faute",
+    "  d'avoir retrouve sa source ;",
+    "- vingt et un evenements ajoutes, dont l'arret de la Cour supreme du 20",
+    "  fevrier, la guerre des navires en mer Noire et tout ce qui a suivi le",
+    "  7 aout."
   ],
   "evenements": [
+    {
+      "date": "2026-01-16",
+      "title": {
+        "fr": "Ottawa et Pékin s'entendent : droits chinois réduits sur le canola, tarifs canadiens allégés sur les véhicules électriques",
+        "en": "Ottawa and Beijing strike a deal: lower Chinese duties on canola, lower Canadian tariffs on electric vehicles"
+      },
+      "regions": [
+        "CA",
+        "CN"
+      ],
+      "theme": "trade",
+      "source": "https://www.aljazeera.com/economy/2026/1/16/canada-china-strike-trade-deals-to-slash-tariffs-on-evs-canola"
+    },
     {
       "date": "2026-02-06",
       "title": {
         "fr": "Washington ramène de 50 % à 18 % les droits sur les exportations indiennes",
         "en": "Washington cuts tariffs on Indian exports from 50% to 18%"
       },
-      "regions": ["US", "IN"],
+      "regions": [
+        "US",
+        "IN"
+      ],
       "theme": "trade",
       "source": "https://www.whitehouse.gov/fact-sheets/2026/02/fact-sheet-the-united-states-and-india-announce-historic-trade-deal/"
     },
     {
-      "date": "2026-02-28",
+      "date": "2026-02-20",
       "title": {
-        "fr": "Les États-Unis et Israël lancent des frappes contre l'Iran ; Téhéran ferme le détroit d'Ormuz",
-        "en": "US and Israel launch strikes against Iran; Tehran closes the Strait of Hormuz"
+        "fr": "La Cour suprême américaine invalide les tarifs fondés sur l'IEEPA ; une surtaxe de l'article 122 les remplace quatre jours plus tard",
+        "en": "The US Supreme Court strikes down the IEEPA tariffs; a Section 122 surcharge replaces them four days later"
       },
-      "regions": ["US", "WORLD"],
-      "theme": "geopolitics",
-      "source": "https://commonslibrary.parliament.uk/research-briefings/cbp-10636/"
+      "regions": [
+        "US",
+        "WORLD"
+      ],
+      "theme": "trade",
+      "source": "https://www.bakerdonelson.com/trade-policy-shifts-ieepa-tariffs-end-section-122-begins-and-sections-301-and-232-activity-grows",
+      "majeur": true,
+      "court": {
+        "fr": "l'arrêt de la Cour suprême sur les tarifs",
+        "en": "the Supreme Court tariff ruling"
+      }
     },
     {
-      "date": "2026-03-02",
+      "date": "2026-02-28",
       "title": {
-        "fr": "Le Brent culmine près de 118 $/baril, environ 64 % au-dessus de son niveau d'avant la fermeture",
-        "en": "Brent peaks near $118/barrel, about 64% above its pre-closure level"
+        "fr": "Les États-Unis et Israël frappent l'Iran ; Téhéran ferme le détroit d'Ormuz",
+        "en": "The US and Israel strike Iran; Tehran closes the Strait of Hormuz"
       },
-      "regions": ["WORLD"],
-      "theme": "energy",
-      "source": "https://oilprice.com/Latest-Energy-News/World-News/Goldman-Another-Month-of-Hormuz-Closure-Means-Over-100-Brent-Throughout-2026.html"
+      "regions": [
+        "US",
+        "WORLD"
+      ],
+      "theme": "geopolitics",
+      "source": "https://commonslibrary.parliament.uk/research-briefings/cbp-10636/",
+      "majeur": true,
+      "court": {
+        "fr": "la fermeture d'Ormuz",
+        "en": "the closing of Hormuz"
+      }
     },
     {
       "date": "2026-03-05",
       "title": {
-        "fr": "Bloomberg : les tarifs américains ont amputé le PIB canadien de 1,5 à 2 %",
-        "en": "Bloomberg: US tariffs cut Canadian GDP by 1.5-2%"
+        "fr": "Pékin fixe sa cible de croissance à 4,5-5 %, la plus basse depuis 1991",
+        "en": "Beijing sets its growth target at 4.5-5%, the lowest since 1991"
       },
-      "regions": ["CA", "US"],
-      "theme": "trade"
-    },
-    {
-      "date": "2026-03-06",
-      "title": {
-        "fr": "Pékin fixe sa cible de croissance la plus basse depuis les années 1990",
-        "en": "Beijing sets its lowest growth target since the 1990s"
-      },
-      "regions": ["CN"],
-      "theme": "trade"
+      "regions": [
+        "CN"
+      ],
+      "theme": "trade",
+      "source": "https://www.aljazeera.com/news/2026/3/5/china-economic-growth-target-set-below-5-for-the-first-time-at-key-meeting"
     },
     {
       "date": "2026-03-11",
       "title": {
-        "fr": "L'USTR lance de nouvelles enquêtes Section 301 contre la Chine",
-        "en": "USTR launches new Section 301 investigations against China"
+        "fr": "L'USTR ouvre des enquêtes de l'article 301 sur les surcapacités industrielles de seize économies, dont la Chine",
+        "en": "USTR opens Section 301 investigations into industrial overcapacity in sixteen economies, China included"
       },
-      "regions": ["US", "CN"],
-      "theme": "trade"
+      "regions": [
+        "US",
+        "CN",
+        "WORLD"
+      ],
+      "theme": "trade",
+      "source": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/march/ustr-initiates-section-301-investigations-relating-structural-excess-capacity-and-production"
+    },
+    {
+      "date": "2026-04-07",
+      "title": {
+        "fr": "Le Brent au comptant culmine à 138 $, près du double de son niveau du 27 février",
+        "en": "Spot Brent peaks at $138, close to double its level of February 27"
+      },
+      "regions": [
+        "WORLD"
+      ],
+      "theme": "energy",
+      "source": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
+      "etude": false
     },
     {
       "date": "2026-04-08",
       "title": {
-        "fr": "Cessez-le-feu négocié par Islamabad : réouverture partielle d'Ormuz, le Brent repasse sous 100 $",
-        "en": "Islamabad-brokered ceasefire: partial reopening of Hormuz, Brent falls below $100"
+        "fr": "Cessez-le-feu de deux semaines négocié à Islamabad ; le Brent à terme repasse sous 100 $",
+        "en": "Two-week ceasefire brokered in Islamabad; Brent futures fall back below $100"
       },
-      "regions": ["WORLD"],
+      "regions": [
+        "WORLD"
+      ],
       "theme": "energy",
-      "source": "https://www.newsonair.gov.in/us-iran-agree-for-two-week-ceasefire-with-safe-passage-through-strait-of-hormuz"
+      "source": "https://www.newsonair.gov.in/us-iran-agree-for-two-week-ceasefire-with-safe-passage-through-strait-of-hormuz",
+      "majeur": true,
+      "court": {
+        "fr": "le cessez-le-feu d'Islamabad",
+        "en": "the Islamabad ceasefire"
+      }
+    },
+    {
+      "date": "2026-04-13",
+      "title": {
+        "fr": "Washington impose un contre-blocus aux navires qui se rendent dans les ports iraniens",
+        "en": "Washington imposes a counter-blockade on ships bound for Iranian ports"
+      },
+      "regions": [
+        "US",
+        "WORLD"
+      ],
+      "theme": "geopolitics",
+      "source": "https://commonslibrary.parliament.uk/research-briefings/cbp-10636/"
     },
     {
       "date": "2026-04-18",
@@ -87,7 +163,9 @@
         "fr": "L'Iran referme officiellement le détroit, invoquant le blocus portuaire américain",
         "en": "Iran formally re-closes the strait, citing the US port blockade"
       },
-      "regions": ["WORLD"],
+      "regions": [
+        "WORLD"
+      ],
       "theme": "geopolitics",
       "source": "https://commonslibrary.parliament.uk/research-briefings/cbp-10636/"
     },
@@ -97,7 +175,10 @@
         "fr": "L'accord commercial Inde – États-Unis est retardé par une décision tarifaire américaine et la guerre en Iran",
         "en": "The India-US trade agreement is delayed by a US tariff ruling and the Iran war"
       },
-      "regions": ["IN", "US"],
+      "regions": [
+        "IN",
+        "US"
+      ],
       "theme": "trade",
       "source": "https://www.cnbc.com/2026/04/24/india-trade-deal-delay-us-tariff-ruling-iran-war-risk.html"
     },
@@ -107,19 +188,30 @@
         "fr": "Ottawa demande une reconduction de l'ACEUM pour seize ans et l'ouverture de discussions sectorielles",
         "en": "Ottawa seeks a 16-year USMCA renewal and sectoral tariff talks"
       },
-      "regions": ["CA", "US"],
+      "regions": [
+        "CA",
+        "US"
+      ],
       "theme": "trade",
       "source": "https://www.aljazeera.com/economy/2026/6/2/canada-seeks-usmca-renewal-for-16-years-sector-tariff-discussions"
     },
     {
-      "date": "2026-06-18",
+      "date": "2026-06-17",
       "title": {
-        "fr": "Un protocole d'entente États-Unis – Iran met fin au conflit et rouvre le détroit d'Ormuz",
-        "en": "A US-Iran memorandum of understanding ends the conflict and reopens the Strait of Hormuz"
+        "fr": "Washington et Téhéran signent un protocole d'entente censé mettre fin à la guerre et au blocus d'Ormuz",
+        "en": "Washington and Tehran sign a memorandum meant to end the war and the Hormuz blockade"
       },
-      "regions": ["WORLD", "US"],
+      "regions": [
+        "WORLD",
+        "US"
+      ],
       "theme": "geopolitics",
-      "source": "https://www.marketscale.com/industries/energy/eia-slashes-oil-price-forecast-14-after-us-iran-deal-reopens-strait-of-hormuz"
+      "source": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis",
+      "majeur": true,
+      "court": {
+        "fr": "le protocole d'entente avec l'Iran",
+        "en": "the memorandum with Iran"
+      }
     },
     {
       "date": "2026-07-01",
@@ -127,29 +219,55 @@
         "fr": "Washington refuse de reconduire l'ACEUM en l'état ; l'accord survit mais passe à des révisions annuelles",
         "en": "Washington declines to renew USMCA as it stands; the deal survives but shifts to yearly reviews"
       },
-      "regions": ["CA", "US"],
+      "regions": [
+        "CA",
+        "US"
+      ],
       "theme": "trade",
       "source": "https://www.cnbc.com/2026/07/01/trump-usmca-canada-mexico-trade-treaty.html"
     },
     {
       "date": "2026-07-01",
       "title": {
-        "fr": "Le Brent retombe sous 70 $, son niveau d'avant la fermeture du détroit",
-        "en": "Brent falls back below $70, its level before the strait closed"
+        "fr": "Le Brent au comptant repasse sous 70 $, sous son niveau d'avant la fermeture du détroit",
+        "en": "Spot Brent falls back below $70, under its level before the strait closed"
       },
-      "regions": ["WORLD"],
+      "regions": [
+        "WORLD"
+      ],
       "theme": "energy",
-      "source": "https://www.marketscale.com/industries/energy/eia-slashes-oil-price-forecast-14-after-us-iran-deal-reopens-strait-of-hormuz"
+      "source": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
+      "etude": false
+    },
+    {
+      "date": "2026-07-08",
+      "title": {
+        "fr": "Donald Trump déclare l'entente avec l'Iran « terminée » ; Téhéran referme Ormuz quatre jours plus tard",
+        "en": "Donald Trump declares the Iran deal “over”; Tehran re-closes Hormuz four days later"
+      },
+      "regions": [
+        "WORLD",
+        "US"
+      ],
+      "theme": "geopolitics",
+      "source": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis",
+      "majeur": true,
+      "court": {
+        "fr": "la rupture de l'entente avec l'Iran",
+        "en": "the end of the understanding with Iran"
+      }
     },
     {
       "date": "2026-07-10",
       "title": {
-        "fr": "L'entente se délite après des attaques sur des navires marchands ; Ormuz redevient impraticable au trafic courant",
-        "en": "The agreement unravels after attacks on merchant vessels; Hormuz is again effectively closed to routine traffic"
+        "fr": "La Russie ferme le détroit de Kertch après une attaque ukrainienne contre treize navires en mer d'Azov",
+        "en": "Russia closes the Kerch Strait after a Ukrainian attack on thirteen vessels in the Sea of Azov"
       },
-      "regions": ["WORLD"],
-      "theme": "energy",
-      "source": "https://finance.yahoo.com/energy/articles/implications-renewed-closure-strait-hormuz-070646525.html"
+      "regions": [
+        "WORLD"
+      ],
+      "theme": "geopolitics",
+      "source": "https://euromaidanpress.com/2026/07/11/russia-halts-don-azov-channel-shipping-closes-kerch-strait-after-ukrainian-tanker-strikes/"
     },
     {
       "date": "2026-07-15",
@@ -157,9 +275,49 @@
         "fr": "La Banque du Canada maintient son taux directeur à 2,25 % pour une sixième décision d'affilée",
         "en": "The Bank of Canada holds its policy rate at 2.25% for a sixth consecutive decision"
       },
-      "regions": ["CA"],
+      "regions": [
+        "CA"
+      ],
       "theme": "monetary",
       "source": "https://www.bankofcanada.ca/2026/07/fad-press-release-2026-07-15/"
+    },
+    {
+      "date": "2026-07-20",
+      "title": {
+        "fr": "Washington invoque l'article 338 contre le Canada : 50 % sur une liste qui va du vin aux bâtons de hockey",
+        "en": "Washington invokes Section 338 against Canada: 50% on a list running from wine to hockey sticks"
+      },
+      "regions": [
+        "US",
+        "CA"
+      ],
+      "theme": "trade",
+      "source": "https://www.whitehouse.gov/fact-sheets/2026/07/fact-sheet-president-donald-j-trump-imposes-additional-tariffs-on-canada/"
+    },
+    {
+      "date": "2026-07-23",
+      "title": {
+        "fr": "Plus aucun navire dans le corridor ukrainien de la mer Noire, une première depuis 2023",
+        "en": "No ships left in Ukraine's Black Sea corridor, a first since 2023"
+      },
+      "regions": [
+        "WORLD"
+      ],
+      "theme": "geopolitics",
+      "source": "https://maritime-executive.com/article/shipping-suspended-on-ukraine-s-black-sea-corridor-due-to-increased-attacks"
+    },
+    {
+      "date": "2026-07-24",
+      "title": {
+        "fr": "Les États-Unis imposent des droits de 10 % ou 12,5 % à soixante économies au titre du travail forcé",
+        "en": "The US imposes 10% or 12.5% duties on sixty economies over forced labour"
+      },
+      "regions": [
+        "US",
+        "WORLD"
+      ],
+      "theme": "trade",
+      "source": "https://www.ustr.gov/about/policy-offices/press-office/fact-sheets/2026/july/fact-sheet-ustr-section-301-action-response-failure-60-economies-ban-imports-produced-forced-labor"
     },
     {
       "date": "2026-07-24",
@@ -167,7 +325,10 @@
         "fr": "Pékin interdit l'exportation de terres rares vers quatorze entreprises européennes",
         "en": "Beijing bans rare earth exports to fourteen European companies"
       },
-      "regions": ["CN", "WORLD"],
+      "regions": [
+        "CN",
+        "WORLD"
+      ],
       "theme": "tech",
       "source": "https://www.spglobal.com/energy/en/news-research/latest-news/metals/072426-china-bans-rare-earth-exports-to-14-european-companies"
     },
@@ -177,7 +338,9 @@
         "fr": "La Fed maintient sa fourchette à 3,50 – 3,75 %, avec trois dissidences sur douze voix",
         "en": "The Fed holds its range at 3.50-3.75%, with three dissents out of twelve votes"
       },
-      "regions": ["US"],
+      "regions": [
+        "US"
+      ],
       "theme": "monetary",
       "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm"
     },
@@ -187,7 +350,10 @@
         "fr": "La Chine durcit le contrôle des exportations de pièces de drones vers les États-Unis",
         "en": "China tightens export controls on drone parts bound for the United States"
       },
-      "regions": ["CN", "US"],
+      "regions": [
+        "CN",
+        "US"
+      ],
       "theme": "tech",
       "source": "https://www.globaltimes.cn/page/202608/1367569.shtml"
     },
@@ -197,9 +363,205 @@
         "fr": "Le Canada crée 75 000 emplois en juillet ; le chômage recule à 6,4 %, son plus bas depuis juillet 2024",
         "en": "Canada adds 75,000 jobs in July; unemployment falls to 6.4%, its lowest since July 2024"
       },
-      "regions": ["CA"],
+      "regions": [
+        "CA"
+      ],
       "theme": "monetary",
       "source": "https://www150.statcan.gc.ca/n1/daily-quotidien/260807/dq260807a-eng.htm"
+    },
+    {
+      "date": "2026-08-22",
+      "title": {
+        "fr": "Les tarifs de l'article 338 entrent en vigueur, au lendemain de la suspension des négociations par Ottawa",
+        "en": "The Section 338 tariffs take effect, a day after Ottawa suspends the talks"
+      },
+      "regions": [
+        "CA",
+        "US"
+      ],
+      "theme": "trade",
+      "source": "https://www.pm.gc.ca/en/news/speeches/2026/08/22/prime-minister-carney-delivers-remarks-canada-us-trade-negotiations",
+      "majeur": true,
+      "court": {
+        "fr": "les tarifs de l'article 338 contre le Canada",
+        "en": "the Section 338 tariffs on Canada"
+      }
+    },
+    {
+      "date": "2026-09-08",
+      "title": {
+        "fr": "Le Canada riposte sur 27,6 G$ de biens américains ; Washington répond par des interdictions d'importation",
+        "en": "Canada retaliates on C$27.6B of US goods; Washington answers with import bans"
+      },
+      "regions": [
+        "CA",
+        "US"
+      ],
+      "theme": "trade",
+      "source": "https://www.canada.ca/en/department-finance/news/2026/08/canada-announces-targeted-countermeasures-and-substantive-support-for-workers-and-businesses-in-response-to-us-tariffs.html",
+      "majeur": true,
+      "court": {
+        "fr": "la riposte canadienne",
+        "en": "Canada's retaliation"
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "title": {
+        "fr": "La Fed relève son taux d'un quart de point, à 3,75 – 4 %, à l'unanimité",
+        "en": "The Fed raises its rate by a quarter point to 3.75-4%, unanimously"
+      },
+      "regions": [
+        "US"
+      ],
+      "theme": "monetary",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm"
+    },
+    {
+      "date": "2026-09-23",
+      "title": {
+        "fr": "À l'arrivée de Xi Jinping à Washington, la trêve commerciale est prolongée jusqu'au 10 janvier 2027",
+        "en": "As Xi Jinping lands in Washington, the trade truce is extended to January 10, 2027"
+      },
+      "regions": [
+        "US",
+        "CN"
+      ],
+      "theme": "trade",
+      "source": "https://www.aljazeera.com/economy/2026/9/24/hostile-but-hooked-whats-behind-the-us-china-trade-truce-extension"
+    },
+    {
+      "date": "2026-10-02",
+      "title": {
+        "fr": "Nouvelle poussée du Brent au comptant, à 136 $, dans la semaine la plus violente à Ormuz depuis le début de la guerre",
+        "en": "Spot Brent surges again to $136 in the most violent week in Hormuz since the war began"
+      },
+      "regions": [
+        "WORLD"
+      ],
+      "theme": "energy",
+      "source": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
+      "etude": false
+    },
+    {
+      "date": "2026-10-28",
+      "title": {
+        "fr": "La Banque du Canada relève son taux à 2,50 % et place l'inflation de 2027 à 3 % en moyenne",
+        "en": "The Bank of Canada raises its rate to 2.50% and sees inflation averaging 3% in 2027"
+      },
+      "regions": [
+        "CA"
+      ],
+      "theme": "monetary",
+      "source": "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/"
+    },
+    {
+      "date": "2026-11-17",
+      "title": {
+        "fr": "Une travée du pont de Kertch s'effondre dans le chenal et coupe la mer d'Azov de la mer Noire",
+        "en": "A span of the Kerch bridge collapses into the channel and cuts the Sea of Azov off from the Black Sea"
+      },
+      "regions": [
+        "WORLD"
+      ],
+      "theme": "geopolitics",
+      "source": "https://maritime-executive.com/article/kerch-strait-bridge-strike-cuts-off-sea-of-azov-shipping"
+    },
+    {
+      "date": "2026-11-25",
+      "title": {
+        "fr": "L'USTR propose de nouveaux droits contre quatorze partenaires pour surcapacités, jusqu'à 20 % pour la Chine",
+        "en": "USTR proposes new duties on fourteen partners over excess capacity, up to 20% for China"
+      },
+      "regions": [
+        "US",
+        "CN",
+        "WORLD"
+      ],
+      "theme": "trade",
+      "source": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural"
+    },
+    {
+      "date": "2026-12-04",
+      "title": {
+        "fr": "La banque centrale indienne relève son taux d'un demi-point, à 6 %, l'inflation ayant franchi le plafond de sa cible",
+        "en": "India's central bank raises its rate by half a point to 6%, as inflation breaks through the top of its target band"
+      },
+      "regions": [
+        "IN"
+      ],
+      "theme": "monetary",
+      "source": "https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=64116"
+    },
+    {
+      "date": "2026-12-09",
+      "title": {
+        "fr": "La Banque du Canada (2,75 %) et la Fed (4 – 4,25 %) relèvent leur taux le même jour",
+        "en": "The Bank of Canada (2.75%) and the Fed (4-4.25%) raise rates on the same day"
+      },
+      "regions": [
+        "CA",
+        "US"
+      ],
+      "theme": "monetary",
+      "source": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
+      "majeur": true,
+      "court": {
+        "fr": "la double hausse de taux, à Ottawa et à Washington",
+        "en": "the twin rate hikes in Ottawa and Washington"
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "title": {
+        "fr": "Donald Trump annonce une prolongation de la trêve commerciale avec la Chine, sans en préciser la durée",
+        "en": "Donald Trump says the trade truce with China will be extended, without saying for how long"
+      },
+      "regions": [
+        "US",
+        "CN"
+      ],
+      "theme": "trade",
+      "source": "https://www.aljazeera.com/news/2026/12/10/trump-says-us-will-extend-trade-truce-with-china"
+    },
+    {
+      "date": "2026-12-12",
+      "title": {
+        "fr": "Le Canada et l'Inde bouclent la négociation de leur accord de partenariat économique",
+        "en": "Canada and India wrap up negotiations on their economic partnership agreement"
+      },
+      "regions": [
+        "CA",
+        "IN"
+      ],
+      "theme": "trade",
+      "source": "https://newsonair.gov.in/india-canada-conclude-negotiations-on-comprehensive-economic-partnership-agreement/"
+    },
+    {
+      "date": "2026-12-14",
+      "title": {
+        "fr": "L'Inde et les États-Unis concluent un accord commercial intérimaire en marge du G20 de Miami, sans en dévoiler le taux",
+        "en": "India and the United States conclude an interim trade deal at the Miami G20, without disclosing the rate"
+      },
+      "regions": [
+        "IN",
+        "US"
+      ],
+      "theme": "trade",
+      "source": "https://thehimalayantimes.com/world/india-and-the-us-ink-an-interim-trade-deal-in-a-bid-to-repair-ties-strained-by-trumps-tariffs"
+    },
+    {
+      "date": "2026-12-21",
+      "title": {
+        "fr": "Le Congrès américain adopte des contrôles plus stricts sur les puces d'IA vendues à la Chine ; le texte attend la signature de Donald Trump",
+        "en": "US Congress passes tighter controls on AI chips sold to China; the bill awaits Donald Trump's signature"
+      },
+      "regions": [
+        "US",
+        "CN"
+      ],
+      "theme": "tech",
+      "source": "https://www.cbsnews.com/news/ai-export-controls-nvidia-congress/"
     }
   ]
 }

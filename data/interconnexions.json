@@ -1,19 +1,17 @@
 {
   "_lisezMoi": [
-    "Liens geoeconomiques de l'onglet Interconnexions. Recopie dans",
+    "Liens geoeconomiques de la vue « Liens ». Recopies dans",
     "indicators.json a chaque passage du pipeline, apres substitution des",
     "marqueurs {{brent}}, {{cad}} et {{inr}} par les valeurs du jour, sur le",
     "meme principe que data/analyse_provinciale.json.",
     "",
     "Regle : chaque lien doit etre verifiable. Le champ `source` porte l'URL",
-    "consultee ; il n'est pas publie sur le site, il sert a rendre chaque",
-    "carte verifiable dans le depot.",
+    "consultee ; elle est publiee sur le site.",
     "",
-    "Derniere revision manuelle : 2026-08-08. La version precedente datait de",
-    "mars 2026 : elle decrivait Ormuz comme ferme sans interruption, citait",
-    "une roupie a 92,54/USD comme un record encore valide, et une inflation",
-    "indienne projetee a 4,5 % alors que l'OCDE mesure desormais 4,8 % pour",
-    "juin. Voir data/chronologie.json pour le detail des evenements cites ici."
+    "Derniere revision manuelle : 2026-12-21. La version du 8 aout citait des",
+    "tarifs de 25 % sur l'acier (50 % depuis avril), attribuait a Bloomberg un",
+    "chiffre dont la source n'a pas ete retrouvee, et ignorait l'article 338,",
+    "les deux hausses de taux canadiennes et l'accord Inde - Etats-Unis."
   ],
   "interconnections": [
     {
@@ -21,60 +19,105 @@
       "to": "CA",
       "type": "trade",
       "title": {
-        "fr": "Tarifs US sur l'acier et l'aluminium : l'ACEUM survit mais passe à des révisions annuelles",
-        "en": "US steel and aluminum tariffs: USMCA survives but moves to yearly reviews"
+        "fr": "Article 338 : l'ACEUM ne protège plus tout",
+        "en": "Section 338: USMCA no longer shields everything"
       },
       "description": {
-        "fr": "Les tarifs américains de 25 % sur l'acier et l'aluminium canadiens, en vigueur depuis 2025, ont réduit le PIB canadien de 1,5 à 2 points de pourcentage selon Bloomberg. Le 1er juillet 2026, Washington a refusé de reconduire l'ACEUM dans sa forme actuelle : l'accord n'est pas rompu, mais passe d'un examen sexennal à des révisions annuelles, ce qui prolonge l'incertitude pour les décisions d'investissement des deux côtés de la frontière.",
-        "en": "US 25% tariffs on Canadian steel and aluminum, in place since 2025, have cut Canadian GDP by 1.5 to 2 percentage points according to Bloomberg. On 1 July 2026, Washington declined to renew USMCA as it stands: the deal is not broken, but shifts from a six-year review cycle to yearly reviews, extending uncertainty for investment decisions on both sides of the border."
+        "fr": "Depuis le 22 août 2026, Washington prélève 50 % sur une liste de produits canadiens qui va du vin aux bâtons de hockey, même quand ils respectent l'ACEUM. Ottawa a riposté le 8 septembre sur 27,6 milliards de dollars de biens américains. La Banque du Canada estime le tarif américain moyen sur les biens canadiens à 7,5 %, contre 5,0 % en juillet ; environ 80 % des exportations vers les États-Unis passent encore sans droits.",
+        "en": "Since August 22, 2026, Washington has charged 50% on a list of Canadian products running from wine to hockey sticks, even when they comply with USMCA. Ottawa retaliated on September 8 on C$27.6 billion of US goods. The Bank of Canada puts the average US tariff on Canadian goods at 7.5%, up from 5.0% in July; about 80% of exports to the United States still enter duty-free."
       },
       "impact": "high",
-      "source": "https://www.cnbc.com/2026/07/01/trump-usmca-canada-mexico-trade-treaty.html"
+      "source": "https://www.bankofcanada.ca/publications/mpr-2026-10-28/tariff-assumptions"
     },
     {
       "from": "CN",
       "to": "US",
-      "type": "tech",
+      "type": "trade",
       "title": {
-        "fr": "Pékin resserre les exportations de pièces de drones vers les États-Unis",
-        "en": "Beijing tightens drone-parts exports to the United States"
+        "fr": "Une trêve prolongée sans date de fin",
+        "en": "A truce extended with no end date"
       },
       "description": {
-        "fr": "Le 5 août 2026, la Chine a durci ses contrôles à l'exportation sur les pièces de drones destinées aux États-Unis, dans la continuité des enquêtes Section 301 lancées par l'USTR en mars 2026 contre les surcapacités manufacturières chinoises. L'escalade touche une chaîne d'approvisionnement où la Chine domine la production de composants, un levier déjà utilisé sur les terres rares.",
-        "en": "On 5 August 2026, China tightened export controls on drone parts bound for the United States, continuing the escalation from the Section 301 investigations the USTR launched in March 2026 over Chinese manufacturing overcapacity. The move hits a supply chain China dominates in component production, a lever already used on rare earths."
+        "fr": "La trêve commerciale court jusqu'au 10 janvier 2027. Donald Trump en a annoncé la prolongation le 10 décembre, sans en préciser la durée. Entre-temps, l'USTR a proposé le 25 novembre des droits pour surcapacités industrielles qui iraient jusqu'à 20 % sur les biens chinois, déduction faite de ceux de juillet sur le travail forcé.",
+        "en": "The trade truce runs until January 10, 2027. Donald Trump announced its extension on December 10 without saying for how long. In the meantime, on November 25, USTR proposed excess-capacity duties of up to 20% on Chinese goods, net of July's forced-labour duties."
       },
       "impact": "high",
-      "source": "https://www.globaltimes.cn/page/202608/1367569.shtml"
+      "source": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural"
     },
     {
       "from": "CA",
       "to": "CN",
       "type": "trade",
       "title": {
-        "fr": "Accord Canada-Chine de janvier 2026 : tarifs réduits sur le canola et les véhicules électriques",
-        "en": "January 2026 Canada-China deal: reduced tariffs on canola and EVs"
+        "fr": "Canola contre véhicules électriques : l'entente tient jusqu'à la fin de 2028",
+        "en": "Canola for electric vehicles: the arrangement now runs to the end of 2028"
       },
       "description": {
-        "fr": "Face aux tarifs américains, le Canada s'est tourné vers la Chine. L'accord préliminaire annoncé le 16 janvier 2026 par le premier ministre Mark Carney réduit les tarifs chinois sur le canola canadien de 84 % à environ 15 % à compter du 1er mars, en échange d'une baisse des tarifs canadiens sur les véhicules électriques chinois. Environ 4 Mds$ d'exportations annuelles de canola sont concernées, un pivot commercial notable pour la Saskatchewan.",
-        "en": "Facing US tariffs, Canada pivoted toward China. The preliminary deal Prime Minister Mark Carney announced on 16 January 2026 cuts Chinese tariffs on Canadian canola from 84% to about 15% starting 1 March, in exchange for lower Canadian tariffs on Chinese EVs. Roughly $4B in annual canola exports are affected, a notable trade pivot for Saskatchewan."
+        "fr": "L'entente préliminaire du 16 janvier 2026 a ramené de 84 % à environ 15 % les droits chinois sur la graine de canola, en échange d'un contingent de véhicules électriques chinois. Les deux pays l'ont élargie en novembre et prolongée jusqu'au 31 décembre 2028. Le Canada garde ses surtaxes de 25 % sur certains aciers et aluminiums chinois.",
+        "en": "The preliminary arrangement of January 16, 2026, cut Chinese duties on canola seed from 84% to about 15%, in exchange for a quota of Chinese electric vehicles. Both countries expanded it in November and extended it to December 31, 2028. Canada keeps its 25% surtaxes on some Chinese steel and aluminum."
+      },
+      "impact": "medium",
+      "source": "https://www.sec.gov/Archives/edgar/data/0000230098/000119312526497742/d124110dex99d.htm"
+    },
+    {
+      "from": "WORLD",
+      "to": "CA",
+      "type": "energy",
+      "title": {
+        "fr": "D'Ormuz à la pompe, de la pompe au taux directeur",
+        "en": "From Hormuz to the pump, from the pump to the policy rate"
+      },
+      "description": {
+        "fr": "Le choc pétrolier entre au Canada par l'essence : en octobre, l'inflation était de 3,1 %, mais de 2,2 % sans elle. La Banque du Canada a relevé son taux le 28 octobre puis le 9 décembre, à 2,75 %, pour éviter que l'énergie chère gagne les autres prix. Elle s'attend à une inflation de 3 % en moyenne en 2027.",
+        "en": "The oil shock reaches Canada through gasoline: in October inflation stood at 3.1%, but at 2.2% without it. The Bank of Canada raised its rate on October 28 and again on December 9, to 2.75%, to keep expensive energy from spreading to other prices. It expects inflation to average 3% in 2027."
       },
       "impact": "high",
-      "source": "https://www.aljazeera.com/economy/2026/1/16/canada-china-strike-trade-deals-to-slash-tariffs-on-evs-canola"
+      "source": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/"
     },
     {
       "from": "WORLD",
       "to": "IN",
       "type": "energy",
       "title": {
-        "fr": "Ormuz, rouvert puis refermé, garde la roupie sous pression",
-        "en": "Hormuz, reopened then re-closed, keeps the rupee under pressure"
+        "fr": "Le pétrole cher pousse l'Inde à relever son taux d'un demi-point",
+        "en": "Expensive oil pushes India into a half-point hike"
       },
       "description": {
-        "fr": "Le conflit autour du détroit d'Ormuz fait osciller le Brent depuis février 2026 : culminant près de 118 $ en mars, retombé sous 70 $ le 1er juillet après un protocole d'entente américano-iranien, puis reparti à la hausse après le 10 juillet quand des attaques contre des navires marchands ont refermé le détroit au trafic courant. Le Brent se négocie à {{brent}} $ au dernier passage. L'Inde, importatrice nette de pétrole, encaisse chaque à-coup par sa monnaie et ses prix : la roupie s'échange à {{inr}} INR/USD, et l'inflation est ressortie à 4,8 % en juin selon l'OCDE, contre 2,7 % affiché en début d'année sur une donnée qui datait de janvier.",
-        "en": "The standoff over the Strait of Hormuz has swung Brent since February 2026: peaking near $118 in March, falling below $70 on 1 July after a US-Iran understanding, then climbing again after 10 July when attacks on merchant vessels re-closed the strait to routine traffic. Brent last traded at ${{brentEn}}. India, a net oil importer, absorbs each swing through its currency and its prices: the rupee trades at {{inrEn}} INR/USD, and inflation came in at 4.8% in June per the OECD, against a 2.7% figure shown earlier in the year that dated back to January."
+        "fr": "L'Inde importe son pétrole et chaque secousse à Ormuz passe dans ses prix, puis dans sa monnaie. L'inflation a franchi en octobre le plafond de 6 % de la cible ; la banque centrale a relevé son taux d'un demi-point, à 6 %, le 4 décembre. Le Brent est à {{brent}} $ au dernier relevé. La roupie s'échange à {{inr}} pour un dollar, après un plancher à 96,88 le 24 juillet.",
+        "en": "India imports its oil, and every jolt in Hormuz passes into its prices, then into its currency. Inflation broke through the 6% ceiling of the target band in October; the central bank raised its rate by half a point, to 6%, on December 4. Brent last stood at ${{brentEn}}. The rupee trades at {{inrEn}} to the dollar, after a low of 96.88 on July 24."
       },
       "impact": "high",
-      "source": "https://finance.yahoo.com/energy/articles/implications-renewed-closure-strait-hormuz-070646525.html"
+      "source": "https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=64116"
+    },
+    {
+      "from": "US",
+      "to": "IN",
+      "type": "trade",
+      "title": {
+        "fr": "Accord intérimaire conclu à Miami, taux non publié",
+        "en": "Interim deal concluded in Miami, rate undisclosed"
+      },
+      "description": {
+        "fr": "Le 14 décembre 2026, en marge du G20, Washington et New Delhi ont annoncé la conclusion d'un accord commercial intérimaire après près de deux ans de négociation. Aucun des deux pays n'a publié le taux retenu. En novembre, les États-Unis proposaient jusqu'à 25 % sur les biens indiens, avec un plafond de 17 % en cas d'accord.",
+        "en": "On December 14, 2026, on the sidelines of the G20, Washington and New Delhi announced the conclusion of an interim trade deal after nearly two years of talks. Neither country has published the agreed rate. In November, the United States was proposing up to 25% on Indian goods, capped at 17% if a deal was reached."
+      },
+      "impact": "medium",
+      "source": "https://thehimalayantimes.com/world/india-and-the-us-ink-an-interim-trade-deal-in-a-bid-to-repair-ties-strained-by-trumps-tariffs"
+    },
+    {
+      "from": "CA",
+      "to": "IN",
+      "type": "trade",
+      "title": {
+        "fr": "Ottawa et New Delhi bouclent leur accord de partenariat",
+        "en": "Ottawa and New Delhi wrap up their partnership agreement"
+      },
+      "description": {
+        "fr": "Le 12 décembre 2026, le Canada et l'Inde ont conclu la négociation d'un accord de partenariat économique global. Ottawa offre un accès en franchise de droits sur plus de 97 % de ses lignes tarifaires. L'accord reste à signer.",
+        "en": "On December 12, 2026, Canada and India concluded negotiations on a comprehensive economic partnership agreement. Ottawa offers duty-free access on more than 97% of its tariff lines. The agreement has yet to be signed."
+      },
+      "impact": "medium",
+      "source": "https://newsonair.gov.in/india-canada-conclude-negotiations-on-comprehensive-economic-partnership-agreement/"
     },
     {
       "from": "CN",
@@ -85,8 +128,8 @@
         "en": "Beijing bans rare earth exports to fourteen European companies"
       },
       "description": {
-        "fr": "Le 24 juillet 2026, la Chine a interdit l'exportation de terres rares vers quatorze entreprises européennes, un levier direct sur des chaînes d'approvisionnement critiques pour l'automobile, la défense et l'électronique. La Chine raffine l'essentiel des terres rares mondiales, ce qui rend la mesure difficile à contourner à court terme pour les industries touchées.",
-        "en": "On 24 July 2026, China banned rare earth exports to fourteen European companies, a direct lever on supply chains critical to automotive, defence and electronics manufacturing. China refines most of the world's rare earths, making the measure hard for affected industries to route around in the short term."
+        "fr": "Le 24 juillet 2026, la Chine a coupé quatorze entreprises européennes de ses exportations de terres rares. L'automobile, la défense et l'électronique en dépendent, et la Chine raffine l'essentiel du volume mondial : à court terme, la mesure se contourne mal.",
+        "en": "On July 24, 2026, China cut fourteen European companies off from its rare earth exports. Automotive, defence and electronics manufacturers depend on them, and China refines most of the world's supply: in the short term, the measure is hard to work around."
       },
       "impact": "medium",
       "source": "https://www.spglobal.com/energy/en/news-research/latest-news/metals/072426-china-bans-rare-earth-exports-to-14-european-companies"
@@ -96,15 +139,15 @@
       "to": "WORLD",
       "type": "trade",
       "title": {
-        "fr": "Cible de croissance chinoise la plus basse depuis 1991 : la demande de matières premières s'en ressent",
-        "en": "China's lowest growth target since 1991 weighs on commodity demand"
+        "fr": "La Chine croît au bas de sa cible la plus modeste depuis 1991",
+        "en": "China grows at the bottom of its lowest target since 1991"
       },
       "description": {
-        "fr": "Le 5 mars 2026, la Chine a fixé sa cible de croissance annuelle à 4,5-5 %, la plus basse depuis 1991, signe d'un ralentissement structurel assumé par Pékin. La demande réduite en métaux, énergie et matières premières touche les pays exportateurs : l'Australie, le Brésil, et au Canada la Colombie-Britannique, dont 51 % des exportations de bois brut partent vers la Chine.",
-        "en": "On 5 March 2026, China set its annual growth target at 4.5-5%, the lowest since 1991, a structural slowdown Beijing itself acknowledges. Reduced demand for metals, energy and raw materials hits exporting countries: Australia, Brazil, and in Canada, British Columbia, which sends 51% of its raw log exports to China."
+        "fr": "Pékin visait de 4,5 à 5 % pour 2026. Le produit intérieur brut a progressé de 4,6 % sur les neuf premiers mois et de 4,5 % au troisième trimestre. Le FMI attend 4,5 % pour l'année et l'explique surtout par la faiblesse de la demande intérieure, ce qui touche les pays qui lui vendent des matières premières.",
+        "en": "Beijing aimed for 4.5 to 5% in 2026. Gross domestic product grew 4.6% over the first nine months and 4.5% in the third quarter. The IMF expects 4.5% for the year and blames mostly weak domestic demand, which hurts the countries that sell China raw materials."
       },
       "impact": "medium",
-      "source": "https://www.aljazeera.com/news/2026/3/5/china-economic-growth-target-set-below-5-for-the-first-time-at-key-meeting"
+      "source": "https://www.stats.gov.cn/english/PressRelease/202610/t20261021_1965671.html"
     }
   ]
 }

@@ -92,6 +92,28 @@ REJETS = [
     # ne porte ni chiffre ni decision. Ecarte au profit de la stricte
     # pertinence, comme le veut la regle du projet.
     "Chine : ces dix provinces qui concentrent la croissance de l'atelier du monde",
+    # ------------------------------------------------------------
+    # Releves en ligne entre septembre et le 21 decembre 2026.
+    # ------------------------------------------------------------
+    "Marie, 32, took a low price for her Ottawa townhouse after two months on the market",
+    "Injecting carbon into concrete, while encouraging change in a conservative industry",
+    "Une cyberattaque expose les données personnelles de clients d'IKEA",
+    "Combien d'argent liquide détenir en cas de cyberattaque?",
+    "Inde : Pernod Ricard fait un pas de plus vers une introduction en Bourse de sa filiale",
+    "Vietnam's rise and food heritage fuel surge in fine dining",
+    "Like Apple after Steve Jobs? Analysts debate Nvidia's post-Jensen Huang future",
+    "Quatre règles à connaître en immobilier",
+    "Hausse des tarifs d'autobus sur la Côte-Nord",
+    "BCE takeover of Telus would be harmful for consumers, Quebecor says",
+    "Quand le garant de l'agence de voyages en faillite refuse de rembourser le CSE de Renault et 228 salariés",
+    "Droits voisins : le Parlement a définitivement adopté une loi pour mieux rémunérer la presse",
+    "French activists demand tear gas suspension after reported changes to menstrual cycles",
+    "Contestation de la loi 21 : Ottawa a déboursé environ 3,45 millions $ en frais juridiques",
+    "How can investors succeed in markets today?",
+    "Inde : l'explosion dans une mine de charbon braque les projecteurs sur la sécurité des travailleurs",
+    "US passes bill to ban prediction market bets on death and war",
+    # Une note par action et par séance, produite en série.
+    "National Bank of Canada stock falls Monday, underperforms market",
 ]
 
 # ------------------------------------------------------------
@@ -165,6 +187,19 @@ ACCEPTES = [
     # L'immobilier, canal de transmission majeur d'une crise, etait absent.
     ("China's property bust is spilling across its borders", "monetary"),
     ("Iran's oil exports stall and Kharg Island idles under US blockade", "energy"),
+    # Titres que le resserrement de decembre 2026 a failli perdre.
+    ("Economy rebounds in the second quarter, but trade tensions could shift outlook", "trade"),
+    ("L'économie française « décroche » par rapport à ses voisins avec 0,4 % de croissance prévue en 2026", "monetary"),
+    ("Pourquoi la condamnation du patron d'Evergrande ne clôt pas la crise de l'immobilier chinois", "monetary"),
+    ("Labor markets and structural transformation in times of change: AI and demographic shifts", None),
+    ("Le soufre, un marché toujours restreint après six mois de guerre au Moyen-Orient", None),
+    ("La Banque Nationale prévoit deux hausses de taux au Canada d'ici l'été", "monetary"),
+    ("La BCE relève ses taux directeurs face à l'inflation", "monetary"),
+    ("Economic activity growth hits 36-month high of 12.8% in October: ICRA", "monetary"),
+    ("Prediction markets see 60% chance of a Fed rate hike in January", "monetary"),
+    ("SAMP/T et missiles Aster au Danemark : une commande globale estimée à sept milliards d'euros environ", "geopolitics"),
+    # Les bourses dans leur ensemble restent un sujet.
+    ("Oil prices drop and stock markets rise after reports of deal to end Iran war", None),
 ]
 
 # ------------------------------------------------------------
@@ -196,6 +231,14 @@ ZONES = [
     ("Burger King dethrones Tim Hortons as sales growth slows at parent RBI", "CA", True),
     # RESTE DU MONDE n'a rien a prouver.
     ("Oil prices surge on Strait of Hormuz closure", "WORLD", True),
+    # Decembre 2026 : la presse francophone couvre d'abord l'Europe, et la
+    # presse indienne ouvre sur Wall Street.
+    ("Le raffinage de pétrole, une industrie en sursis en France", "US", False),
+    ("La BCE relève ses taux directeurs face à l'inflation", "US", False),
+    ("EU and UK approve plan to delay EV tariffs", "US", False),
+    ("US stocks: Dow, S&P 500 end higher as traders shift from AI to healthcare", "IN", False),
+    ("Fed officials give hints on rate decision as markets cut October rate hike odds", "US", True),
+    ("Costco uses US$184 million in tariff refunds to lower prices", "CA", True),
 ]
 
 # ------------------------------------------------------------
@@ -208,6 +251,10 @@ SUFFIXES = [
     ("China's economy gains steam amid rising global uncertainty - North Bay Nugget",
      "North Bay Nugget",
      "China's economy gains steam amid rising global uncertainty"),
+    # Boursorama coupe ses titres à 110 caractères.
+    ("John Williams, de la Fed, estime que l'inflation tirée par la demande nécessite un resserrement de la politiqu - Boursorama",
+     "Boursorama",
+     "John Williams, de la Fed, estime que l'inflation tirée par la demande nécessite un resserrement de la…"),
 ]
 
 
