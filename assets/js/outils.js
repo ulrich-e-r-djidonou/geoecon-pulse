@@ -44,7 +44,7 @@ export function memoriser(cle, valeur) {
 // el() et svg() : un texte n'est jamais lu comme du HTML, et une adresse passe
 // par lienSur(). scripts/test_echappement_html.py refuse tout autre chemin.
 
-export function lienSur(url) {
+function lienSur(url) {
   try {
     const u = new URL(url, location.href);
     return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : null;

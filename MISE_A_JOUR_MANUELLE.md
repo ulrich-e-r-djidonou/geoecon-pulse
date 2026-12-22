@@ -1,11 +1,12 @@
-# Mise à jour manuelle — ce qui reste à faire à la main
+# Mise à jour manuelle : ce qui reste à faire à la main
 
 Tout ce qui peut être lu à une source publique sans clé d'API l'est
 automatiquement, trois fois par jour. Ce document couvre le reste.
 
-Il n'y a plus de série mensuelle à saisir. Ne restent que des **prévisions
-annuelles**, révisées une ou deux fois l'an par leurs émetteurs, et des blocs
-d'**analyse** qui relèvent du jugement plutôt que de la donnée.
+Il n'y a plus de série mensuelle à saisir. Restent des **prévisions
+annuelles**, révisées quelques fois par an par leurs émetteurs, et des blocs
+d'**analyse**, qui relèvent du jugement. `data/indicators.json` ne se modifie
+plus à la main : il est réécrit trois fois par jour.
 
 Quand un indicateur daté dépasse 100 jours d'âge, qu'un écart suspect
 apparaît entre deux sources indépendantes, ou qu'un flux RSS ne répond plus
@@ -16,7 +17,9 @@ que rien n'est cassé. L'issue est réécrite à chaque passage et se referme
 d'elle-même une fois les trois familles d'anomalies revenues à zéro.
 
 **Rythme conseillé : une passe par trimestre** pour les prévisions, et une
-revue de l'analyse quand un choc majeur change la donne.
+revue de l'analyse quand un choc majeur change la donne. Une ligne de
+chronologie nourrit quatre endroits du site : la
+relecture, l'étude d'événement, la page de la zone et la chronologie.
 
 ---
 
@@ -33,7 +36,11 @@ revue de l'analyse quand un choc majeur change la donne.
 | Taux directeur | CN, IN | Banque des règlements internationaux (WS_CBPOL) | quotidienne |
 | Taux de change | CA, CN, IN | Frankfurter / BCE | quotidienne |
 | Indices boursiers | toutes | Yahoo Finance | quotidienne |
-| Sparklines | toutes | Valet, OCDE, Yahoo | quotidienne |
+| Passages dans 28 détroits et canaux | monde | PortWatch (FMI) | quotidienne, publiée par lots |
+| Risque géopolitique | monde | Caldara et Iacoviello | quotidienne, publiée le lundi |
+| Inflation mensuelle depuis janvier 2025 | CA, US, CN, IN | Valet, BLS, OCDE | mensuelle |
+| Réaction de huit marchés à chaque événement | monde | calculée depuis Yahoo Finance | 21 h 30 UTC |
+| Archive de trois manchettes par langue | toutes | choisies dans la revue du jour | 3 fois par jour |
 | Actualités FR et EN | toutes | flux d'éditeurs + Google News filtré | 3 fois par jour |
 | Résumés et sentiment | toutes | calculés depuis les indicateurs ci-dessus | 3 fois par jour |
 | Cours du Brent, du huard et de la roupie cités dans l'analyse provinciale et les interconnexions | CA, IN | substitués à chaque passage | 3 fois par jour |
@@ -46,46 +53,32 @@ janvier et annonçait 2,7 % quand la série de l'OCDE donnait 4,76 % pour juin.
 
 ---
 
-## Ce qui reste manuel
+## Ce qui reste manuel : `data/previsions.json`
 
-Modifier `data/indicators.json`, puis committer. Mettre à jour **la valeur et
-la période** ensemble : c'est la période affichée qui rend le chiffre honnête.
+Une fiche par prévision : `value`, `period`, `source`, `url` et, s'il y a eu
+révision, `precedent` avec l'ancienne valeur et son édition (`2026-07`). Le
+site affiche les deux. **Changer la valeur, la source et l'adresse ensemble.**
 
-### Prévisions de croissance — `regions.*.indicators.gdp`
+| Zone | Source | Dernière relecture | Rythme habituel |
+|---|---|---|---|
+| CA | [Rapport sur la politique monétaire](https://www.bankofcanada.ca/publications/mpr/) | 28 octobre 2026 : 1,0 % | janvier, avril, juillet, octobre |
+| US | [Summary of Economic Projections](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm) | 9 décembre 2026 : 2,9 % (T4 sur T4) | mars, juin, septembre, décembre |
+| CN | [FMI, Perspectives de l'économie mondiale](https://www.imf.org/en/Publications/WEO) | octobre 2026 : 4,5 % | janvier, avril, juillet, octobre |
+| IN | [Banque de réserve de l'Inde](https://www.rbi.org.in/) | décembre 2026 : 7,5 % (exercice clos en mars 2027) | tous les deux mois |
+| Monde | FMI, même publication | octobre 2026 : 3,1 % et 4,7 % d'inflation | janvier, avril, juillet, octobre |
 
-Quatre émetteurs différents, ce qui est assumé mais limite la comparabilité
-entre zones. La carte affiche la source pour cette raison.
+Garder le libellé `2026F` (ou `2026-27F`) pour une prévision : elle remplace
+alors la précédente, et le contrôle de fraîcheur l'ignore. En janvier, passer
+à `2027F`.
 
-| Zone | Source | Dernière relecture | Libellé de période | Rythme |
-|---|---|---|---|---|
-| CA | Banque du Canada, *Rapport sur la politique monétaire* | 15 juillet 2026 (0,7 %) | `2026F` | trimestriel |
-| US | Federal Reserve, *Summary of Economic Projections* | 17 juin 2026 (2,2 %) | `2026F` | trimestriel |
-| CN | Cible annoncée à l'Assemblée nationale populaire | 5 mars 2026 (4,5-5 %) | `2026 cible` | annuel (mars) |
-| IN | Fitch Ratings | — | `FY26F` | révisions ponctuelles |
+**Une valeur datée** (« Déc. 2026 ») peut aussi être posée ici quand la source
+automatique tarde. Elle s'efface d'elle-même dès que celle-ci la rattrape.
+Exemple : la BRI publiait encore 5,50 % pour l'Inde dix-sept jours après la
+hausse à 6 %.
 
-- Banque du Canada : <https://www.bankofcanada.ca/publications/mpr/>
-- Federal Reserve : <https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm>
-
-### Agrégats mondiaux — `regions.WORLD.indicators.gdp` et `.inflation`
-
-Source : FMI, *World Economic Outlook*, deux fois par an (avril et octobre)
-avec des mises à jour en janvier et juillet.
-<https://www.imf.org/en/Publications/WEO>
-
-Ces chiffres ne sont pas automatisables : l'API DataMapper du FMI est bloquée
-par son réseau de diffusion, et son entrepôt SDMX ne publie que le millésime
-d'octobre 2025, antérieur à l'édition d'avril 2026. Les relever dans le
-tableau 1 du communiqué.
-
-Dernière relecture : mise à jour de juillet 2026 (3,0 % de croissance
-mondiale, 4,7 % d'inflation), <https://www.imf.org/en/publications/weo/issues/2026/07/08/world-economic-outlook-update-july-2026>.
-La page du FMI bloque la récupération automatique (même 403 que le
-DataMapper) : ces deux chiffres ont été relevés par recherche, à recouper
-au prochain passage si une lecture directe de la page redevient possible.
-
-Garder le libellé `2026F` tant qu'il s'agit d'une prévision : le contrôle de
-fraîcheur ignore les libellés de prévision, puisqu'ils n'ont pas d'âge à
-mesurer.
+Le FMI refuse la lecture automatique de ses pages (erreur 403), et son
+entrepôt SDMX ne publie que le millésime d'octobre 2025. Ses chiffres sont
+donc relevés dans la presse qui cite le communiqué, avec l'adresse consultée.
 
 ---
 
@@ -96,15 +89,48 @@ qu'une mise à jour automatique ne puisse pas les écraser.
 
 ### `data/chronologie.json`
 
-La chronologie des chocs. Chaque événement porte un champ `source` avec l'URL
-consultée : **ne rien ajouter qui ne soit pas daté et attribuable**. Le champ
-`source` n'est pas publié sur le site, il sert à rendre chaque ligne
-vérifiable dans le dépôt.
+Une ligne par événement. **Rien qui ne soit daté et attribuable** : le site
+publie la source à côté du titre, et le test refuse une ligne sans elle.
+
+```json
+{
+  "date": "2026-12-09",
+  "title": { "fr": "…", "en": "…" },
+  "regions": ["CA", "US"],
+  "theme": "monetary",
+  "source": "https://…",
+  "majeur": true,
+  "court": { "fr": "la hausse simultanée des taux", "en": "the joint rate hikes" }
+}
+```
+
+- `theme` : `trade`, `monetary`, `energy`, `tech` ou `geopolitics`.
+- `majeur` : l'événement entre dans le tableau par défaut de l'étude. Garder
+  une dizaine de lignes au plus. `court` devient alors obligatoire : c'est le
+  nom de l'événement au milieu d'une phrase.
+- `"etude": false` : à mettre quand l'événement décrit lui-même un cours
+  (« le Brent dépasse 100 $ »). Sinon l'étude mesurerait un mouvement par
+  lui-même.
+
+La date est celle de l'annonce, pas celle de l'article. Les réactions des
+marchés sont calculées au passage de 21 h 30 UTC, et une case reste vide tant
+que cinq séances ne se sont pas écoulées.
+
+### `data/lectures.json`
+
+- `ormuz` : les mesures d'Ormuz qui ne viennent pas de PortWatch, chacune en
+  part de la normale, avec sa source et sa date. **À relire chaque mois tant
+  que la crise dure** : ce sont les seuls chiffres du site qui vieillissent
+  sans que rien ne le signale.
+- `exemple` : un jour où deux méthodes donnent deux comptes.
+- `reperes` : les traits verticaux des courbes mensuelles (mer Rouge,
+  sécheresse à Panama, guerre en Iran), un par détroit et par mois.
 
 ### `data/analyse_provinciale.json`
 
 La matrice d'impact provincial et son texte. Le corps de l'analyse est
 structurel (parts de PIB, parts d'exportation) et ne bouge pas souvent. Les
+notes vont de -2 à +2, et `sources` liste ce qui les appuie. Les
 chiffres conjoncturels sont des marqueurs `{{brent}}`, `{{brentEn}}`,
 `{{cad}}` et `{{cadEn}}`, substitués à chaque passage par les valeurs du jour.
 
@@ -118,7 +144,7 @@ apparaître dans le texte, ajouter un marqueur et l'alimenter dans
 
 Les canaux de transmission entre régions, recopiés dans
 `regions.interconnections` de `data/indicators.json` à chaque passage. Chaque
-lien porte un champ `source` (non publié, sert à le vérifier dans le dépôt) et
+lien porte un champ `source`, publié sur le site, et
 peut citer les mêmes marqueurs `{{brent}}`/`{{cad}}`/`{{inr}}` que la matrice
 provinciale. À revoir quand un choc majeur change la structure des liens, pas
 à date fixe : une version antérieure décrivait encore le détroit d'Ormuz comme
@@ -127,10 +153,25 @@ refermeture.
 
 ---
 
+## L'image de partage
+
+`assets/partage.png` s'affiche quand quelqu'un partage le site. Elle porte un
+fait daté. La refaire quand il change :
+
+```bash
+pip install playwright && playwright install chromium
+python scripts/image_partage.py          # Ormuz, ou un autre : suez, kertch…
+```
+
+---
+
 ## Vérifier avant de committer
 
 ```bash
 python scripts/test_news_filter.py     # le filtre ne laisse pas repasser de hors-sujet
+python scripts/test_pouls.py           # calculs, et contenu daté, bilingue et sourcé
+python scripts/test_echappement_html.py  # aucune donnée ne devient du HTML
+python scripts/pouls.py                # détroits, marchés, étude d'événement
 python scripts/update_data.py          # recharge tout et recalcule les résumés
 python scripts/rapport_rejets.py       # ce que le filtre a écarté, et pourquoi
 ```

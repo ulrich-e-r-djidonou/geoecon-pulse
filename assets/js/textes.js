@@ -119,7 +119,6 @@ export const T = {
     presse_repli: "Titres en anglais : la presse francophone n'est archivée que depuis le 8 août 2026.",
     presse_avant: "L'archive des titres commence le 21 mars 2026.",
     presse_vide: "Pas de titres archivés pour cette date.",
-    presse_lecture: 'Les titres du jour apparaissent à la pause.',
     relecture_aria: 'Séries quotidiennes alignées sur la même date',
 
     // --- Étude d'événement
@@ -185,7 +184,6 @@ export const T = {
     revision: (valeur, edition) => `${valeur} dans l'édition ${edition}`,
     climat: 'Climat',
     indicateurs: 'Indicateurs',
-    resume: 'Où en est la zone',
     manchettes: 'Dans la presse',
     manchettes_themes: 'Thème des titres',
     manchettes_repli: 'Titres en anglais : aucun titre francophone retenu pour cette zone.',
@@ -193,7 +191,6 @@ export const T = {
     zone_evenements: 'Ce qui a compté',
     toutes_zones: 'Comparer les cinq zones',
     choix_zone: 'Choisir une zone',
-    par_dollar: 'pour 1 $ US',
 
     // --- Provinces
     provinces_titre: 'Et si Ormuz rouvrait demain ?',
@@ -215,7 +212,6 @@ export const T = {
     prov_queue_pos: (noms, seul) => `${noms} ${seul ? 'gagne' : 'gagnent'} le moins`,
     provinces_egalite: 'Avec ce dosage, toutes les provinces sont à égalité.',
     carte_provinces: 'Carte schématique des provinces, colorées selon leur note nette',
-    territoire: 'non noté',
     matrice_titre: 'Les notes, choc par choc',
     matrice_choc: 'Choc',
     analyse_titre: 'Ce qui fonde les notes',
@@ -247,9 +243,7 @@ export const T = {
     filtre_theme: 'Thème',
     filtre_zone: 'Zone',
     toutes: 'Toutes',
-    tous: 'Tous',
     rejouer: 'Rejouer ce jour',
-    aucun_mouvement: 'aucun mouvement hors de l’ordinaire',
 
     themes: {
       all: 'Tous', trade: 'Commerce', monetary: 'Politique monétaire', energy: 'Énergie',
@@ -376,7 +370,6 @@ export const T = {
     presse_repli: '',
     presse_avant: 'The headline archive starts on March 21, 2026.',
     presse_vide: 'No headlines archived for this date.',
-    presse_lecture: "The day's headlines appear when you pause.",
     relecture_aria: 'Daily series aligned on the same date',
 
     etude_titre: 'Which events really moved the markets?',
@@ -439,7 +432,6 @@ export const T = {
     revision: (valeur, edition) => `${valeur} in the ${edition} edition`,
     climat: 'Climate',
     indicateurs: 'Indicators',
-    resume: 'Where the region stands',
     manchettes: 'In the press',
     manchettes_themes: 'Headline theme',
     manchettes_repli: '',
@@ -447,7 +439,6 @@ export const T = {
     zone_evenements: 'What mattered',
     toutes_zones: 'Compare the five regions',
     choix_zone: 'Choose a region',
-    par_dollar: 'per US$1',
 
     provinces_titre: 'What if Hormuz reopened tomorrow?',
     provinces_intro: "Set the strength of each shock and watch the provincial ranking change. Each score, from −2 to +2, is an economist's judgment based on the texts below; no model computed it.",
@@ -468,7 +459,6 @@ export const T = {
     prov_queue_pos: (noms, seul) => `${noms} ${seul ? 'gains' : 'gain'} the least`,
     provinces_egalite: 'With this mix, all provinces are tied.',
     carte_provinces: 'Tile map of the provinces, coloured by net score',
-    territoire: 'not scored',
     matrice_titre: 'The scores, shock by shock',
     matrice_choc: 'Shock',
     analyse_titre: 'What the scores rest on',
@@ -499,9 +489,7 @@ export const T = {
     filtre_theme: 'Theme',
     filtre_zone: 'Region',
     toutes: 'All',
-    tous: 'All',
     rejouer: 'Replay this day',
-    aucun_mouvement: 'no move out of the ordinary',
 
     themes: {
       all: 'All', trade: 'Trade', monetary: 'Monetary policy', energy: 'Energy',

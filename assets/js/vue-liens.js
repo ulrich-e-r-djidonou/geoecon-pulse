@@ -1,7 +1,7 @@
 // Les liens entre zones, puis la chronologie de l'année.
 
 import {
-  borner, charger, dateLongue, el, enLettres, etat, lien, svg, t, tr,
+  borner, charger, dateLongue, el, enLettres, lien, svg, t, tr,
 } from './outils.js';
 import { inhabituel, variation } from './etude.js';
 import { ZONES } from './vue-zones.js';

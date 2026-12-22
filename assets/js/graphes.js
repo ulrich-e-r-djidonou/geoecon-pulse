@@ -9,7 +9,7 @@ import { el, svg, ecrire, t, borner } from './outils.js';
 const boite = el('div', { class: 'bulle', hidden: true, 'aria-hidden': 'true' });
 document.body.append(boite);
 
-export const bulle = {
+const bulle = {
   montrer(x, y, ...contenu) {
     boite.replaceChildren(...contenu.filter(Boolean).map((c) => (c instanceof Node ? c : el('span', {}, c))));
     boite.hidden = false;
@@ -38,7 +38,7 @@ export function avecBulle(noeud, contenu) {
 
 // ------------------------------------------------------------- échelles
 
-export function graduations(min, max, combien = 4) {
+function graduations(min, max, combien = 4) {
   if (min === max) { min -= 1; max += 1; }
   const brut = (max - min) / combien;
   const ordre = 10 ** Math.floor(Math.log10(brut));
