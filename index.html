@@ -8,8 +8,10 @@
 <meta name="color-scheme" content="light dark">
 <title>GeoEcon Pulse : le pouls de l'économie mondiale</title>
 <meta name="description" content="Vingt-huit détroits, huit marchés et cinq économies, relus chaque jour depuis janvier 2026. Un jour dure une minute, chaque battement est un navire.">
+<meta name="author" content="Ulrich Djidonou">
 <link rel="canonical" href="https://djidonou.com/geoecon-pulse/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="GeoEcon Pulse">
 <meta property="og:url" content="https://djidonou.com/geoecon-pulse/">
 <meta property="og:title" content="GeoEcon Pulse : le pouls de l'économie mondiale">
 <meta property="og:description" content="Vingt-huit détroits, huit marchés et cinq économies, relus chaque jour depuis janvier 2026. Un jour dure une minute, chaque battement est un navire.">
@@ -29,6 +31,58 @@
 <link rel="modulepreload" href="assets/js/outils.js">
 <link rel="modulepreload" href="assets/js/textes.js">
 <script type="module" src="assets/js/app.js"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://djidonou.com/geoecon-pulse/#site",
+   "url": "https://djidonou.com/geoecon-pulse/",
+   "name": "GeoEcon Pulse",
+   "description": "Le pouls de l'économie mondiale : trafic quotidien de 28 détroits et canaux, marchés, inflation et chocs géoéconomiques depuis janvier 2026.",
+   "inLanguage": [
+    "fr-CA",
+    "en-CA"
+   ],
+   "author": {
+    "@id": "https://djidonou.com/#person"
+   }
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://djidonou.com/geoecon-pulse/#evenements",
+   "url": "https://djidonou.com/geoecon-pulse/#/pouls",
+   "name": "Réaction de huit marchés aux événements géoéconomiques depuis janvier 2026",
+   "description": "Pour chaque événement daté et sourcé, la variation de huit marchés sur cinq séances et son rang parmi les mouvements de même durée des 250 séances précédentes.",
+   "creator": {
+    "@id": "https://djidonou.com/#person"
+   },
+   "isPartOf": {
+    "@id": "https://djidonou.com/geoecon-pulse/#site"
+   },
+   "isAccessibleForFree": true,
+   "temporalCoverage": "2026-01-01/..",
+   "distribution": {
+    "@type": "DataDownload",
+    "encodingFormat": "application/json",
+    "contentUrl": "https://djidonou.com/geoecon-pulse/data/evenements.json"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://djidonou.com/#person",
+   "name": "Ulrich Djidonou",
+   "url": "https://djidonou.com/",
+   "jobTitle": "Économiste",
+   "sameAs": [
+    "https://www.linkedin.com/in/ulrich-djidonou/",
+    "https://github.com/ulrich-e-r-djidonou"
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <a class="evitement" id="evitement" href="#contenu">Aller au contenu</a>
@@ -37,7 +91,7 @@
   <div class="vue message">
     <h1>On prend le pouls du monde sur ses vaisseaux.</h1>
     <p>Ici, un jour dure une minute et chaque battement est un navire.</p>
-    <noscript><p>Cette page dessine ses mesures avec JavaScript, qui est désactivé dans ce navigateur. La <a href="methodologie.html">méthode</a> se lit sans lui.</p></noscript>
+    <noscript><p>Cette page dessine ses mesures avec JavaScript, qui est désactivé dans ce navigateur. La <a href="methodologie.html">méthode</a> se lit sans lui, et les mesures sont dans <a href="data/pouls.json">pouls.json</a> et <a href="data/evenements.json">evenements.json</a>.</p></noscript>
   </div>
 </main>
 <footer class="pied" id="pied"></footer>

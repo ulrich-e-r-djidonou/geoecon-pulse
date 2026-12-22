@@ -16,6 +16,7 @@ brèche, et vérifie au passage que les deux langues ont les mêmes textes.
     python scripts/test_echappement_html.py
 """
 
+import json
 import re
 import sys
 from html.parser import HTMLParser
@@ -70,6 +71,7 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.politique, self.fautes, self.charge = None, [], False
+        self.description = None      # bloc JSON-LD en cours : des données, jamais exécutées
 
     def handle_starttag(self, balise, attributs):
         a, ou = dict(attributs), f"ligne {self.getpos()[0]}, <{balise}>"
@@ -78,6 +80,9 @@ class Page(HTMLParser):
                 self.fautes.append(f"{ou} : la politique arrive après un script ou un style")
             self.politique = {m[0]: m[1:] for m in
                               (d.split() for d in a["content"].split(";")) if m}
+        if balise == "script" and a == {"type": "application/ld+json"}:
+            self.description = ""
+            return
         if balise in ("script", "style") or a.get("rel") == "stylesheet":
             self.charge = True
         if balise == "style" or (balise == "script" and not a.get("src")):
@@ -93,6 +98,18 @@ class Page(HTMLParser):
                                      not in ("canonical", "alternate") else None)
         if ressource and re.match(r"(?:[a-z]+:)?//", ressource):
             self.fautes.append(f"{ou} : ressource venue d'un autre site")
+
+    def handle_data(self, texte):
+        if self.description is not None:
+            self.description += texte
+
+    def handle_endtag(self, balise):
+        if balise == "script" and self.description is not None:
+            try:
+                json.loads(self.description)
+            except ValueError:
+                self.fautes.append(f"ligne {self.getpos()[0]} : bloc JSON-LD illisible")
+            self.description = None
 
 
 def fautes_page(source):
@@ -133,6 +150,8 @@ def verifier_le_test():
                          ("default-src 'none'; ", ""),
                          ("<body>", "<body><img src=x onerror=alert(1)>"),
                          ("<body>", "<body><script>alert(1)</script>"),
+                         ("<body>", '<body><script type="module">alert(1)</script>'),
+                         ("<body>", '<body><script type="application/ld+json">alert(1)</script>'),
                          ("<body>", '<body><script src="https://exemple.org/x.js"></script>')]:
         assert avant in bonne and fautes_page(bonne.replace(avant, apres, 1)), \
             f"piège non détecté : {apres}"
