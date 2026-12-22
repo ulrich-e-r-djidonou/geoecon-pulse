@@ -38,8 +38,6 @@ Aucune clé d'API. Une exécution par jour suffit, après la clôture de New Yor
 """
 
 import bisect
-import csv
-import io
 import json
 import sys
 import time
@@ -59,12 +57,12 @@ CHRONO_FILE = BASE_DIR / "data" / "chronologie.json"
 
 UA = {"User-Agent": "Mozilla/5.0 (compatible; GeoEconPulse/1.0)"}
 
-# L'interface de requête de PortWatch partage un quota entre tous ses
-# utilisateurs et répond souvent 429. L'export complet du même jeu passe par
-# un cache et répond toujours : 9 Mo une fois par jour.
-PORTWATCH_URL = ("https://opendata.arcgis.com/api/v3/datasets/"
-                 "3da2b9ca97684916b75c4013f95d18ab_0/downloads/data"
-                 "?format=csv&spatialRefId=4326")
+# Service de requête de PortWatch. L'export complet qui servait jusque-là
+# (opendata.arcgis.com/api/v3) a cessé de répondre le 22 décembre 2026 :
+# « This API is no longer supported ». Les lignes sont les mêmes, mais tous
+# les utilisateurs du service se partagent un quota par minute.
+PORTWATCH_URL = ("https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/"
+                 "services/Daily_Chokepoints_Data/FeatureServer/0/query")
 GPR_URL = "https://www.matteoiacoviello.com/gpr_files/data_gpr_daily_recent.xls"
 YAHOO_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{}"
 
@@ -204,8 +202,7 @@ def log(message):
 # ============================================================
 
 def obtenir(url, tentatives=5, delai=90, **options):
-    """GET avec reprises. L'export PortWatch répond 202 tant qu'il prépare
-    le fichier, puis 200 : un 202 se traite comme une attente, pas un succès."""
+    """GET avec reprises. Seul un code 200 est un succès."""
     pause = 4
     for essai in range(1, tentatives + 1):
         try:
@@ -221,13 +218,61 @@ def obtenir(url, tentatives=5, delai=90, **options):
     return None
 
 
-def lire_passages(texte):
-    """CSV PortWatch -> {identifiant PortWatch: {date: navires}}."""
+def lire_passages(charge):
+    """Réponse de PortWatch -> [(identifiant PortWatch, date, navires)].
+
+    Un quota épuisé arrive avec un code HTTP 200 et l'erreur dans le corps.
+    Une réponse coupée est refusée aussi : les jours qui manquent
+    abaisseraient des moyennes sans que rien ne le signale.
+    """
+    if "error" in charge:
+        raise ValueError(charge["error"].get("message", "refus"))
+    if charge.get("exceededTransferLimit"):
+        raise ValueError("réponse coupée")
+    lignes = [f["attributes"] for f in charge["features"]]
+    return [(x["portid"], date.fromisoformat(x["date"]), x["n_total"])
+            for x in lignes if x["n_total"] is not None]
+
+
+def recuperer_passages(aujourdhui, patience=480, pause=20):
+    """{identifiant PortWatch: {date: navires}} depuis 2019, ou {} si le
+    service refuse plus longtemps que `patience`, en secondes.
+
+    Une réponse plafonne à 32 000 lignes. Trois ans de 28 détroits en font
+    30 688 : trois requêtes suffisent, reprises tant que le quota est épuisé.
+    """
+    limite = time.monotonic() + patience
+    voulus = ",".join(f"'{d['pw']}'" for d in DETROITS)
     series = {}
-    for ligne in csv.DictReader(io.StringIO(texte.lstrip("﻿"))):
-        jour = date(int(ligne["year"]), int(ligne["month"]), int(ligne["day"]))
-        series.setdefault(ligne["portid"], {})[jour] = int(float(ligne["n_total"]))
+    for annee in range(MOIS_DEBUT.year, aujourdhui.year + 1, 3):
+        params = {
+            "f": "json", "outFields": "date,portid,n_total",
+            "resultType": "standard", "resultRecordCount": 32000,
+            "where": f"date >= DATE '{annee}-01-01' AND "
+                     f"date < DATE '{annee + 3}-01-01' AND portid IN ({voulus})"}
+        while True:
+            try:
+                r = requests.get(PORTWATCH_URL, headers=UA, timeout=90, params=params)
+                lignes = lire_passages(r.json())
+                break
+            except (requests.RequestException, ValueError, KeyError, TypeError) as e:
+                log(f"  {annee}-{annee + 2} : {str(e)[:80] or type(e).__name__}")
+            if time.monotonic() + pause > limite:
+                return {}
+            time.sleep(pause)
+        for passage, jour, navires in lignes:
+            series.setdefault(passage, {})[jour] = navires
     return series
+
+
+def dernier_jour(passages, connu):
+    """Dernier jour commun à tous les détroits, ou None si la lecture ne vaut
+    pas la précédente : détroit absent, ou série qui s'arrête avant `connu`
+    parce que PortWatch rechargeait sa table."""
+    if len(passages) < len(DETROITS):
+        return None
+    fin = min(max(s) for s in passages.values())
+    return fin if fin.isoformat() >= connu else None
 
 
 def lire_gpr(contenu):
@@ -556,9 +601,9 @@ def main():
     ancien = lire_ancien(POULS_FILE)
 
     log("Passages dans les détroits (FMI PortWatch)...")
-    r = obtenir(PORTWATCH_URL)
-    passages = lire_passages(r.content.decode("utf-8-sig")) if r else {}
-    if len(passages) < len(DETROITS):
+    passages = recuperer_passages(aujourdhui)
+    fin = dernier_jour(passages, ancien.get("fin", ""))
+    if fin is None:
         if not ancien.get("detroits"):
             log("ERREUR : PortWatch indisponible et aucune série antérieure.")
             return 1
@@ -566,7 +611,6 @@ def main():
         debut, fin = (date.fromisoformat(ancien[c]) for c in ("debut", "fin"))
         detroits = ancien["detroits"]
     else:
-        fin = min(max(s) for s in passages.values())
         debut = DEBUT
         detroits = composer_detroits(passages, debut, fin)
         log(f"  {len(detroits)} détroits, du {debut} au {fin}")

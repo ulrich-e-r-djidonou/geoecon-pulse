@@ -65,8 +65,9 @@ jobs:
           exit 0
 
       # Passages dans les détroits, cours et étude d'événement : une fois par
-      # jour, après la clôture. L'export de PortWatch pèse 9 Mo et n'avance
-      # qu'une fois par semaine. Un échec ici ne retient pas les actualités :
+      # jour, après la clôture. PortWatch n'avance qu'une fois par semaine et
+      # partage un quota par minute entre ses utilisateurs : l'attente peut
+      # durer huit minutes. Un échec ici ne retient pas les actualités :
       # l'ancien fichier reste servi avec sa date, et update_data.py signale
       # une série qui n'avance plus.
       - name: Le pouls (détroits, marchés, événements)
