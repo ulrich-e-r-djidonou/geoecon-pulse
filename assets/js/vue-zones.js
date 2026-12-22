@@ -17,6 +17,8 @@ const AVANT_CHOC = '2026-02';     // dernier mois avant la fermeture d'Ormuz
 
 const nomIndice = (indice) => (etat.langue === 'en' ? indice.name.replace('(FNB)', '(ETF)') : indice.name);
 const decimalesDe = (v) => Math.min(3, (String(v).split('.')[1] ?? '').length);
+// Sans clôture de la veille, la variation manque : elle ne vaut pas zéro.
+const variationDuJour = (indice) => (indice.change == null ? null : signe(indice.change, 2));
 const taux = (ind) => (ind?.value == null ? '–' : pourcent(ind.value, Math.max(1, decimalesDe(ind.value))));
 
 // « 2026F », « 2026-27F », « 2026 cible », « Nov. 2026 », « 2026-12-21 ».
@@ -127,7 +129,8 @@ function comparaison(donnees, inflation, signal) {
               cellule(i.unemployment, taux(i.unemployment)),
               cellule(i.exchange, i.exchange?.value == null ? '–' : nombre(i.exchange.value, decimalesDe(i.exchange.value))),
               el('td', { class: 'nombre' }, i.stockIndex?.value == null ? '–' : [nombre(i.stockIndex.value),
-                el('small', {}, `${nomIndice(i.stockIndex)}, ${signe(i.stockIndex.change ?? 0, 2)}`)]));
+                el('small', {}, [nomIndice(i.stockIndex), variationDuJour(i.stockIndex)].filter(Boolean).join(', ')),
+                el('small', {}, periode(i.stockIndex))]));
           }))))));
 }
 
@@ -150,7 +153,7 @@ function pageZone(cle, z, pouls, evenements, signal) {
       i.exchange.unit.split('/')[0]));
   }
   if (i.stockIndex?.value != null) {
-    lignes.push(mesure(nomIndice(i.stockIndex), nombre(i.stockIndex.value), i.stockIndex, signe(i.stockIndex.change ?? 0, 2)));
+    lignes.push(mesure(nomIndice(i.stockIndex), nombre(i.stockIndex.value), i.stockIndex, variationDuJour(i.stockIndex)));
   }
 
   const prix = pouls.inflation?.zones.find((x) => x.zone === cle);

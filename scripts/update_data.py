@@ -35,6 +35,7 @@ import sys
 import time
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 # Windows envoie stdout en cp1252 : sans ce reglage, un simple log accentue
 # fait planter le script. Le contenu ecrit dans le JSON est en UTF-8 et n'est
@@ -1078,18 +1079,41 @@ def fetch_exchange_rates():
         return None
 
 
+def lire_cotation(charge):
+    """Reponse quotidienne de Yahoo -> cours, variation et date de la seance.
+
+    La base est la cloture qui precede dans la serie. `chartPreviousClose`,
+    demande avec range=1d, remontait souvent de deux seances pour Shanghai et
+    Mumbai : 325 des 735 variations publiees entre le 8 aout et le 22 decembre
+    2026 y couvraient deux seances au lieu d'une. Une cloture absente laisse
+    la variation vide plutot que de sauter a la precedente.
+
+    La date est celle de la seance, pas celle du passage : a 12 h 50 UTC,
+    Toronto n'a pas ouvert et son cours est celui de la veille.
+    """
+    resultat = charge["chart"]["result"][0]
+    meta = resultat["meta"]
+    fuseau = ZoneInfo(meta["exchangeTimezoneName"])
+    cours = meta["regularMarketPrice"]
+    seance = datetime.fromtimestamp(meta["regularMarketTime"], fuseau).date()
+    precedentes = [
+        cloture for instant, cloture in zip(
+            resultat["timestamp"], resultat["indicators"]["quote"][0]["close"])
+        if datetime.fromtimestamp(instant, fuseau).date() < seance]
+    base = precedentes[-1] if precedentes else None
+    variation = round((cours / base - 1) * 100, 2) if base else None
+    sens = "up" if (variation or 0) > 0.1 else "down" if (variation or 0) < -0.1 else "stable"
+    return {"value": round(cours), "change": variation, "trend": sens,
+            "seance": seance.isoformat()}
+
+
 def fetch_stock_quote(symbol):
     try:
         url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}"
-               f"?interval=1d&range=1d")
+               f"?interval=1d&range=5d")
         resp = obtenir(url)
         resp.raise_for_status()
-        meta = resp.json()["chart"]["result"][0]["meta"]
-        price = meta.get("regularMarketPrice", 0)
-        prev = meta.get("previousClose") or meta.get("chartPreviousClose", 0)
-        change = round((price - prev) / prev * 100, 2) if prev else 0
-        trend = "up" if change > 0.1 else ("down" if change < -0.1 else "stable")
-        return {"value": round(price), "change": change, "trend": trend}
+        return lire_cotation(resp.json())
     except Exception as e:
         log(f"  ERREUR Yahoo Finance ({symbol}) : {e}")
         return None
@@ -1117,7 +1141,8 @@ def fetch_all_stocks():
     for region, symbol in STOCK_SYMBOLS.items():
         quote = fetch_stock_quote(symbol)
         if quote:
-            log(f"  {region} ({symbol}) : {quote['value']} ({quote['change']:+.2f} %)")
+            log(f"  {region} ({symbol}) : {quote['value']} "
+                f"({quote['change']} %, seance du {quote['seance']})")
             results[region] = quote
         time.sleep(0.4)
     return results
@@ -1537,6 +1562,13 @@ def phrase_emploi(emploi, chomage, langue):
     return ", ".join(bouts)
 
 
+def jour_de_seance(iso):
+    """« 2026-12-21 » -> (« 21 décembre », « December 21 »)."""
+    jour = datetime.fromisoformat(iso)
+    return (f"{'1er' if jour.day == 1 else jour.day} {MOIS_FR_LONG[jour.month - 1]}",
+            f"{MOIS_EN_LONG[jour.month - 1]} {jour.day}")
+
+
 def composer_resume(region, indicateurs, actualites, emploi, chomage):
     """Un resume de trois a quatre phrases, entierement derive des donnees."""
     nom_fr, nom_en = NOMS_REGIONS[region]
@@ -1578,12 +1610,13 @@ def composer_resume(region, indicateurs, actualites, emploi, chomage):
     nom_indice = bourse.get("name")
     if nom_indice and bourse.get("value") and bourse.get("change") is not None:
         variation = bourse["change"]
+        jour_fr, jour_en = jour_de_seance(bourse["period"])
         sens_fr = "gagne" if variation >= 0 else "cède"
-        sens_en = "is up" if variation >= 0 else "is down"
+        sens_en = "gained" if variation >= 0 else "lost"
         fr.append(f"Le {nom_indice} {sens_fr} "
-                  f"{str(abs(variation)).replace('.', ',')} % sur la séance.")
+                  f"{str(abs(variation)).replace('.', ',')} % à la séance du {jour_fr}.")
         en.append(f"The {nom_indice.replace('(FNB)', 'ETF')} {sens_en} "
-                  f"{abs(variation)}% on the session.")
+                  f"{abs(variation)}% in the {jour_en} session.")
 
     # 4. Ce que dit l'actualite du jour
     if actualites:
@@ -1832,7 +1865,7 @@ def update_indicators():
         if region in data["regions"]:
             action = data["regions"][region]["indicators"]["stockIndex"]
             action.update({"value": quote["value"], "change": quote["change"],
-                           "trend": quote["trend"], "period": today})
+                           "trend": quote["trend"], "period": quote["seance"]})
             if region in NOMS_INDICES:
                 action["name"] = NOMS_INDICES[region]
 
