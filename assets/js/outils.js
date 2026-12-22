@@ -161,7 +161,16 @@ export const dateLongue = (iso) => formatDate(iso, { day: 'numeric', month: 'lon
 export const dateCourte = (iso) => formatDate(iso, { day: 'numeric', month: 'short' });
 export const dateJour = (iso) => formatDate(iso, { day: 'numeric', month: 'long' });
 export const moisAnnee = (iso) => formatDate(iso, { month: 'long', year: 'numeric' });
-export const moisCourt = (iso) => formatDate(iso, { month: 'short' });
+// Sous un axe, janvier porte le nom de l'année.
+export const moisCourt = (iso) => (iso.slice(5, 7) === '01' ? iso.slice(0, 4) : formatDate(iso, { month: 'short' }));
+
+export function titreChronologie(evenements) {
+  const dates = evenements.map((e) => e.date).sort();
+  const annee = dates[0].slice(0, 4);
+  return dates.at(-1).startsWith(annee)
+    ? t('chronologie_annee', annee, dates.length)
+    : t('chronologie_depuis', moisAnnee(dates[0]), dates.length);
+}
 
 const relatif = new Map();
 export function ilYA(instant) {

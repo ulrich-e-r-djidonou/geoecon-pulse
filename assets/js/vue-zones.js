@@ -3,7 +3,7 @@
 
 import {
   charger, dateCourte, dateLongue, el, enIso, enJours, etat, ilYA, lien, liste, moisAnnee,
-  moisCourt, nombre, pourcent, signe, t, tr,
+  moisCourt, nombre, pourcent, signe, t, titreChronologie, tr,
   intitule, nomSource,
 } from './outils.js';
 import { courbe, etendue, tableauDonnees } from './graphes.js';
@@ -231,5 +231,5 @@ function evenementsDe(cle, { evenements }) {
   return el('section', { class: 'bloc' }, el('h2', {}, t('zone_evenements')),
     el('ul', { class: 'manchettes' }, siens.map((e) => el('li', {},
       el('time', { datetime: e.date }, dateCourte(e.date)), ' ', tr(e.titre), ' ', lien(e.source, t('source'), 'renvoi')))),
-    el('p', {}, el('a', { href: '#/interconnexions', class: 'renvoi' }, t('chronologie_titre', evenements.length))));
+    el('p', {}, el('a', { href: '#/interconnexions', class: 'renvoi' }, titreChronologie(evenements))));
 }

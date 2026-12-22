@@ -1,7 +1,7 @@
 // Les liens entre zones, puis la chronologie de l'année.
 
 import {
-  borner, charger, dateLongue, el, enLettres, lien, svg, t, tr,
+  borner, charger, dateLongue, el, enLettres, lien, svg, t, titreChronologie, tr,
 } from './outils.js';
 import { inhabituel, variation } from './etude.js';
 import { ZONES } from './vue-zones.js';
@@ -116,7 +116,7 @@ function chronologie(etudes) {
   }
   remplir();
   return el('section', { class: 'bloc', id: 'chronologie' },
-    el('h2', {}, t('chronologie_titre', evenements.length)),
+    el('h2', {}, titreChronologie(evenements)),
     el('p', { class: 'intro' }, t('chronologie_intro')),
     el('div', { class: 'outils' },
       menu('theme', t('filtre_theme'), [['all', t('themes').all], ...THEMES.map((x) => [x, t('themes')[x]])]),
