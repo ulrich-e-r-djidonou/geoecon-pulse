@@ -736,7 +736,7 @@ def age_en_jours(periode):
 
 
 def ajouter_periodes_anglaises(data):
-    """Double chaque libelle de periode d'une version anglaise.
+    """Double chaque libelle de periode et de source d'une version anglaise.
 
     Le site se dit bilingue, mais les cartes affichaient « Juill. 2026 » meme
     en anglais. Les periodes sont produites en francais par le pipeline : on
@@ -747,6 +747,33 @@ def ajouter_periodes_anglaises(data):
             periode = ind.get("period")
             if isinstance(periode, str) and periode.strip():
                 ind["periodEn"] = periode_en(periode)
+            if ind.get("source"):
+                ind["sourceEn"] = source_en(ind["source"])
+
+
+SOURCES_EN = [
+    ("Banque du Canada", "Bank of Canada"), ("Statistique Canada", "Statistics Canada"),
+    ("OCDE", "OECD"), ("BRI", "BIS"), ("FMI", "IMF"), ("BCE", "ECB"),
+    ("RPM", "MPR"), ("IPC", "CPI"), ("T4 sur T4", "Q4 over Q4"),
+    ("taux préférentiel 1 an", "1-year loan prime rate"),
+    ("taux de prise en pension", "repo rate"),
+    ("exercice clos en", "fiscal year ending"), ("décision du", "decision of"),
+]
+MOIS_EN_LONG = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+]
+
+
+def source_en(source):
+    """« Banque du Canada (RPM octobre 2026) » devient « Bank of Canada (MPR
+    October 2026) ». Un nom inconnu reste tel quel."""
+    for fr, en in SOURCES_EN:
+        source = re.sub(rf"\b{re.escape(fr)}\b", en, source)
+    for fr, en in zip(MOIS_FR_LONG, MOIS_EN_LONG):
+        source = re.sub(rf"\b(\d{{1,2}}) {fr} (\d{{4}})", rf"{en} \1, \2", source)
+        source = re.sub(rf"\b{fr}\b", en, source)
+    return source
 
 
 def _substituer_marqueurs(gabarit, brent, cad, inr):
@@ -1548,14 +1575,15 @@ def composer_resume(region, indicateurs, actualites, emploi, chomage):
         en.append(f"Inflation is {infl}% ({en_minuscules(infl_per, 'en')}).")
 
     # 3. Marches
-    if bourse.get("value") and bourse.get("change") is not None:
-        nom_indice = bourse.get("name", "L'indice de référence")
+    nom_indice = bourse.get("name")
+    if nom_indice and bourse.get("value") and bourse.get("change") is not None:
         variation = bourse["change"]
         sens_fr = "gagne" if variation >= 0 else "cède"
         sens_en = "is up" if variation >= 0 else "is down"
-        fr.append(f"{nom_indice} {sens_fr} "
+        fr.append(f"Le {nom_indice} {sens_fr} "
                   f"{str(abs(variation)).replace('.', ',')} % sur la séance.")
-        en.append(f"{nom_indice} {sens_en} {abs(variation)}% on the session.")
+        en.append(f"The {nom_indice.replace('(FNB)', 'ETF')} {sens_en} "
+                  f"{abs(variation)}% on the session.")
 
     # 4. Ce que dit l'actualite du jour
     if actualites:

@@ -5,8 +5,9 @@ GeoEcon Pulse — Le pouls : détroits, marchés, étude d'événement.
 Produit deux fichiers consommés par le site :
 
   data/pouls.json       passages quotidiens dans 28 détroits (FMI PortWatch),
-                        cours quotidiens de huit marchés (Yahoo Finance) et
+                        cours quotidiens de huit marchés (Yahoo Finance),
                         indice de risque géopolitique (Caldara et Iacoviello)
+                        et inflation mensuelle de quatre économies
   data/evenements.json  la chronologie, avec le mouvement de chaque marché
                         dans les cinq séances qui suivent chaque événement et
                         son rang parmi les mouvements ordinaires
@@ -16,7 +17,10 @@ Quatre choix de conception méritent d'être expliqués.
 1. La normale est une période datée, pas une impression.
    C'est la moyenne du 1er novembre 2022 au 31 octobre 2023, soit les douze
    mois qui précèdent les premières attaques de navires en mer Rouge
-   (19 novembre 2023). La même période sert aux 28 détroits.
+   (19 novembre 2023). La même période sert aux 28 détroits. Certains suivent
+   les saisons : Béring ne se franchit guère qu'en été, Tsugaru se vide un peu
+   chaque hiver. Chaque détroit porte donc un indice, `saison`, et le site
+   n'annonce un écart que s'il résiste à cette correction.
 
 2. Un mouvement de marché n'est jamais montré sans son point de comparaison.
    Le Brent bouge de plusieurs points par semaine sans qu'il se passe rien.
@@ -44,6 +48,9 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import update_data as maj  # noqa: E402  (lecteurs de la Banque du Canada, du BLS et de l'OCDE)
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 POULS_FILE = BASE_DIR / "data" / "pouls.json"
@@ -171,7 +178,7 @@ MARCHES = [
     marche("brent", "BZ=F", "Brent", "Brent",
            "$ US le baril, contrat à terme", "US$ a barrel, futures", 1),
     marche("cad", "CAD=X", "USD/CAD", "USD/CAD",
-           "dollars canadiens pour 1 $ US", "Canadian dollars per US$1", 3),
+           "$ CA pour 1 $ US", "C$ per US$1", 3),
     marche("inr", "INR=X", "USD/INR", "USD/INR",
            "roupies pour 1 $ US", "rupees per US$1", 2),
     marche("cny", "CNY=X", "USD/CNY", "USD/CNY",
@@ -181,6 +188,11 @@ MARCHES = [
     marche("sensex", "^BSESN", "Sensex", "Sensex", "points", "points", 0),
     marche("sse", "000001.SS", "Shanghai", "Shanghai", "points", "points", 0),
 ]
+
+
+# Inflation sur douze mois. Le départ, treize mois avant la fermeture d'Ormuz,
+# laisse voir d'où chaque économie partait.
+INFLATION_DEBUT = (2025, 1)
 
 
 def log(message):
@@ -266,6 +278,83 @@ def recuperer_cours(symbole, maintenant):
     except (KeyError, IndexError, TypeError, ValueError) as e:
         log(f"  Réponse illisible pour {symbole} : {type(e).__name__}")
         return []
+
+
+def glissement(indices):
+    """{(année, mois): indice} -> {(année, mois): variation sur douze mois}.
+
+    Un mois sans base un an plus tôt reste absent : le BLS n'a pas publié
+    d'indice pour octobre 2025.
+    """
+    return {(a, m): maj.variation_annuelle(v, indices[a - 1, m])
+            for (a, m), v in indices.items() if (a - 1, m) in indices}
+
+
+def inflation_canada():
+    return glissement({tuple(map(int, jour.split("-")[:2])): v
+                       for jour, v in maj._ipc_canada_series(40).items()})
+
+
+def inflation_etats_unis():
+    return glissement(maj._bls_mensuels(maj.BLS_IPC))
+
+
+def inflation_ocde(pays):
+    _, serie = maj.fetch_inflation_ocde(pays, pays, n=30)
+    return {(j.year, j.month): v for j, v in serie or []}
+
+
+INFLATIONS = [
+    ("CA", "Banque du Canada", "https://www.bankofcanada.ca/rates/price-indexes/cpi/",
+     inflation_canada),
+    ("US", "Bureau of Labor Statistics", "https://www.bls.gov/cpi/",
+     inflation_etats_unis),
+    ("CN", "OCDE", "https://www.oecd.org/en/data/indicators/inflation-cpi.html",
+     lambda: inflation_ocde("CHN")),
+    ("IN", "OCDE", "https://www.oecd.org/en/data/indicators/inflation-cpi.html",
+     lambda: inflation_ocde("IND")),
+]
+
+
+def ranger_mois(taux, debut):
+    """{(année, mois): taux} -> liste mensuelle depuis `debut`, trous à None."""
+    utiles = [cle for cle in taux if cle >= debut]
+    if not utiles:
+        return []
+    fin, (annee, mois), valeurs = max(utiles), debut, []
+    while (annee, mois) <= fin:
+        valeurs.append(taux.get((annee, mois)))
+        annee, mois = annee + mois // 12, mois % 12 + 1
+    return valeurs
+
+
+def composer_inflation(ancienne):
+    """Une série par zone ; celle de la veille quand une source se tait.
+
+    Les sources ne rendent que leurs dernières années (trois au BLS) : un mois
+    déjà connu reste quand il sort de leur fenêtre.
+    """
+    debut = "{}-{:02d}".format(*INFLATION_DEBUT)
+    gardees = {z["zone"]: z for z in ancienne.get("zones", [])
+               if ancienne.get("debut") == debut}
+    zones = []
+    for zone, source, url, lire in INFLATIONS:
+        try:
+            valeurs = ranger_mois(lire(), INFLATION_DEBUT)
+        except Exception as e:  # une source absente ne doit rien interrompre
+            log(f"  {zone} : {type(e).__name__}")
+            valeurs = []
+        if valeurs:
+            connus = gardees.get(zone, {}).get("mois", [])
+            valeurs = [connus[i] if v is None and i < len(connus) else v
+                       for i, v in enumerate(valeurs)]
+            zones.append({"zone": zone, "source": source,
+                          "sourceEn": maj.source_en(source), "url": url, "mois": valeurs})
+            log(f"  {zone} : {len(valeurs)} mois, dernier {valeurs[-1]} %")
+        elif zone in gardees:
+            zones.append(gardees[zone])
+            log(f"  {zone} : indisponible, ancienne série gardée")
+    return {"debut": debut, "zones": zones}
 
 
 # ============================================================
@@ -368,6 +457,8 @@ def composer_evenements(chronologie, marches):
                      "source": brut.get("source"),
                      "majeur": bool(brut.get("majeur")),
                      "etude": brut.get("etude", True), "reactions": {}}
+        if "court" in brut:
+            evenement["court"] = brut["court"]
         if evenement["etude"]:
             for nom, cours in marches.items():
                 reaction = etudier(cours, date.fromisoformat(brut["date"]))
@@ -422,6 +513,20 @@ def lire_ancien(chemin):
         return {}
 
 
+def indice_saison(serie, normale, fin):
+    """Niveau habituel des semaines entourant `fin`, relatif à la normale.
+
+    Mesuré sur 31 jours de l'année de référence, centrés sur la même date.
+    """
+    annee = REFERENCE[0].year if (fin.month, fin.day) >= (
+        REFERENCE[0].month, REFERENCE[0].day) else REFERENCE[1].year
+    centre = date(annee, fin.month, min(fin.day, 28))
+    autour = moyenne(serie[j] for j in jours_entre(centre - timedelta(days=15),
+                                                   centre + timedelta(days=15))
+                     if j in serie)
+    return round(autour / normale, 2) if autour is not None else 1.0
+
+
 def composer_detroits(passages, debut, fin):
     detroits = []
     for d in DETROITS:
@@ -436,6 +541,7 @@ def composer_detroits(passages, debut, fin):
         lon, lat = POSITIONS[d["id"]]
         detroits.append({"id": d["id"], "nom": d["nom"], "sujet": d["sujet"],
                          "lon": lon, "lat": lat, "normale": round(normale, 1),
+                         "saison": indice_saison(serie, normale, fin),
                          "jours": jours, "mois": moyennes_mensuelles(serie, fin)})
     return detroits
 
@@ -473,6 +579,9 @@ def main():
         serie_gpr = ancien.get("gpr", []) if ancien.get("debut") == debut.isoformat() else []
         log("  indisponible, ancienne série gardée")
 
+    log("Inflation...")
+    inflation = composer_inflation(ancien.get("inflation", {}))
+
     log("Marchés (Yahoo Finance)...")
     cours, marches = {}, []
     anciens = {m["id"]: m for m in ancien.get("marches", [])}
@@ -500,7 +609,8 @@ def main():
         "debut": debut.isoformat(), "fin": fin.isoformat(),
         "reference": [j.isoformat() for j in REFERENCE],
         "moisDebut": MOIS_DEBUT.isoformat()[:7],
-        "detroits": detroits, "marches": marches, "gpr": serie_gpr})
+        "detroits": detroits, "marches": marches, "gpr": serie_gpr,
+        "inflation": inflation})
     log(f"  {POULS_FILE.name} : {POULS_FILE.stat().st_size // 1024} Ko")
 
     # Un marché manquant fausserait le bilan : mieux vaut garder l'étude de la

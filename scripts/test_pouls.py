@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import archives  # noqa: E402
 import pouls  # noqa: E402
+from update_data import source_en  # noqa: E402
 
 BASE = Path(__file__).resolve().parent.parent
 
@@ -133,6 +134,58 @@ def test_moyennes_mensuelles():
     assert pouls.moyennes_mensuelles(serie, date(2019, 3, 10)) == [10.0, 20.0]
 
 
+def test_indice_de_saison():
+    """Un creux d'hiver habituel ne passe pas pour un choc."""
+    debut, fin = pouls.REFERENCE
+    serie = {j: 20 if j.month in (12, 1, 2) else 40
+             for j in pouls.jours_entre(debut - timedelta(days=30), fin + timedelta(days=30))}
+    assert pouls.indice_saison(serie, 40, date(2026, 1, 15)) == 0.5
+    assert pouls.indice_saison(serie, 40, date(2026, 7, 15)) == 1.0
+    assert pouls.indice_saison(serie, 40, date(2026, 12, 31)) == 0.5
+
+
+def test_inflation_sur_douze_mois():
+    """Un mois non publié laisse un trou, un an plus tard aussi."""
+    indices = {(a, m): 100.0 * 1.02 ** (a - 2024) for a in (2024, 2025, 2026)
+               for m in range(1, 13) if (a, m) != (2025, 10)}
+    taux = pouls.glissement(indices)
+    assert taux[2025, 3] == 2.0
+    assert (2025, 10) not in taux and (2026, 10) not in taux
+    serie = pouls.ranger_mois(taux, (2025, 9))
+    assert serie[:3] == [2.0, None, 2.0] and len(serie) == 16
+    assert pouls.ranger_mois({}, (2025, 1)) == []
+
+
+def test_inflation_gardee():
+    """En janvier, la fenêtre de trois ans du BLS avance : les mois de 2025
+    perdent leur base et doivent rester. Une source muette garde sa série."""
+    ancienne = {"debut": "2025-01", "zones": [
+        {"zone": "US", "source": "s", "url": "u", "mois": [3.0, 2.8, None, 2.3]},
+        {"zone": "CN", "source": "s", "url": "u", "mois": [0.5]}]}
+
+    def muette():
+        raise OSError
+
+    sources = pouls.INFLATIONS
+    pouls.INFLATIONS = [
+        ("US", "s", "u", lambda: {(2025, 4): 2.4, (2025, 5): 2.6}),
+        ("CN", "s", "u", muette), ("IN", "s", "u", muette)]
+    try:
+        zones = {z["zone"]: z["mois"] for z in pouls.composer_inflation(ancienne)["zones"]}
+    finally:
+        pouls.INFLATIONS = sources
+    assert zones == {"US": [3.0, 2.8, None, 2.4, 2.6], "CN": [0.5]}, zones
+
+
+def test_sources_en_anglais():
+    for fr, en in [
+            ("Banque du Canada (RPM octobre 2026)", "Bank of Canada (MPR October 2026)"),
+            ("RBI (décision du 4 décembre 2026)", "RBI (decision of December 4, 2026)"),
+            ("BRI (RBI, taux de prise en pension)", "BIS (RBI, repo rate)"),
+            ("Federal Reserve (NY Fed)", "Federal Reserve (NY Fed)")]:
+        assert source_en(fr) == en, source_en(fr)
+
+
 def test_choix_des_manchettes():
     def h(titre, source, publie="2026-09-08T10:00:00+00:00"):
         return {"title": {"fr": titre, "en": titre}, "url": "https://exemple.org/a",
@@ -161,8 +214,13 @@ def test_contenu_editorial():
         assert e["source"].startswith("https://"), e["date"]
         assert e["theme"] in {"trade", "monetary", "energy", "tech", "geopolitics"}
         assert set(e["regions"]) <= {"CA", "US", "CN", "IN", "WORLD"}
+        assert not e.get("majeur") or (e["court"]["fr"] and e["court"]["en"]), e["date"]
     for lien in lire("interconnexions.json")["interconnections"]:
         assert lien["source"].startswith("https://"), lien["title"]["fr"]
+    connus = {d["id"] for d in pouls.DETROITS}
+    for repere in lire("lectures.json")["reperes"]:
+        assert set(repere["detroits"]) <= connus, repere
+        assert repere["source"].startswith("https://"), repere
     for region, fiches in lire("previsions.json")["regions"].items():
         for cle, f in fiches.items():
             assert f["url"].startswith("https://"), (region, cle)

@@ -1,12 +1,16 @@
 {
   "_lisezMoi": [
-    "Ce que l'AIS ne montre pas. PortWatch ne compte que les navires dont le",
-    "transpondeur emet ; a Ormuz, beaucoup l'eteignent. Ces lectures datees,",
-    "relevees a la main, donnent d'autres mesures du meme detroit.",
+    "Ce qu'il faut savoir pour lire les detroits, releve a la main.",
     "",
-    "`part` est le niveau par rapport a l'avant-guerre, en %, tel que",
-    "l'emetteur le publie ; il ne se recalcule pas avec la normale du site,",
-    "dont la periode de reference est differente.",
+    "`ormuz` et `exemple` : ce que l'AIS ne montre pas. PortWatch ne compte que",
+    "les navires dont le transpondeur emet ; a Ormuz, beaucoup l'eteignent.",
+    "`part` est le niveau par rapport a l'avant-guerre, en %, tel que l'emetteur",
+    "le publie ; il ne se recalcule pas avec la normale du site, dont la periode",
+    "de reference est differente.",
+    "",
+    "`reperes` : les ruptures visibles dans l'historique mensuel, avec leur",
+    "cause et la page qui l'etablit. Une rupture sans cause verifiee reste sans",
+    "repere.",
     "",
     "Derniere revision manuelle : 2026-12-21."
   ],
@@ -20,7 +24,7 @@
       },
       "note": {
         "fr": "174 passages corroborés du 10 au 16 décembre, environ 80 % sous le niveau d'avant-guerre.",
-        "en": "174 corroborated transits from 10 to 16 December, about 80% below the pre-war level."
+        "en": "174 corroborated transits from December 10 to 16, about 80% below the pre-war level."
       },
       "source": "https://www.iranintl.com/en/202612189170",
       "editeur": "Iran International"
@@ -33,11 +37,14 @@
         "en": "Oil volume, offshore transfers included (Kpler)"
       },
       "note": {
-        "fr": "Environ 14 millions de barils par jour à la mi-octobre. Estimation préliminaire, pas encore actualisée pour décembre.",
-        "en": "About 14 million barrels a day in mid-October. Preliminary estimate, not yet updated for December."
+        "fr": "Environ 14 millions de barils par jour, semaine close le 18 octobre. Les pétroliers passent transpondeur éteint et transbordent au large d'Oman.",
+        "en": "About 14 million barrels a day in the week to October 18. Tankers cross with transponders off and transfer their cargo off Oman."
       },
-      "source": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis",
-      "editeur": "Wikipedia"
+      "source": "https://en.fnnews.com/news/202610211105352998",
+      "editeur": {
+        "fr": "Financial News, citant le Wall Street Journal",
+        "en": "Financial News, citing the Wall Street Journal"
+      }
     }
   ],
   "exemple": {
@@ -47,5 +54,80 @@
     "eteints": 14,
     "source": "https://hormuz.now/methodology",
     "editeur": "hormuz.now"
-  }
+  },
+  "reperes": [
+    {
+      "detroits": [
+        "suez",
+        "bab-el-mandeb"
+      ],
+      "mois": "2023-12",
+      "titre": {
+        "fr": "Attaques en mer Rouge",
+        "en": "Red Sea attacks"
+      },
+      "editeur": { "fr": "FMI", "en": "IMF" },
+      "source": "https://www.imf.org/en/Blogs/Articles/2024/03/07/Red-Sea-Attacks-Disrupt-Global-Trade"
+    },
+    {
+      "detroits": [
+        "bonne-esperance"
+      ],
+      "mois": "2023-12",
+      "titre": {
+        "fr": "Détour par le Cap",
+        "en": "Rerouting via the Cape"
+      },
+      "editeur": { "fr": "FMI", "en": "IMF" },
+      "source": "https://www.imf.org/en/Blogs/Articles/2024/03/07/Red-Sea-Attacks-Disrupt-Global-Trade"
+    },
+    {
+      "detroits": [
+        "panama"
+      ],
+      "mois": "2023-10",
+      "titre": {
+        "fr": "Sécheresse, passages limités",
+        "en": "Drought, crossings capped"
+      },
+      "editeur": { "fr": "FMI", "en": "IMF" },
+      "source": "https://www.imf.org/en/Blogs/Articles/2024/03/07/Red-Sea-Attacks-Disrupt-Global-Trade"
+    },
+    {
+      "detroits": [
+        "ormuz"
+      ],
+      "mois": "2026-03",
+      "titre": {
+        "fr": "Guerre en Iran",
+        "en": "Iran war"
+      },
+      "editeur": "House of Commons Library",
+      "source": "https://commonslibrary.parliament.uk/research-briefings/cbp-10636/"
+    },
+    {
+      "detroits": [
+        "kertch"
+      ],
+      "mois": "2026-07",
+      "titre": {
+        "fr": "Navigation suspendue",
+        "en": "Shipping halted"
+      },
+      "editeur": "Euromaidan Press",
+      "source": "https://euromaidanpress.com/2026/07/11/russia-halts-don-azov-channel-shipping-closes-kerch-strait-after-ukrainian-tanker-strikes/"
+    },
+    {
+      "detroits": [
+        "bosphore"
+      ],
+      "mois": "2026-07",
+      "titre": {
+        "fr": "Navires attaqués en mer Noire",
+        "en": "Ships attacked in the Black Sea"
+      },
+      "editeur": "The Moscow Times",
+      "source": "https://www.themoscowtimes.com/2026/11/12/ukraine-war-turns-black-sea-into-worlds-deadliest-shipping-lane-wsj-a94243"
+    }
+  ]
 }

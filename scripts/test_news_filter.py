@@ -244,6 +244,10 @@ SUFFIXES = [
     ("China's economy gains steam amid rising global uncertainty - North Bay Nugget",
      "North Bay Nugget",
      "China's economy gains steam amid rising global uncertainty"),
+    # Le flux de Boursorama coupe à 110 caractères.
+    ("John Williams, de la Fed, estime que l'inflation tirée par la demande nécessite un resserrement de la politiqu",
+     "Boursorama",
+     "John Williams, de la Fed, estime que l'inflation tirée par la demande nécessite un resserrement de la…"),
 ]
 
 

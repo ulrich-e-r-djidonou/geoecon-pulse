@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from news_filter import evaluer, normaliser  # noqa: E402
+from news_filter import evaluer, marquer_coupe, normaliser  # noqa: E402
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 ARCHIVES_FILE = BASE_DIR / "data" / "archives.json"
@@ -112,7 +112,8 @@ def candidats_du_jour(data, langue):
                     continue
                 vus.add(titre)
                 source = h.get("source", "")
-                yield {"zone": zone, "url": h.get("url", ""), "titre": titre,
+                yield {"zone": zone, "url": h.get("url", ""),
+                       "titre": marquer_coupe(titre, source),
                        "source": EDITEURS.get(source, source),
                        "publie": h.get("publishedAt")}
 

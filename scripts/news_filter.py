@@ -846,11 +846,25 @@ def source_fiable(nom):
     return False
 
 
+# Flux qui coupent leurs titres a une longueur fixe, au milieu d'un mot.
+FLUX_COUPES = {"Boursorama": 110}
+
+
+def marquer_coupe(titre, source):
+    """« ... un resserrement de la politiqu » devient « ... de la… »."""
+    longueur = FLUX_COUPES.get(source)
+    if not longueur or titre.endswith("…") or not longueur - 1 <= len(titre) <= longueur:
+        return titre
+    if len(titre) == longueur:
+        titre = titre.rsplit(" ", 1)[0]
+    return titre.rstrip(" ,;:«(-") + "…"
+
+
 def nettoyer_titre(titre, source=None):
     """Retire le suffixe « - Editeur » que Google News ajoute a ses titres."""
     if not titre:
         return titre
-    titre = titre.strip()
+    titre = marquer_coupe(titre.strip(), source)
     if source:
         suffixe = f" - {source}"
         if titre.endswith(suffixe):

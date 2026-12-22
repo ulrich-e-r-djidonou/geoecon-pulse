@@ -1,249 +1,173 @@
 #!/usr/bin/env python3
 """
-Non-regression de l'echappement HTML du tableau de bord.
+Aucune donnée ne peut devenir du HTML ni du code.
 
-Les manchettes, resumes et titres d'evenements viennent de flux RSS tiers,
-dont news.google.com, ou le titre est ecrit par l'editeur qui publie. Avant
-septembre 2026 ils entraient tels quels dans innerHTML : un titre contenant
-<img src=x onerror=...> s'executait sur djidonou.com, meme origine que tout
-le reste du site.
+Les manchettes viennent de flux RSS tiers, dont news.google.com, où le titre
+est écrit par l'éditeur qui publie. Avant septembre 2026, ils entraient dans
+innerHTML : un titre contenant <img src=x onerror=...> s'exécutait sur
+djidonou.com, même origine que tout le reste du site.
 
-Le correctif fait passer chaque donnee par esc() ou safeUrl(). Ce test
-verifie que personne n'ajoute une valeur qui contourne ces deux fonctions.
-Il lit index.html sans navigateur ni dependance.
-
-Deux surfaces sont controlees, parce que le fichier compose son HTML de
-deux manieres :
-  - les gabarits, ou les donnees arrivent par des interpolations ${...} ;
-  - buildProvincialAnalysis, qui concatene des chaines et n'a donc aucune
-    interpolation a inspecter.
+Depuis décembre 2026, le site ne compose plus de HTML. Tout passe par el() et
+svg() (assets/js/outils.js), qui n'écrivent que du texte, et par lienSur(),
+qui n'accepte que http et https. Une politique de sécurité (CSP) sans
+'unsafe-inline' double cette protection. Ce test refuse ce qui rouvrirait la
+brèche, et vérifie au passage que les deux langues ont les mêmes textes.
 
     python scripts/test_echappement_html.py
 """
 
-import io
 import re
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
 
-sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
-sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8")
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
 
 RACINE = Path(__file__).resolve().parent.parent
-INDEX = RACINE / "index.html"
+PAGES = ["index.html", "methodologie.html", "methodology.html"]
+MODULES = RACINE / "assets" / "js"
+CONSTRUCTEUR = "outils.js"      # seul fichier qui touche aux attributs sensibles
 
-# Fonctions qui composent du HTML par gabarit.
-FONCTIONS = [
-    "buildHeadlines",
-    "buildAllPanels",
-    "buildInterconnections",
-    "buildTimeline",
-    "buildIndicatorCards",
-    "drawNetwork",
+# Ce qui lit une chaîne comme du HTML, du code ou une adresse à ouvrir.
+INTERDITS = [
+    (r"\b(?:inner|outer)HTML\b", "lit une chaîne comme du HTML"),
+    (r"\binsertAdjacentHTML\b", "lit une chaîne comme du HTML"),
+    (r"\bsetHTML(?:Unsafe)?\b", "lit une chaîne comme du HTML"),
+    (r"\bdocument\s*\.\s*write", "lit une chaîne comme du HTML"),
+    (r"\b(?:DOMParser|createContextualFragment|srcdoc)\b", "lit une chaîne comme du HTML"),
+    (r"\beval\s*\(|\bFunction\s*\(", "exécute une chaîne"),
+    (r"\bset(?:Timeout|Interval)\s*\(\s*['\"`]", "exécute une chaîne"),
+    (r"\bimport\s*\(", "charge un module à une adresse calculée"),
+    (r"javascript:", "adresse exécutable"),
+    (r"\bwindow\s*\.\s*open\b|\blocation\s*\.\s*(?:assign|replace)\b", "ouvre une adresse"),
+    (r"\blocation(?:\s*\.\s*href)?\s*=(?!=)", "ouvre une adresse"),
+    (r"\b(?:el|svg)\(\s*['\"`](?:script|style|link|meta|base|iframe|object|embed|form"
+     r"|template|foreignObject|use|image|animate|set)['\"`]", "crée une balise active"),
+]
+# Permis dans outils.js seulement, où lienSur() contrôle les adresses.
+RESERVES = [
+    (r"\bcreateElement(?:NS)?\b", "crée une balise sans passer par el()"),
+    (r"\.setAttribute(?:NS)?\(\s*(?!['\"])", "attribut dont le nom est calculé"),
+    (r"\.setAttribute(?:NS)?\(\s*['\"](?:on\w+|href|src|srcset|xlink:href|style|action|formaction)['\"]",
+     "attribut sensible posé sans contrôle"),
+    (r"\.(?:href|src|srcset|action|formAction)\s*=(?!=)", "adresse posée sans contrôle"),
 ]
 
-# Fonctions qui composent du HTML par concatenation de chaines.
-CONCATENATION = ["buildProvincialAnalysis"]
 
-# Expressions dont la valeur ne vient pas du JSON : libelles d'interface
-# traduits en dur, variables locales calculees, coordonnees numeriques,
-# fragments de HTML deja echappes par la fonction qui les a construits.
-# Toute nouveaute doit etre justifiee ici plutot qu'ajoutee sans reflexion.
-SURES = {
-    # libelles d'interface, definis dans l'objet T du fichier
-    "lang", "theme", "region", "key", "regionKey",
-    # couleurs et geometrie, issues de constantes locales
-    "color", "opacity", "width", "x1", "x2", "y1", "y2",
-    "node.x", "node.y", "node.y + 5", "node.y + 50",
-    "node.color", "from.color",
-    # classes CSS derivees d'une table locale
-    "impactClass", "badgeClass",
-    # fragments deja composes par une fonction de cette liste
-    "headlines", "indCards", "tags", "provTags",
-    "matrixRows", "scoreRow", "thCells",
-    # signe du delta, calcule sur un nombre deja valide
-    "ind.change > 0 ? '+' : ''",
-    # ternaires dont la branche non vide est deja traitee : l'une appelle une
-    # fonction auditee par ce test, l'autre enveloppe sa valeur dans esc()
-    "key === 'CA' && r.provincialAnalysis ? buildProvincialAnalysis(r.provincialAnalysis) : ''",
-    "unit ? ' ' + esc(unit) : ''",
-}
-
-# Operandes surs des concatenations, avec leur provenance.
-SURES_CONCAT = {
-    # fragments deja composes plus haut dans la meme fonction
-    "thCells", "matrixRows", "scoreRow", "cells", "provTags",
-    "strengthsList", "weaknessesList", "groups",
-    # libelles d'interface traduits en dur dans l'objet T
-    "t.strengths_label", "t.weaknesses_label", "t.provincial_title",
-    "t.provincial_subtitle", "t.matrix_title", "t.groups_title",
-    "t.reading_note", "scoreLabel",
-    # valeurs numeriques ou classes CSS calculees localement
-    "score", "cls", "val", "(score > 0 ?",
-}
-
-MOTIF_SUR = re.compile(r"^(esc|safeUrl|encodeURIComponent|Number|String)\(")
-MOTIF_T = re.compile(r"^T\[lang\]\.")
-
-# Litteral de chaine simple, apostrophes echappees comprises.
-LITTERAL = r"'(?:\\.|[^'\\])*'"
-
-# Jetons de syntaxe qui subsistent apres retrait des litteraux et ne designent
-# aucune valeur : ils ne peuvent pas porter de HTML.
-MOTS_CLES_JS = {"join", "map", "function", "return", "var", "let", "const"}
+def fautes_js(source, nom):
+    """[(ligne, extrait, raison)] ; les lignes de commentaire ne comptent pas."""
+    regles = INTERDITS + ([] if nom == CONSTRUCTEUR else RESERVES)
+    return [(n, ligne.strip()[:90], raison)
+            for n, ligne in enumerate(source.splitlines(), 1)
+            if not ligne.lstrip().startswith(("//", "*", "/*"))
+            for motif, raison in regles if re.search(motif, ligne)]
 
 
-def interpolations(segment):
-    """Rend les expressions ${...} de premier niveau, accolades equilibrees.
+class Page(HTMLParser):
+    """Relève la politique de sécurité et ce qui n'a rien à faire dans la page."""
 
-    Une interpolation peut en contenir d'autres. Une expression reguliere en
-    [^}]* s'arrete au premier } et tronque l'expression, ce qui fait echouer
-    le test sur du code pourtant correct.
-    """
-    i = 0
-    while True:
-        i = segment.find("${", i)
-        if i < 0:
-            return
-        profondeur = 0
-        for j in range(i + 1, len(segment)):
-            if segment[j] == "{":
-                profondeur += 1
-            elif segment[j] == "}":
-                profondeur -= 1
-                if profondeur == 0:
-                    yield segment[i + 2:j]
-                    i = j + 1
-                    break
-        else:
-            return
+    def __init__(self):
+        super().__init__()
+        self.politique, self.fautes, self.charge = None, [], False
 
-
-def sure(expr):
-    """Rend None si l'expression est sure, sinon la sous-expression fautive.
-
-    Une expression composite est sure quand toutes ses interpolations internes
-    le sont : le texte litteral autour d'elles est du HTML ecrit par l'auteur,
-    pas une donnee du JSON.
-    """
-    e = expr.strip()
-    if MOTIF_SUR.match(e) or MOTIF_T.match(e) or e in SURES:
-        return None
-    internes = list(interpolations(e))
-    if internes:
-        for interne in internes:
-            faute = sure(interne)
-            if faute is not None:
-                return faute
-        return None
-    return e
+    def handle_starttag(self, balise, attributs):
+        a, ou = dict(attributs), f"ligne {self.getpos()[0]}, <{balise}>"
+        if balise == "meta" and (a.get("http-equiv") or "").lower() == "content-security-policy":
+            if self.charge:
+                self.fautes.append(f"{ou} : la politique arrive après un script ou un style")
+            self.politique = {m[0]: m[1:] for m in
+                              (d.split() for d in a["content"].split(";")) if m}
+        if balise in ("script", "style") or a.get("rel") == "stylesheet":
+            self.charge = True
+        if balise == "style" or (balise == "script" and not a.get("src")):
+            self.fautes.append(f"{ou} : code écrit dans la page")
+        if balise in ("iframe", "object", "embed", "base", "form"):
+            self.fautes.append(f"{ou} : balise refusée")
+        for nom, valeur in attributs:
+            if nom.startswith("on") or nom == "style":
+                self.fautes.append(f"{ou} : attribut {nom}")
+            if (valeur or "").strip().lower().startswith(("javascript:", "data:text")):
+                self.fautes.append(f"{ou} : adresse exécutable")
+        ressource = a.get("src") or (a.get("href") if balise == "link" and a.get("rel")
+                                     not in ("canonical", "alternate") else None)
+        if ressource and re.match(r"(?:[a-z]+:)?//", ressource):
+            self.fautes.append(f"{ou} : ressource venue d'un autre site")
 
 
-def segment(source, nom):
-    """Rend le corps d'une fonction, accolades comprises."""
-    debut = source.find("function " + nom)
-    if debut < 0:
-        raise SystemExit("ECHEC : fonction {} introuvable dans index.html".format(nom))
-    i = source.find("{", debut)
-    profondeur = 0
-    for j in range(i, len(source)):
-        if source[j] == "{":
-            profondeur += 1
-        elif source[j] == "}":
-            profondeur -= 1
-            if profondeur == 0:
-                return source[debut:j + 1]
-    raise SystemExit("ECHEC : accolades desequilibrees dans {}".format(nom))
+def fautes_page(source):
+    page = Page()
+    page.feed(source)
+    if page.politique is None:
+        return page.fautes + ["aucune politique de sécurité"]
+    p = page.politique
+    for directive, attendu in [("default-src", "'none'"), ("script-src", "'self'"),
+                               ("style-src", "'self'"), ("base-uri", "'none'"),
+                               ("form-action", "'none'")]:
+        if p.get(directive) != [attendu]:
+            page.fautes.append(f"{directive} vaut {p.get(directive)}, attendu {attendu}")
+    for directive, valeurs in p.items():
+        trop = [v for v in valeurs if v not in ("'self'", "'none'")
+                and not (directive == "img-src" and v == "data:")]
+        if trop:
+            page.fautes.append(f"{directive} accepte {' '.join(trop)}")
+    return page.fautes
 
 
-def operandes_concat(corps):
-    """Rend les operandes non litteraux des lignes qui produisent du HTML.
+def cles_de_texte(source):
+    """{langue: clés}, lues à leur retrait de quatre espaces dans textes.js."""
+    return {langue: set(re.findall(r"^    (\w+):", bloc, re.M))
+            for langue, bloc in re.findall(r"^  (fr|en): \{\n(.*?)^  \},", source, re.M | re.S)}
 
-    Le controle se fait ligne par ligne : cette fonction concatene une balise
-    par ligne. Decouper le corps entier sur + melangerait du code sans rapport
-    avec le HTML produit et ferait echouer le test sur du bruit.
 
-    Une ligne est retenue quand un de ses litteraux contient un chevron
-    ouvrant, donc du balisage. Les operandes sont ce qui reste une fois les
-    litteraux remplaces par un marqueur.
-    """
-    marqueur = ""
-    for ligne in corps.split("\n"):
-        if ligne.strip().startswith("//"):
-            continue
-        if not any("<" in lit for lit in re.findall(LITTERAL, ligne)):
-            continue
-        sans = re.sub(LITTERAL, marqueur, ligne)
-        for morceau in sans.split("+"):
-            m = morceau.strip().rstrip(";,").strip()
-            m = m.replace(marqueur, "").strip()
-            if not m or m in ("(", ")", "{", "}", "return"):
-                continue
-            if m.startswith(("return", "var ", "}", "{", ".join")):
-                continue
-            yield m
+def verifier_le_test():
+    """Un contrôle qui ne sait pas échouer ne protège de rien."""
+    for piege in ["boite.innerHTML = h.titre", "eval(h.titre)", "a.href = h.url",
+                  "a.setAttribute('href', h.url)", "a.setAttribute(nom, h.url)",
+                  "el('iframe', { src: h.url })", "location.href = h.url",
+                  "document.createElement('script')", "setTimeout('x()', 5)"]:
+        assert fautes_js(piege, "vue.js"), f"piège non détecté : {piege}"
+    bonne = (RACINE / "index.html").read_text(encoding="utf-8")
+    for avant, apres in [("script-src 'self'", "script-src 'self' 'unsafe-inline'"),
+                         ("connect-src 'self'", "connect-src *"),
+                         ("default-src 'none'; ", ""),
+                         ("<body>", "<body><img src=x onerror=alert(1)>"),
+                         ("<body>", "<body><script>alert(1)</script>"),
+                         ("<body>", '<body><script src="https://exemple.org/x.js"></script>')]:
+        assert avant in bonne and fautes_page(bonne.replace(avant, apres, 1)), \
+            f"piège non détecté : {apres}"
 
 
 def main():
-    source = INDEX.read_text(encoding="utf-8")
-
-    if "function esc(" not in source or "function safeUrl(" not in source:
-        print("ECHEC : esc() ou safeUrl() a disparu de index.html")
-        return 1
-
-    if "^https?:" not in source:
-        print("ECHEC : safeUrl n'impose plus le schema http(s)")
-        return 1
-
+    verifier_le_test()
     fautes = []
+    modules = sorted(MODULES.glob("*.js"))
+    for f in modules:
+        for ligne, extrait, raison in fautes_js(f.read_text(encoding="utf-8"), f.name):
+            fautes.append(f"{f.name}:{ligne} {raison} : {extrait}")
+    for nom in PAGES:
+        fautes += [f"{nom} : {x}" for x in fautes_page((RACINE / nom).read_text(encoding="utf-8"))]
+    feuille = (RACINE / "assets" / "pulse.css").read_text(encoding="utf-8")
+    if re.search(r"@import|url\(\s*['\"]?(?:[a-z]+:)?//", feuille):
+        fautes.append("pulse.css : ressource venue d'un autre site")
+    constructeur = (MODULES / CONSTRUCTEUR).read_text(encoding="utf-8")
+    if "u.protocol === 'https:' || u.protocol === 'http:'" not in constructeur:
+        fautes.append("outils.js : lienSur() n'impose plus http ou https")
 
-    total = 0
-    for nom in FONCTIONS:
-        corps = segment(source, nom)
-        for expr in sorted(set(interpolations(corps))):
-            total += 1
-            faute = sure(expr)
-            if faute is not None:
-                fautes.append((nom, faute))
+    cles = cles_de_texte((MODULES / "textes.js").read_text(encoding="utf-8"))
+    assert len(cles.get("fr", ())) > 100, "textes.js n'est plus lu correctement"
+    for cle in sorted(cles["fr"] ^ cles["en"]):
+        fautes.append(f"textes.js : « {cle} » n'existe que dans une langue")
 
-    nb_concat = 0
-    for nom in CONCATENATION:
-        corps = segment(source, nom)
-        for op in sorted(set(operandes_concat(corps))):
-            nb_concat += 1
-            if MOTIF_SUR.match(op) or op in SURES_CONCAT:
-                continue
-            # Une fois les litteraux retires, il reste souvent de la ponctuation
-            # de ternaire ou de fermeture. On juge sur les identifiants : si
-            # tous sont connus comme surs, l'operande l'est.
-            identifiants = [
-                i for i in re.findall(r"[A-Za-z_][A-Za-z0-9_.]*", op)
-                if i not in MOTS_CLES_JS
-            ]
-            if identifiants and all(i in SURES_CONCAT for i in identifiants):
-                continue
-            if not identifiants:
-                continue
-            fautes.append((nom, op))
-
-    print("{} interpolations et {} operandes de concatenation examines "
-          "dans {} fonctions.".format(total, nb_concat,
-                                      len(FONCTIONS) + len(CONCATENATION)))
-
+    print(f"{len(modules)} modules, {len(PAGES)} pages, {len(cles['fr'])} textes par langue.")
     if fautes:
-        print("\nECHEC : {} valeur(s) sans echappement.".format(len(fautes)))
-        print("Une donnee de indicators.json rendue brute rouvre l'injection")
-        print("HTML par les flux RSS. Enveloppez la valeur dans esc(), dans")
-        print("safeUrl() s'il s'agit d'une URL, ou dans Number() si elle doit")
-        print("etre numerique. Si la valeur ne vient vraiment pas du JSON,")
-        print("ajoutez-la a SURES ou SURES_CONCAT en expliquant d'ou elle vient.\n")
-        for nom, faute in fautes:
-            print("  {} : {}".format(nom, faute))
+        print(f"\nECHEC : {len(fautes)} point(s) à corriger.")
+        for faute in fautes:
+            print("  " + faute)
         return 1
-
-    print("Echappement complet : aucune donnee du JSON n'entre brute dans le DOM.")
+    print("Aucune donnée ne peut devenir du HTML ni du code.")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

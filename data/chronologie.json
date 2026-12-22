@@ -10,7 +10,8 @@
     "",
     "`etude`: false exclut de l'etude d'evenement les entrees qui decrivent",
     "elles-memes un cours : mesurer la reaction du Brent au pic du Brent",
-    "n'aurait pas de sens. `majeur`: true marque un arret dans la relecture.",
+    "n'aurait pas de sens. `majeur`: true marque un arret dans la relecture ;",
+    "`court` est alors le nom abrege de l'evenement, pour les phrases du site.",
     "",
     "Derniere revision manuelle : 2026-12-21. Corrections de cette revision :",
     "- le pic du Brent etait date du 2 mars 2026 ; ce jour-la le baril valait",
@@ -20,8 +21,9 @@
     "- le protocole Etats-Unis - Iran date du 17 juin, pas du 18 ;",
     "- l'entree « Bloomberg : -1,5 a 2 % de PIB canadien » est retiree, faute",
     "  d'avoir retrouve sa source ;",
-    "- dix-sept evenements ajoutes, dont l'arret de la Cour supreme du 20 fevrier",
-    "  et tout ce qui a suivi le 7 aout."
+    "- vingt et un evenements ajoutes, dont l'arret de la Cour supreme du 20",
+    "  fevrier, la guerre des navires en mer Noire et tout ce qui a suivi le",
+    "  7 aout."
   ],
   "evenements": [
     {
@@ -62,7 +64,11 @@
       ],
       "theme": "trade",
       "source": "https://www.bakerdonelson.com/trade-policy-shifts-ieepa-tariffs-end-section-122-begins-and-sections-301-and-232-activity-grows",
-      "majeur": true
+      "majeur": true,
+      "court": {
+        "fr": "l'arrêt de la Cour suprême sur les tarifs",
+        "en": "the Supreme Court tariff ruling"
+      }
     },
     {
       "date": "2026-02-28",
@@ -76,7 +82,11 @@
       ],
       "theme": "geopolitics",
       "source": "https://commonslibrary.parliament.uk/research-briefings/cbp-10636/",
-      "majeur": true
+      "majeur": true,
+      "court": {
+        "fr": "la fermeture d'Ormuz",
+        "en": "the closing of Hormuz"
+      }
     },
     {
       "date": "2026-03-05",
@@ -108,7 +118,7 @@
       "date": "2026-04-07",
       "title": {
         "fr": "Le Brent au comptant culmine à 138 $, près du double de son niveau du 27 février",
-        "en": "Spot Brent peaks at $138, close to double its level of 27 February"
+        "en": "Spot Brent peaks at $138, close to double its level of February 27"
       },
       "regions": [
         "WORLD"
@@ -128,7 +138,11 @@
       ],
       "theme": "energy",
       "source": "https://www.newsonair.gov.in/us-iran-agree-for-two-week-ceasefire-with-safe-passage-through-strait-of-hormuz",
-      "majeur": true
+      "majeur": true,
+      "court": {
+        "fr": "le cessez-le-feu d'Islamabad",
+        "en": "the Islamabad ceasefire"
+      }
     },
     {
       "date": "2026-04-13",
@@ -193,7 +207,11 @@
       ],
       "theme": "geopolitics",
       "source": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis",
-      "majeur": true
+      "majeur": true,
+      "court": {
+        "fr": "le protocole d'entente avec l'Iran",
+        "en": "the memorandum with Iran"
+      }
     },
     {
       "date": "2026-07-01",
@@ -233,7 +251,23 @@
       ],
       "theme": "geopolitics",
       "source": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis",
-      "majeur": true
+      "majeur": true,
+      "court": {
+        "fr": "la rupture de l'entente avec l'Iran",
+        "en": "the end of the understanding with Iran"
+      }
+    },
+    {
+      "date": "2026-07-10",
+      "title": {
+        "fr": "La Russie ferme le détroit de Kertch après une attaque ukrainienne contre treize navires en mer d'Azov",
+        "en": "Russia closes the Kerch Strait after a Ukrainian attack on thirteen vessels in the Sea of Azov"
+      },
+      "regions": [
+        "WORLD"
+      ],
+      "theme": "geopolitics",
+      "source": "https://euromaidanpress.com/2026/07/11/russia-halts-don-azov-channel-shipping-closes-kerch-strait-after-ukrainian-tanker-strikes/"
     },
     {
       "date": "2026-07-15",
@@ -259,6 +293,18 @@
       ],
       "theme": "trade",
       "source": "https://www.whitehouse.gov/fact-sheets/2026/07/fact-sheet-president-donald-j-trump-imposes-additional-tariffs-on-canada/"
+    },
+    {
+      "date": "2026-07-23",
+      "title": {
+        "fr": "Plus aucun navire dans le corridor ukrainien de la mer Noire, une première depuis 2023",
+        "en": "No ships left in Ukraine's Black Sea corridor, a first since 2023"
+      },
+      "regions": [
+        "WORLD"
+      ],
+      "theme": "geopolitics",
+      "source": "https://maritime-executive.com/article/shipping-suspended-on-ukraine-s-black-sea-corridor-due-to-increased-attacks"
     },
     {
       "date": "2026-07-24",
@@ -335,7 +381,11 @@
       ],
       "theme": "trade",
       "source": "https://www.pm.gc.ca/en/news/speeches/2026/08/22/prime-minister-carney-delivers-remarks-canada-us-trade-negotiations",
-      "majeur": true
+      "majeur": true,
+      "court": {
+        "fr": "les tarifs de l'article 338 contre le Canada",
+        "en": "the Section 338 tariffs on Canada"
+      }
     },
     {
       "date": "2026-09-08",
@@ -349,7 +399,11 @@
       ],
       "theme": "trade",
       "source": "https://www.canada.ca/en/department-finance/news/2026/08/canada-announces-targeted-countermeasures-and-substantive-support-for-workers-and-businesses-in-response-to-us-tariffs.html",
-      "majeur": true
+      "majeur": true,
+      "court": {
+        "fr": "la riposte canadienne",
+        "en": "Canada's retaliation"
+      }
     },
     {
       "date": "2026-09-16",
@@ -367,7 +421,7 @@
       "date": "2026-09-23",
       "title": {
         "fr": "À l'arrivée de Xi Jinping à Washington, la trêve commerciale est prolongée jusqu'au 10 janvier 2027",
-        "en": "As Xi Jinping lands in Washington, the trade truce is extended to 10 January 2027"
+        "en": "As Xi Jinping lands in Washington, the trade truce is extended to January 10, 2027"
       },
       "regions": [
         "US",
@@ -400,6 +454,18 @@
       ],
       "theme": "monetary",
       "source": "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/"
+    },
+    {
+      "date": "2026-11-17",
+      "title": {
+        "fr": "Une travée du pont de Kertch s'effondre dans le chenal et coupe la mer d'Azov de la mer Noire",
+        "en": "A span of the Kerch bridge collapses into the channel and cuts the Sea of Azov off from the Black Sea"
+      },
+      "regions": [
+        "WORLD"
+      ],
+      "theme": "geopolitics",
+      "source": "https://maritime-executive.com/article/kerch-strait-bridge-strike-cuts-off-sea-of-azov-shipping"
     },
     {
       "date": "2026-11-25",
@@ -439,7 +505,11 @@
       ],
       "theme": "monetary",
       "source": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
-      "majeur": true
+      "majeur": true,
+      "court": {
+        "fr": "la double hausse de taux, à Ottawa et à Washington",
+        "en": "the twin rate hikes in Ottawa and Washington"
+      }
     },
     {
       "date": "2026-12-10",
@@ -479,6 +549,19 @@
       ],
       "theme": "trade",
       "source": "https://thehimalayantimes.com/world/india-and-the-us-ink-an-interim-trade-deal-in-a-bid-to-repair-ties-strained-by-trumps-tariffs"
+    },
+    {
+      "date": "2026-12-21",
+      "title": {
+        "fr": "Le Congrès américain adopte des contrôles plus stricts sur les puces d'IA vendues à la Chine ; le texte attend la signature de Donald Trump",
+        "en": "US Congress passes tighter controls on AI chips sold to China; the bill awaits Donald Trump's signature"
+      },
+      "regions": [
+        "US",
+        "CN"
+      ],
+      "theme": "tech",
+      "source": "https://www.cbsnews.com/news/ai-export-controls-nvidia-congress/"
     }
   ]
 }
