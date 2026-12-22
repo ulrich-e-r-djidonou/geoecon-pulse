@@ -117,6 +117,8 @@ a { color: var(--lien); text-decoration-thickness: 1px; text-underline-offset: .
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--lien); outline-offset: 2px; border-radius: 3px; }
 main:focus { outline: none; }
+/* Hauteurs réservées avant que les modules arrivent : rien ne saute. */
+main { min-height: 100svh; }
 [hidden] { display: none !important; }
 
 .hors-ecran { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -171,7 +173,7 @@ select:hover { border-color: var(--encre); }
 /* ------------------------------------------------------ en-tête, pied */
 
 .entete, .pied { padding-inline: var(--bord); }
-.entete { display: flex; align-items: center; gap: 8px 36px; padding-block: 14px; }
+.entete { display: flex; align-items: center; gap: 8px 36px; min-height: 74px; padding-block: 14px; }
 .marque { font: 700 1.1875rem/1 var(--titre); letter-spacing: -.01em; color: var(--encre); text-decoration: none; white-space: nowrap; }
 .marque span { font-weight: 400; }
 .entete nav { display: flex; gap: 4px 26px; margin-right: auto; }
@@ -521,7 +523,7 @@ a.bouton { color: var(--encre); text-decoration: none; }
 }
 
 @media (max-width: 860px) {
-  .entete { flex-wrap: wrap; }
+  .entete { flex-wrap: wrap; align-content: flex-start; min-height: 124px; }
   .entete nav { order: 3; flex: 1 0 100%; overflow-x: auto; scrollbar-width: none; gap: 22px; }
   .reglages { margin-left: auto; }
   .bande { grid-template-columns: minmax(0, 1fr) auto; padding-left: 0; }
@@ -555,6 +557,7 @@ a.bouton { color: var(--encre); text-decoration: none; }
 
 @media (max-width: 560px) {
   body { font-size: 1rem; }
+  .entete { min-height: 120px; }
   .entete nav { gap: 12px; font-size: .90625rem; }
   .poste { --col: 116px; }
   .mini-bande { width: 100%; grid-column: 1 / -1; grid-row: 2; }
@@ -574,7 +577,7 @@ a.bouton { color: var(--encre); text-decoration: none; }
 }
 
 @media (max-width: 350px) {
-  .entete { column-gap: 12px; }
+  .entete { column-gap: 12px; min-height: 163px; }
   .entete nav { flex-wrap: wrap; gap: 0 14px; }
   .entete .bouton { padding-inline: 10px; }
 }

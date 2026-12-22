@@ -2,7 +2,7 @@
 // largeur réelle de son conteneur, pour que le texte garde sa taille, et
 // s'accompagne d'un tableau des mêmes valeurs.
 
-import { el, svg, ecrire, t, borner } from './outils.js';
+import { el, svg, ecrire, t, borner, intitule } from './outils.js';
 
 // ------------------------------------------------------------- la bulle
 
@@ -114,9 +114,12 @@ export function tableauDonnees(entetes, lignes, resume) {
    vertical       indice d'un trait vertical
    aria, colonnes, hauteur, relier, classe */
 export function courbe(o, signal) {
-  const cadre = el('div', { class: `graphe ${o.classe ?? ''}`, tabindex: 0, role: 'group', 'aria-label': `${o.aria}. ${t('lire_fleches')}` });
-  const annonce = el('p', { class: 'hors-ecran', 'aria-live': 'polite' });
   const hauteur = o.hauteur ?? 240;
+  const cadre = el('div', {
+    class: `graphe ${o.classe ?? ''}`, style: { 'min-height': `${hauteur}px` },
+    tabindex: 0, role: 'group', 'aria-label': `${o.aria}. ${t('lire_fleches')}`,
+  });
+  const annonce = el('p', { class: 'hors-ecran', 'aria-live': 'polite' });
   const dernier = o.valeurs.findLastIndex((v) => v != null);
   let viseur, point, x, y, choisi = null;
 
@@ -220,7 +223,7 @@ export function courbe(o, signal) {
     while (i >= 0 && i < o.valeurs.length && o.valeurs[i] == null) i += pas;
     if (i < 0 || i >= o.valeurs.length) return;
     viser(i);
-    ecrire(annonce, `${o.etiquette(i)} : ${o.format(o.valeurs[i])}`);
+    ecrire(annonce, intitule(o.etiquette(i), o.format(o.valeurs[i])));
   });
   const taille = new ResizeObserver(() => { bulle.cacher(); dessiner(); });
   taille.observe(cadre);
