@@ -385,11 +385,14 @@ def moyennes_mensuelles(serie, fin):
 
 def centile(observe, ordinaires):
     """Part des mouvements ordinaires plus petits que celui observé, sans
-    égard au sens : une chute de 8 % est aussi rare qu'une hausse de 8 %."""
+    égard au sens : une chute de 8 % est aussi rare qu'une hausse de 8 %.
+
+    Arrondi vers le bas : à 94,7 %, un mouvement ne dépasse pas 95 % des
+    autres. Arrondir au plus proche abaissait le seuil à 94,5 et ajoutait
+    trois mouvements inhabituels au bilan."""
     if len(ordinaires) < 100:
         return None
-    return round(100 * sum(abs(x) < abs(observe) for x in ordinaires)
-                 / len(ordinaires))
+    return 100 * sum(abs(x) < abs(observe) for x in ordinaires) // len(ordinaires)
 
 
 def variations(valeurs, duree):

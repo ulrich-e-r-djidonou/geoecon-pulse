@@ -138,7 +138,7 @@ export const T = {
     etude_detail_titre: (marche, date) => `${marche}, autour du ${date}`,
     etude_detail: (v, p) => (p >= 50
       ? `${v} en cinq séances : plus que ${p === 100 ? 'tous les' : `${p} % des`} mouvements de même durée de l'année précédente.`
-      : `${v} en cinq séances : un mouvement banal, dépassé par ${100 - p} % de ceux de l'année précédente.`),
+      : `${v} en cinq séances : un mouvement banal, dépassé par ${p ? `${100 - p} % de` : 'presque tous'} ceux de l'année précédente.`),
     etude_bande: 'La bande claire contient neuf mouvements ordinaires sur dix.',
     etude_voisins: (liste) => `Dans les mêmes séances : ${liste}.`,
     etude_axe: "séances avant et après l'événement",
@@ -389,7 +389,7 @@ export const T = {
     etude_detail_titre: (marche, date) => `${marche}, around ${date}`,
     etude_detail: (v, p) => (p >= 50
       ? `${v} in five sessions: larger than ${p === 100 ? 'every same-length move' : `${p}% of same-length moves`} of the previous year.`
-      : `${v} in five sessions: a commonplace move, exceeded by ${100 - p}% of those over the previous year.`),
+      : `${v} in five sessions: a commonplace move, exceeded by ${p ? `${100 - p}%` : 'almost all'} of those over the previous year.`),
     etude_bande: 'The pale band holds nine ordinary moves out of ten.',
     etude_voisins: (liste) => `In the same sessions: ${liste}.`,
     etude_axe: 'sessions before and after the event',

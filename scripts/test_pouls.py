@@ -104,6 +104,15 @@ def test_fenetre_incomplete():
     assert chemin[-1] is None and chemin[pouls.AVANT + 4] is not None
 
 
+def test_centile_sans_arrondi_vers_le_haut():
+    """Le site écrit « plus que 95 % des mouvements » : il faut que ce soit vrai."""
+    ordinaires = [i / 1000 for i in range(1000)]
+    assert pouls.centile(0.9465, ordinaires) == 94        # 94,7 % sont plus petits
+    assert pouls.centile(-0.9495, ordinaires) == 95       # 95,0 %, à la baisse
+    assert pouls.centile(0.9985, ordinaires) == 99        # un seul l'égale ou le dépasse
+    assert pouls.centile(2, ordinaires) == 100
+
+
 def test_calibrage():
     """Sur des cours sans événement, environ 5 % des mouvements dépassent le
     95e centile. C'est ce que le site annonce comme part du hasard."""
