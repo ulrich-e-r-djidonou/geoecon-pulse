@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="papier" data-langue-fixe>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<title>Methodology, GeoEcon Pulse</title>
+<meta name="description" content="How GeoEcon Pulse takes the pulse of maritime straits, measures market reactions, picks its sources and filters its news.">
+<link rel="canonical" href="https://djidonou.com/geoecon-pulse/methodology.html">
+<link rel="alternate" hreflang="fr" href="https://djidonou.com/geoecon-pulse/methodologie.html">
+<link rel="alternate" hreflang="en" href="https://djidonou.com/geoecon-pulse/methodology.html">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/pulse.css">
+<script src="assets/js/theme.js"></script>
+</head>
+<body>
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="./?lang=en#/pouls">GeoEcon <span>Pulse</span></a>
+  <nav aria-label="Site views">
+    <a href="./?lang=en#/pouls">The pulse</a>
+    <a href="./?lang=en#/zones">Regions</a>
+    <a href="./?lang=en#/provinces">Provinces</a>
+    <a href="./?lang=en#/interconnexions">Interconnections</a>
+  </nav>
+  <div class="reglages"><a class="bouton" lang="fr" hreflang="fr" href="methodologie.html">Français</a></div>
+</header>
+<main class="vue article" id="contenu" tabindex="-1">
+  <h1>Methodology</h1>
+  <p class="intro grande">
+    What the site reads at the source, what it computes, what it leaves out,
+    and what is still decided by a human. Every rule described here is applied
+    by public code.
+  </p>
+  <nav class="sommaire" aria-label="On this page">
+    <a href="#principle">The principle</a>
+    <a href="#pulse">The pulse</a>
+    <a href="#study">The event study</a>
+    <a href="#sources">Sources of the indicators</a>
+    <a href="#news">News selection</a>
+    <a href="#judgment">What a human decides</a>
+    <a href="#limits">Known limits</a>
+  </nav>
+
+  <h2 id="principle">The principle</h2>
+
+  <p>
+    An economic dashboard rarely lies all at once. It ages. A figure that was
+    right on the day it was typed stays plausible long after it has become
+    false, and nothing on the page says so. Every indicator that can be read
+    from its publisher therefore is, three times a day, without an API key.
+    Summaries are assembled from the day's values, so they cannot contradict
+    them. No language model is involved. The few values still typed by hand
+    carry the address of their source, and their age is checked at every run.
+  </p>
+
+  <h2 id="pulse">The pulse</h2>
+
+  <p>
+    A strait crossed by 93 ships a day beats at 93 beats per minute. One day
+    is played as one minute because the traffic of the major passages then
+    falls within the range of a human heart, and anyone can feel that a rate
+    of 4 is wrong. Beats are evenly spaced: the source gives a daily total,
+    not the time of each crossing.
+  </p>
+  <p>
+    <strong>Source.</strong>
+    <a href="https://portwatch.imf.org/" target="_blank" rel="noopener noreferrer">PortWatch</a>, an IMF
+    platform, publishes the daily number of commercial ships (tankers,
+    container ships, bulk carriers, general cargo and ro-ro vessels) crossing
+    28 passages, based on their AIS signals. Figures come in batches, one to
+    two weeks late. The site shows the average of the last seven known days
+    and always prints their dates.
+  </p>
+  <p>
+    <strong>Normal.</strong> A passage's normal is its daily average from
+    November 1, 2022 to October 31, 2023, the twelve months before the first
+    attacks on ships in the Red Sea. Some passages follow the seasons, so each
+    one carries a second yardstick: its level in the same weeks of that
+    reference year. A gap is reported only when it exceeds 15% against both.
+  </p>
+  <p>
+    <strong>What AIS cannot see.</strong> A ship that switches its transponder
+    off drops out of the count. On September 27, 2026 PortWatch saw a single
+    crossing at Hormuz; Windward, which adds satellite imagery and radio
+    emissions, counted 24, of which 14 were dark
+    (<a href="https://hormuz.now/methodology" target="_blank" rel="noopener noreferrer">hormuz.now</a>). The site
+    therefore speaks of visible ships and sets two other measures beside the
+    first one for Hormuz.
+  </p>
+  <p>
+    <strong>Other series.</strong> Prices are daily closes from Yahoo Finance,
+    dated in each exchange's time zone. Geopolitical risk is the
+    <a href="https://www.matteoiacoviello.com/gpr.htm" target="_blank" rel="noopener noreferrer">daily index of
+    Caldara and Iacoviello</a>, the share of articles about geopolitical
+    tensions in ten newspapers, where 100 is the 1985-2019 average. Straits
+    and this index are smoothed over seven days. Headlines come from an
+    archive kept since March 21, 2026.
+  </p>
+
+  <h2 id="study">The event study</h2>
+
+  <p>
+    Markets move every day. Learning that Brent gained 5% after an
+    announcement is of no use without knowing how often it gains 5% in a week.
+    Each move is therefore ranked among the ordinary moves of the same market.
+  </p>
+  <ol class="etapes">
+    <li>
+      <p><strong>Window.</strong></p>
+      <p>
+        It opens with the first session held on or after the day of the event.
+        The move runs from the previous close to the close of the fifth
+        session.
+      </p>
+    </li>
+    <li>
+      <p><strong>Comparison.</strong></p>
+      <p>
+        All five-session moves in the 250 previous sessions are the yardstick.
+        The percentile is the share of them that were smaller, up or down.
+      </p>
+    </li>
+    <li>
+      <p><strong>Threshold.</strong></p>
+      <p>
+        From the 95th percentile, a move is called unusual. Chance alone would
+        put one cell in twenty there, and the site prints that number next to
+        the observed one.
+      </p>
+    </li>
+  </ol>
+  <p>
+    Every event in the timeline is studied, except those that describe a price
+    themselves. Picking the few that “work” would make an effect appear
+    everywhere. Two events less than five sessions apart share part of the
+    same move, and a dot in the cell says so.
+  </p>
+  <p>
+    This study is descriptive. It has no comparison group and no market model,
+    the dates are an editorial choice, and prices sometimes anticipate an
+    announcement. The eight markets often move together, so simultaneous gaps
+    are not independent evidence.
+  </p>
+
+  <h2 id="sources">Sources of the indicators</h2>
+
+  <div class="defilant" tabindex="0">
+  <table>
+    <thead><tr><th>Indicator</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Inflation</strong></td><td><a href="https://www.bankofcanada.ca/valet/docs" target="_blank" rel="noopener noreferrer">Bank of Canada</a>, <a href="https://www.bls.gov/developers/" target="_blank" rel="noopener noreferrer">Bureau of Labor Statistics</a>, <a href="https://sdmx.oecd.org/" target="_blank" rel="noopener noreferrer">OECD</a> for China and India</td></tr>
+      <tr><td><strong>Policy rates</strong></td><td>Bank of Canada, <a href="https://markets.newyorkfed.org/static/docs/markets-api.html" target="_blank" rel="noopener noreferrer">New York Fed</a>, <a href="https://stats.bis.org/" target="_blank" rel="noopener noreferrer">Bank for International Settlements</a></td></tr>
+      <tr><td><strong>Jobs and unemployment</strong></td><td><a href="https://www.statcan.gc.ca/en/developers" target="_blank" rel="noopener noreferrer">Statistics Canada</a>, Bureau of Labor Statistics</td></tr>
+      <tr><td><strong>Exchange rates</strong></td><td><a href="https://frankfurter.dev/" target="_blank" rel="noopener noreferrer">Frankfurter</a>, based on ECB reference rates</td></tr>
+      <tr><td><strong>Stock indices, Brent</strong></td><td>Yahoo Finance</td></tr>
+      <tr><td><strong>Growth forecasts</strong> (typed by hand, reviewed December 21, 2026)</td><td>Bank of Canada, Federal Reserve, Reserve Bank of India, IMF for China and the world</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>
+    Whenever an indicator has a second public source, both are read and the
+    gap is measured at each run. A gap above the threshold, a stale indicator
+    or a silent feed opens an issue on the repository.
+  </p>
+
+  <h2 id="news">News selection</h2>
+
+  <p>
+    Sixty to a hundred headlines are assessed per region and per run, and up to
+    eight are kept. Only geopolitics, trade, energy, technology and monetary
+    policy qualify. Sport, crime, weather, entertainment and procedural
+    politics are vetoed. A headline needs a strong economic signal, or two
+    moderate ones with a macroeconomic scope, and must come from a recognised
+    publisher. Three of the eight slots are reserved for analysis. The filter
+    is locked by more than 130 test cases drawn from headlines that were really
+    published; they run before every update. French headlines are read from
+    French-language media, never translated.
+  </p>
+
+  <h2 id="judgment">What a human decides</h2>
+
+  <p>
+    The timeline, the links between regions and the provincial scores are
+    analysis. They live in their own files, and each event and link carries
+    its source. Each provincial score, from −2 to +2, is set by the author
+    from the texts and sources shown under the ranking; no model estimates
+    it. The intensity control multiplies it by 0, 0.5, 1 or 2. It shows which
+    province depends on which shock and has no forecasting value. The US
+    Section 338 duties, in force since August 22, 2026, are not scored yet.
+  </p>
+
+  <h2 id="limits">Known limits</h2>
+
+  <ul>
+    <li>Growth forecasts are not strictly comparable: the Fed's runs from fourth quarter to fourth quarter, and India's covers a fiscal year ending in March.</li>
+    <li>The Bureau of Labor Statistics published no price index for October 2025, so US twelve-month inflation is missing for October 2025 and October 2026.</li>
+    <li>French coverage of India is thin. The French version sometimes shows fewer than eight headlines, or falls back on English.</li>
+    <li>The news filter favours precision over recall and leaves out some defensible stories. A weekly report on the repository lists what it rejected.</li>
+  </ul>
+  <p>
+    All the code is
+    <a href="https://github.com/ulrich-e-r-djidonou/geoecon-pulse" target="_blank" rel="noopener noreferrer">public</a>.
+    The <a href="methodologie.html" hreflang="fr">French version</a> of this
+    page gives more detail on the news filter and the consistency checks.
+  </p>
+</main>
+<footer class="pied">
+  <p>Made by Ulrich E. R. Djidonou, economist</p>
+  <p><a href="./?lang=en#/pouls">Back to the pulse</a> <a href="https://github.com/ulrich-e-r-djidonou/geoecon-pulse">GitHub</a> <a href="https://www.linkedin.com/in/ulrich-djidonou/">LinkedIn</a> <a href="https://djidonou.com/">djidonou.com</a></p>
+</footer>
+</body>
+</html>
