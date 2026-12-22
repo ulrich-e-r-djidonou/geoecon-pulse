@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import archives  # noqa: E402
 import pouls  # noqa: E402
-from update_data import source_en  # noqa: E402
+from update_data import jour_de_seance, lire_cotation, source_en  # noqa: E402
 
 BASE = Path(__file__).resolve().parent.parent
 
@@ -73,6 +73,46 @@ def test_seance_en_cours_exclue():
 
     assert len(lire(21)) == 2
     assert len(lire(23)) == 1
+
+
+def cotation(fuseau, cours, instant, clotures, base_yahoo=None):
+    """Réponse Yahoo réduite à ce que lit lire_cotation."""
+    return lire_cotation({"chart": {"result": [{
+        "meta": {"exchangeTimezoneName": fuseau, "regularMarketPrice": cours,
+                 "regularMarketTime": int(instant.timestamp()),
+                 "chartPreviousClose": base_yahoo},
+        "timestamp": [int(i.timestamp()) for i, _ in clotures],
+        "indicators": {"quote": [{"close": [c for _, c in clotures]}]}}]}})
+
+
+def test_variation_sur_une_seance():
+    """Le 22 décembre 2026, Yahoo donnait pour base au Sensex la clôture du 18 :
+    -1,07 % publié, -0,63 % en réalité."""
+    ouverture = [datetime(2026, 12, j, 3, 45, tzinfo=timezone.utc) for j in (18, 21, 22)]
+    lue = cotation("Asia/Kolkata", 82756.25, datetime(2026, 12, 22, 10, 12, tzinfo=timezone.utc),
+                   list(zip(ouverture, (83654.4, 83277.82, 82756.25))), base_yahoo=83654.4)
+    assert lue == {"value": 82756, "change": -0.63, "trend": "down", "seance": "2026-12-22"}, lue
+
+
+def test_date_de_cotation():
+    """À 12 h 38 UTC le 22 décembre, Toronto n'a pas ouvert : cours du 21."""
+    ouverture = [datetime(2026, 12, j, 14, 30, tzinfo=timezone.utc) for j in (18, 21)]
+    lue = cotation("America/Toronto", 34956.56, datetime(2026, 12, 21, 21, 20, tzinfo=timezone.utc),
+                   list(zip(ouverture, (34779.3, 34956.56))))
+    assert (lue["change"], lue["seance"]) == (0.51, "2026-12-21"), lue
+    assert jour_de_seance(lue["seance"]) == ("21 décembre", "December 21")
+    assert jour_de_seance("2026-12-01") == ("1er décembre", "December 1")
+
+
+def test_cloture_absente():
+    """Yahoo a laissé vide la séance du Sensex du 1er janvier 2024 : la
+    variation du 2 manque, elle ne se calcule pas depuis le 29 décembre."""
+    ouverture = [datetime(2023, 12, 29, 3, 45, tzinfo=timezone.utc),
+                 datetime(2024, 1, 1, 3, 45, tzinfo=timezone.utc),
+                 datetime(2024, 1, 2, 3, 45, tzinfo=timezone.utc)]
+    lue = cotation("Asia/Kolkata", 71892.48, datetime(2024, 1, 2, 10, 0, tzinfo=timezone.utc),
+                   list(zip(ouverture, (72240.26, None, 71892.48))))
+    assert (lue["change"], lue["trend"]) == (None, "stable"), lue
 
 
 def test_mouvement_mesure():

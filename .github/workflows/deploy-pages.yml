@@ -22,14 +22,17 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 
+# Envoi et publication se suivaient dans un seul job, mais GitHub ne liste pas
+# toujours un artefact aussitot envoye : du 19 novembre au 22 decembre 2026,
+# 16 deploiements sur 100 ont echoue ainsi, et le site gardait les donnees
+# precedentes jusqu'au passage suivant. Un second job laisse le temps a la
+# liste de se mettre a jour, et la publication est retentee une fois.
+# https://github.com/actions/deploy-pages/issues/451
 jobs:
-  deploy:
+  envoi:
     # Ne pas republier si la mise a jour des donnees a echoue : mieux vaut
     # servir les dernieres donnees valides que republier un echec.
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -43,6 +46,23 @@ jobs:
         with:
           path: '.'
 
+  deploy:
+    needs: envoi
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.reprise.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Déploiement sur GitHub Pages
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Attente avant la reprise
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+
+      - name: Seconde tentative
+        id: reprise
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
