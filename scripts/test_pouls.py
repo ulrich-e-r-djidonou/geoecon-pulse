@@ -76,6 +76,34 @@ def test_seance_en_cours_exclue():
     assert len(lire(23)) == 1
 
 
+def test_cloture_videe_le_soir():
+    """Le 22 décembre 2026 à 19 h 53 UTC, la barre du jour du Sensex était vide
+    alors que la fiche donnait encore sa clôture, 82 756,25."""
+    lundi = datetime(2026, 12, 21, 3, 45, tzinfo=timezone.utc)
+    mardi = lundi + timedelta(days=1)
+
+    def lire(genre="INDEX", instant=mardi.replace(hour=10, minute=12),
+             fin=mardi.replace(hour=10, minute=0) + timedelta(days=1),
+             maintenant=mardi.replace(hour=19, minute=53)):
+        return pouls.lire_cours({"chart": {"result": [{
+            "meta": {"exchangeTimezoneName": "Asia/Kolkata", "instrumentType": genre,
+                     "regularMarketPrice": 82756.25,
+                     "regularMarketTime": int(instant.timestamp()),
+                     "currentTradingPeriod": {"regular": {"end": int(fin.timestamp())}}},
+            "timestamp": [int(lundi.timestamp()), int(mardi.timestamp())],
+            "indicators": {"quote": [{"close": [83277.82, None]}]}}]}}, maintenant)
+
+    veille = (date(2026, 12, 21), 83277.82)
+    assert lire() == [veille, (date(2026, 12, 22), 82756.25)]
+    # Contrat à terme : le dernier échange n'est pas le règlement.
+    assert lire(genre="FUTURE") == [veille]
+    # Un cours d'un autre jour ne remplit pas la barre vide.
+    assert lire(instant=mardi + timedelta(days=1)) == [veille]
+    # Séance encore ouverte : son cours n'est pas une clôture.
+    assert lire(instant=mardi.replace(hour=6), fin=mardi.replace(hour=10, minute=0),
+                maintenant=mardi.replace(hour=6, minute=5)) == [veille]
+
+
 def cotation(fuseau, cours, instant, clotures, base_yahoo=None):
     """Réponse Yahoo réduite à ce que lit lire_cotation."""
     return lire_cotation({"chart": {"result": [{
