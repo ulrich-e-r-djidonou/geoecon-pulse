@@ -57,7 +57,7 @@
         "exchange": {
           "value": 1.435,
           "unit": "CAD/USD",
-          "trend": "down",
+          "trend": "stable",
           "period": "2026-12-22",
           "source": "Frankfurter/BCE",
           "manual": false,
@@ -66,9 +66,9 @@
         },
         "stockIndex": {
           "name": "S&P/TSX",
-          "value": 34933,
+          "value": 34923,
           "trend": "stable",
-          "change": -0.07,
+          "change": -0.1,
           "period": "2026-12-22",
           "periodEn": "2026-12-22"
         },
@@ -158,8 +158,8 @@
         ]
       },
       "summary": {
-        "fr": "L'économie canadienne a créé 23 900 emplois en novembre, le taux de chômage s'établit à 6,4 % (nov. 2026). L'inflation ressort à 2,4 % (nov. 2026) pour un taux directeur de 2,75 % (déc. 2026). Le S&P/TSX cède 0,07 % à la séance du 22 décembre. Sur les 8 nouvelles retenues aujourd'hui, 5 relèvent du thème « commerce ».",
-        "en": "The Canadian economy added 23,900 jobs in November, unemployment stands at 6.4% (Nov. 2026). Inflation is 2.4% (Nov. 2026) against a policy rate of 2.75% (Dec. 2026). The S&P/TSX lost 0.07% in the December 22 session. Of the 8 stories retained today, 5 fall under trade."
+        "fr": "L'économie canadienne a créé 23 900 emplois en novembre, le taux de chômage s'établit à 6,4 % (nov. 2026). L'inflation ressort à 2,4 % (nov. 2026) pour un taux directeur de 2,75 % (déc. 2026). Le S&P/TSX cède 0,1 % à la séance du 22 décembre. Sur les 8 nouvelles retenues aujourd'hui, 5 relèvent du thème « commerce ».",
+        "en": "The Canadian economy added 23,900 jobs in November, unemployment stands at 6.4% (Nov. 2026). Inflation is 2.4% (Nov. 2026) against a policy rate of 2.75% (Dec. 2026). The S&P/TSX lost 0.1% in the December 22 session. Of the 8 stories retained today, 5 fall under trade."
       },
       "headlines": [
         {
@@ -169,7 +169,7 @@
           },
           "url": "https://www.theglobeandmail.com/business/article-sp-lowers-nvidias-credit-rating-over-management-oversight-failures/",
           "theme": "monetary",
-          "time": "<1h",
+          "time": "1h",
           "publishedAt": "2026-12-22T18:52:21+00:00",
           "impact": "medium",
           "source": "The Globe and Mail"
@@ -181,7 +181,7 @@
           },
           "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQN2c1bUMteWZWcTA0UXFtUWpUNzBtRFhzSkMzbC1CdnJXVW02V25LYUdBZDNTeGF1bk55XzNzMXBwUksyUzdKTGlwdXJ0eGV3bktrLWNDUVpmVEc4U25CSm5vczZ6eDZlSF8wUjJTLWVRdGNfd3o4UlF2OGlDYjNWR2dKOUEtOXY3b0dsc0poTFlOVFg0anJTTmhyTnRXQ3E1NHNJMk8yQ2RXSWs2YWNGd3RXNVgtV2M?oc=5",
           "theme": "energy",
-          "time": "1h",
+          "time": "2h",
           "publishedAt": "2026-12-22T17:48:58+00:00",
           "impact": "high",
           "source": "The Globe and Mail"
@@ -773,9 +773,9 @@
         },
         "stockIndex": {
           "name": "S&P 500",
-          "value": 7308,
+          "value": 7305,
           "trend": "down",
-          "change": -0.56,
+          "change": -0.6,
           "period": "2026-12-22",
           "periodEn": "2026-12-22"
         },
@@ -811,7 +811,7 @@
           7651.54,
           7580.07,
           7344.73,
-          7307.64
+          7304.99
         ],
         "labels": [
           {
@@ -865,8 +865,8 @@
         ]
       },
       "summary": {
-        "fr": "L'économie américaine a perdu 6 000 emplois en novembre, le taux de chômage s'établit à 4,0 % (nov. 2026). L'inflation ressort à 3,7 % (nov. 2026) pour un taux directeur de 4,125 % (déc. 2026). Le S&P 500 cède 0,56 % à la séance du 22 décembre. Sur les 8 nouvelles retenues aujourd'hui, 3 relèvent du thème « politique monétaire ».",
-        "en": "The US economy shed 6,000 jobs in November, unemployment stands at 4.0% (Nov. 2026). Inflation is 3.7% (Nov. 2026) against a policy rate of 4.125% (Dec. 2026). The S&P 500 lost 0.56% in the December 22 session. Of the 8 stories retained today, 3 fall under monetary policy."
+        "fr": "L'économie américaine a perdu 6 000 emplois en novembre, le taux de chômage s'établit à 4,0 % (nov. 2026). L'inflation ressort à 3,7 % (nov. 2026) pour un taux directeur de 4,125 % (déc. 2026). Le S&P 500 cède 0,6 % à la séance du 22 décembre. Sur les 8 nouvelles retenues aujourd'hui, 3 relèvent du thème « politique monétaire ».",
+        "en": "The US economy shed 6,000 jobs in November, unemployment stands at 4.0% (Nov. 2026). Inflation is 3.7% (Nov. 2026) against a policy rate of 4.125% (Dec. 2026). The S&P 500 lost 0.6% in the December 22 session. Of the 8 stories retained today, 3 fall under monetary policy."
       },
       "headlines": [
         {
@@ -900,10 +900,22 @@
           },
           "url": "https://www.ft.com/content/c419f155-3b5d-4a5e-a077-75ac55567643?syn-25a6b1a6=1",
           "theme": "tech",
-          "time": "8h",
+          "time": "9h",
           "publishedAt": "2026-12-22T10:46:15+00:00",
           "impact": "high",
           "source": "Financial Times"
+        },
+        {
+          "title": {
+            "fr": "Gold hits more than three-week low as energy-driven inflation fears lift yields",
+            "en": "Gold hits more than three-week low as energy-driven inflation fears lift yields"
+          },
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPaGZqSGY4T3pzcTlKdWZsbHE5S3hvY1ZHaWcxQzdBZUoyZVoyTC04aWVsUXk4cVNkeld1TklNWHdpenJpVTdfN0tmS3J2Unh0UEcwMXhBUTE1ZS04WnlBVTVkWkZSQndlSmc3eW4zOWFwZ3FVZy1mY2NYVkxXam9TRjRwTzJ1V01WZHR0Wk1mU1d1V3lWRXFDU2pGNFZjaXppMEZUX1dpUQ?oc=5",
+          "theme": "monetary",
+          "time": "<1h",
+          "publishedAt": "2026-12-22T19:42:37+00:00",
+          "impact": "medium",
+          "source": "Reuters"
         },
         {
           "title": {
@@ -952,18 +964,6 @@
           "publishedAt": "2026-12-22T14:38:28+00:00",
           "impact": "high",
           "source": "BBC"
-        },
-        {
-          "title": {
-            "fr": "Gold hits more than three-week low as oil-driven inflation fears lift yields",
-            "en": "Gold hits more than three-week low as oil-driven inflation fears lift yields"
-          },
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPaGZqSGY4T3pzcTlKdWZsbHE5S3hvY1ZHaWcxQzdBZUoyZVoyTC04aWVsUXk4cVNkeld1TklNWHdpenJpVTdfN0tmS3J2Unh0UEcwMXhBUTE1ZS04WnlBVTVkWkZSQndlSmc3eW4zOWFwZ3FVZy1mY2NYVkxXam9TRjRwTzJ1V01WZHR0Wk1mU1d1V3lWRXFDU2pGNFZjaXppMEZUX1dpUQ?oc=5",
-          "theme": "monetary",
-          "time": "5h",
-          "publishedAt": "2026-12-22T14:36:47+00:00",
-          "impact": "medium",
-          "source": "Reuters"
         }
       ],
       "headlinesFr": [
@@ -1093,7 +1093,7 @@
         "exchange": {
           "value": 6.707,
           "unit": "CNY/USD",
-          "trend": "up",
+          "trend": "stable",
           "period": "2026-12-22",
           "source": "Frankfurter/BCE",
           "manual": false,
@@ -1275,7 +1275,7 @@
           },
           "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOa3Rma01kSmFpMjhyc2swTmVYN3VMSDd4UVlzYkFFT0laYXlPbG11NHduU2owbVBxbW1FN29LR0VKbE1qTldjdXg1S2g3ZG8tYUtMdU15WTVjZjhsbk9PdVBvZXcxNXZYeVdra0R3R2pINDJZY1JSckJsckhTekY3NC1n0gGHAUFVX3lxTE1HcmNyYVYyZ2VWdEdpMFlQMmZEcy11N3dXcGlKcTY5RmdmQlRhME1HWWpYbmpsOUFjVVpVMV9sZ1BkZkFnTVNUeUxCV1dkMFNEM0xwa1piVWpabk1PZFpWY3VYT0hHSUJYSU1oSVNOS2xibklmckZYejAtYmFOOGxGZEIxMkR6SQ?oc=5",
           "theme": "monetary",
-          "time": "16h",
+          "time": "17h",
           "publishedAt": "2026-12-22T02:48:00+00:00",
           "impact": "high",
           "source": "CNBC"
@@ -1433,7 +1433,7 @@
         "exchange": {
           "value": 92.8,
           "unit": "INR/USD",
-          "trend": "up",
+          "trend": "stable",
           "period": "2026-12-22",
           "source": "Frankfurter/BCE",
           "manual": false,
@@ -1591,7 +1591,7 @@
           },
           "url": "https://www.business-standard.com/specials/bs-events/trade-deals-better-connectivity-can-boost-up-s-agri-exports-singh-126122200905_1.html",
           "theme": "trade",
-          "time": "1h",
+          "time": "2h",
           "publishedAt": "2026-12-22T17:44:23+00:00",
           "impact": "medium",
           "source": "Business Standard"
@@ -1645,6 +1645,18 @@
           "publishedAt": "2026-12-16T13:48:27+00:00",
           "impact": "medium",
           "source": "Les Affaires"
+        },
+        {
+          "title": {
+            "fr": "Inde : Narendra Modi signe un traité de libre-échange majeur avec l'Union Européenne",
+            "en": "Inde : Narendra Modi signe un traité de libre-échange majeur avec l'Union Européenne"
+          },
+          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQV1hBNm1Db3d5VHJEZzRqeWozb1pqMzBiLURMV2lZZnh5UHJQVkFfcHRpbjhtUmdPUmttSGFuNHd1NFAyVnk4b1J3SzRRc1l0bVFuckFKazh1TW1RaTQxa2JKQmo1ZlJ3eEJwRnFrRTU2SWxEbkRnX2ExbkJDel96YTBmR3Q0bE4tZkxDZ1RTNTBhRWl0bzJPa2VIWFBrV09Tbmp4dGpPc28yTjlMTDN3dTBlYm53M0FPbENwbDh5c0ktTEVLY2o5SVltbWVKbDNjd3Ftd3YxcFFHX1dpUlE?oc=5",
+          "theme": "trade",
+          "time": "6j",
+          "publishedAt": "2026-12-16T12:27:26+00:00",
+          "impact": "medium",
+          "source": "France 24"
         }
       ]
     },
@@ -1714,7 +1726,7 @@
           "name": "MSCI ACWI (FNB)",
           "value": 149,
           "trend": "down",
-          "change": -0.48,
+          "change": -0.5,
           "period": "2026-12-22",
           "periodEn": "2026-12-22"
         }
@@ -1733,7 +1745,7 @@
           90.49,
           103.53,
           117.64,
-          91.3
+          91.33
         ],
         "labels": [
           {
@@ -1775,8 +1787,8 @@
         ]
       },
       "summary": {
-        "fr": "L'économie mondiale progresse à un rythme de 3,1 % (prévision 2026). L'inflation ressort à 4,7 % (prévision 2026). Le MSCI ACWI (FNB) cède 0,48 % à la séance du 22 décembre. Sur les 8 nouvelles retenues aujourd'hui, 5 relèvent du thème « commerce ».",
-        "en": "The global economy is growing at 3.1% (2026 forecast). Inflation is 4.7% (2026 forecast). The MSCI ACWI ETF lost 0.48% in the December 22 session. Of the 8 stories retained today, 5 fall under trade."
+        "fr": "L'économie mondiale progresse à un rythme de 3,1 % (prévision 2026). L'inflation ressort à 4,7 % (prévision 2026). Le MSCI ACWI (FNB) cède 0,5 % à la séance du 22 décembre. Sur les 8 nouvelles retenues aujourd'hui, 5 relèvent du thème « commerce ».",
+        "en": "The global economy is growing at 3.1% (2026 forecast). Inflation is 4.7% (2026 forecast). The MSCI ACWI ETF lost 0.5% in the December 22 session. Of the 8 stories retained today, 5 fall under trade."
       },
       "headlines": [
         {
@@ -1814,6 +1826,18 @@
           "publishedAt": "2026-12-22T16:30:01+00:00",
           "impact": "low",
           "source": "Financial Times"
+        },
+        {
+          "title": {
+            "fr": "EU pushes back against new US export controls on AI chips",
+            "en": "EU pushes back against new US export controls on AI chips"
+          },
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxORWN3Yk82dlNUVzJUd09ENUhCZV9Tbk5udnI5ZXJsVWQ1OHlmSVRkNlpDYzZrREE2aTdsc3VKOVNsa1ktWnVaVzBfLUt1LWp4clM4S3N3TmhidzIxcndmam1SSFRuOG53Ym5iVk5DeWtfWDVqLVdoQ0RWaEprWkhNZ2poZkY1akNnXzRlU3JyMEtTdWs00gGUAUFVX3lxTFBzVzYzZTM0QXRRMzBaaFZUQzRhMHZYNFNGMi1OX3B3Rzl6WVJOR3BqV19GUjhhYVZjcUxweE5qUEI0amVEVVlQQW5ucTF6MzNYTW5EeFVoSHVuVVJISXBmSW5WYWV2V1ZCenlsbUktWFBjLW9QQVBfblo2SjV3d21CT0Q3X3Y2eVlScXdId0xXZEJJQmM?oc=5",
+          "theme": "trade",
+          "time": "<1h",
+          "publishedAt": "2026-12-22T19:38:28+00:00",
+          "impact": "high",
+          "source": "Deutsche Welle"
         },
         {
           "title": {
@@ -1862,33 +1886,9 @@
           "publishedAt": "2026-12-22T17:35:12+00:00",
           "impact": "high",
           "source": "CNBC"
-        },
-        {
-          "title": {
-            "fr": "New export controls put global AI chip industry on edge, rattling markets",
-            "en": "New export controls put global AI chip industry on edge, rattling markets"
-          },
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNVkRKZjZrbXVMSm51czE1XzRNeXl1T0VFQ2Y4WmJWdW9UZVAwdGNUMDlyVEVoS1hGaFlpTEx2NmwzYmx4eHk0dlVzbHZVNk9tSGhscDRFTktqU1E5ckpobmRoVjhIOFF4M25aanBfeGtCR1FqNGZOdzVtQzN6NGV3MkJvZnVnaTFLaC0yMnZvNjZRMHNMX2tj?oc=5",
-          "theme": "trade",
-          "time": "3h",
-          "publishedAt": "2026-12-22T16:17:24+00:00",
-          "impact": "high",
-          "source": "NBC News"
         }
       ],
       "headlinesFr": [
-        {
-          "title": {
-            "fr": "GROUPE LSL PHARMA ANNONCE LA CLÔTURE D'UN FINANCEMENT DE L'ÉMETTEUR COTÉ PAR L'ENTREMISE DE PLACEURS POUR COMPTE POUR UN PRODUIT BRUT DE 7,0 MILLIONS DE DOLLARS",
-            "en": "GROUPE LSL PHARMA ANNONCE LA CLÔTURE D'UN FINANCEMENT DE L'ÉMETTEUR COTÉ PAR L'ENTREMISE DE PLACEURS POUR COMPTE POUR UN PRODUIT BRUT DE 7,0 MILLIONS DE DOLLARS"
-          },
-          "url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxPNkxvNFNWMDJYOFBkR1FDUXR0aDU3T3JmN3hMT1dabU9DeENiaGpYVFNyMkIzbWpIcWlqSFBBWUwxU1VfcDUyU3dob2YyUVQ0NXVqOEJVVzM3WG9RSDdwdDdScmtSMVpFV1U3NnJFVzVfUDRsTXJvaTlYbjhWZ0E0UXJuTjM2TV9JUGhGZ3FZRU5QQk5MSm12Mi1NOFV4aGNEQWRDaGZkUEJwSy1NTlVZd1RLajl4aVB1eDBHUEV3ZlF6ZElvMXQzb3V4c2x5bTlRT3F3dzJPVnVvdWtnRFdZNWp0ajN5MURjYWJnNkdjb2V5MUI0T3poVVprSVlLYlFfMER3NGMzb1A0TGhVbXBHdkxXRUJTY1Y5Z0NjdW5PZ1dOM0pR?oc=5",
-          "theme": "monetary",
-          "time": "1h",
-          "publishedAt": "2026-12-22T18:14:46+00:00",
-          "impact": "medium",
-          "source": "Les Affaires"
-        },
         {
           "title": {
             "fr": "Face à la vague de l’IA, l'allemand SAP veut mettre la main sur Pigment, pépite de la French Tech",
@@ -1896,7 +1896,7 @@
           },
           "url": "https://www.latribune.fr/article/tech/38420544897915/face-a-la-vague-de-l-ia-lallemand-sap-veut-mettre-la-main-sur-pigment-pepite-de-la-french-tech",
           "theme": "tech",
-          "time": "2h",
+          "time": "3h",
           "publishedAt": "2026-12-22T16:41:54+00:00",
           "impact": "medium",
           "source": "La Tribune"
@@ -1935,6 +1935,18 @@
           "time": "23h",
           "publishedAt": "2026-12-21T20:35:18+00:00",
           "impact": "low",
+          "source": "Les Affaires"
+        },
+        {
+          "title": {
+            "fr": "Le dollar américain en retrait avec le regain d’intérêt pour les actions",
+            "en": "Le dollar américain en retrait avec le regain d’intérêt pour les actions"
+          },
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNcGVDdXp0N2ZtOFBIUGRLamFJVHV3R3FJeXpUZnhFRk10bVJNSkVYbTA1NUwyOHJOZ2lic0thaDBxRS1aWldpQkNWcGdiaHJyYTBselhaMXU0Zm91ZTZXdEdCZm5uS3laQ1FnZE9tU2xScWxUR2puWDBoRHhIVC12Z1otalR0TDBxdkFEZElJRGYwTTU5UEw0TVQ2c2k2N25sMWZnb0V3dnltYlE?oc=5",
+          "theme": "monetary",
+          "time": "1j",
+          "publishedAt": "2026-12-21T19:52:26+00:00",
+          "impact": "medium",
           "source": "Les Affaires"
         },
         {
