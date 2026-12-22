@@ -273,7 +273,7 @@ thead th { font-size: .875rem; color: var(--encre-3); vertical-align: bottom; }
 .donnees thead th { position: sticky; top: 0; background: var(--fond); }
 .donnees .pastille { margin-right: 8px; }
 .donnees tr.choisi th button { font-weight: 700; color: var(--encre); }
-.tri { padding: 0; background: none; border: 0; color: inherit; font-size: inherit; text-decoration: underline dotted; text-underline-offset: .25em; }
+.tri { min-height: 24px; padding: 0; background: none; border: 0; color: inherit; font-size: inherit; text-decoration: underline dotted; text-underline-offset: .25em; }
 [aria-sort='ascending'] .tri, [aria-sort='descending'] .tri { color: var(--encre); font-weight: 700; text-decoration-style: solid; }
 
 /* ---------------------------------------------------------- graphiques */

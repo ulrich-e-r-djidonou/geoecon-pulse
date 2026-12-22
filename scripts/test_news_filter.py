@@ -111,6 +111,9 @@ REJETS = [
     "Contestation de la loi 21 : Ottawa a déboursé environ 3,45 millions $ en frais juridiques",
     "How can investors succeed in markets today?",
     "Inde : l'explosion dans une mine de charbon braque les projecteurs sur la sécurité des travailleurs",
+    "US passes bill to ban prediction market bets on death and war",
+    # Une note par action et par séance, produite en série.
+    "National Bank of Canada stock falls Monday, underperforms market",
 ]
 
 # ------------------------------------------------------------
@@ -193,6 +196,10 @@ ACCEPTES = [
     ("La Banque Nationale prévoit deux hausses de taux au Canada d'ici l'été", "monetary"),
     ("La BCE relève ses taux directeurs face à l'inflation", "monetary"),
     ("Economic activity growth hits 36-month high of 12.8% in October: ICRA", "monetary"),
+    ("Prediction markets see 60% chance of a Fed rate hike in January", "monetary"),
+    ("SAMP/T et missiles Aster au Danemark : une commande globale estimée à sept milliards d'euros environ", "geopolitics"),
+    # Les bourses dans leur ensemble restent un sujet.
+    ("Oil prices drop and stock markets rise after reports of deal to end Iran war", None),
 ]
 
 # ------------------------------------------------------------
@@ -244,8 +251,8 @@ SUFFIXES = [
     ("China's economy gains steam amid rising global uncertainty - North Bay Nugget",
      "North Bay Nugget",
      "China's economy gains steam amid rising global uncertainty"),
-    # Le flux de Boursorama coupe à 110 caractères.
-    ("John Williams, de la Fed, estime que l'inflation tirée par la demande nécessite un resserrement de la politiqu",
+    # Boursorama coupe ses titres à 110 caractères.
+    ("John Williams, de la Fed, estime que l'inflation tirée par la demande nécessite un resserrement de la politiqu - Boursorama",
      "Boursorama",
      "John Williams, de la Fed, estime que l'inflation tirée par la demande nécessite un resserrement de la…"),
 ]

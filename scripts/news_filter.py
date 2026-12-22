@@ -110,6 +110,13 @@ BCE_TELECOM = re.compile(r"(?<!\w)(?:telus|bell|quebecor|rogers|videotron)(?!\w)
 TEMOIGNAGE = re.compile(r"^[A-ZÀ-Ý][\w'’-]+(?: et [A-ZÀ-Ý][\w'’-]+| and [A-ZÀ-Ý][\w'’-]+)?,? "
                         r"\d{2}(?: ans)?,")
 
+# « National Bank of Canada stock falls Monday, underperforms market » : note
+# de bourse produite en serie par MarketWatch, une par action et par seance.
+COURS_D_UNE_ACTION = re.compile(
+    r"(?<!\w)stock (?:falls?|rises?|(?:under|out)performs?) (?:mon|tues|wednes|thurs|fri)day(?!\w)|"
+    r"(?<!\w)(?:under|out)performs (?:market|competitors)(?!\w)"
+)
+
 
 def depouiller(texte):
     """Retire du titre normalise les expressions trompeuses."""
@@ -176,6 +183,7 @@ CURIOSITES = [
     "telescope", "black hole", "trou noir", "comet", "comete",
     "new species", "nouvelle espece", "whale", "baleine", "panda",
     "zoo", "aquarium", "ufo", "ovni", "mummy", "momie",
+    "prediction market bet", "prediction market bets",
 ]
 
 # Titres qui ne sont pas une nouvelle mais un index de nouvelles.
@@ -585,6 +593,10 @@ def evaluer(titre):
         return {"accepte": False, "theme": None, "score": 0,
                 "motif": f"veto dur : {', '.join(sorted(veto)[:3])}"}
 
+    if COURS_D_UNE_ACTION.search(texte):
+        return {"accepte": False, "theme": None, "score": 0,
+                "motif": "veto : cours d'une seule action"}
+
     if VETO_COMMANDITE.search(texte):
         return {"accepte": False, "theme": None, "score": 0,
                 "motif": "veto : commandite sportive"}
@@ -632,8 +644,20 @@ def evaluer(titre):
             "motif": "aucun signal geoeconomique suffisant"}
 
 
+# « Missiles : une commande de sept milliards d'euros » parle de defense, pas de
+# monnaie. Un montant prouve qu'il y a un enjeu, il ne dit pas lequel.
+MONTANT_ECRIT = re.compile(
+    r"(?<!\w)(?:milliards?|billions?|trillions?|crores?)"
+    r"(?: (?:d'|de |of )?(?:euros?|dollars?))?(?!\w)")
+
+
 def choisir_theme(texte, titre=""):
     """Theme le mieux etaye : un terme fort pese trois fois un terme moyen."""
+    return (_theme_etaye(MONTANT_ECRIT.sub(" ", texte), titre)
+            or _theme_etaye(texte, titre) or "trade")
+
+
+def _theme_etaye(texte, titre):
     scores = {}
     for theme in MOYEN:
         fort = len(occurrences(MOTIFS_THEME_FORT[theme], texte))
@@ -642,9 +666,7 @@ def choisir_theme(texte, titre=""):
         total = 3 * fort + moyen
         if total:
             scores[theme] = total
-    if not scores:
-        return "trade"
-    return max(scores, key=scores.get)
+    return max(scores, key=scores.get) if scores else None
 
 
 # ============================================================
@@ -846,13 +868,14 @@ def source_fiable(nom):
     return False
 
 
-# Flux qui coupent leurs titres a une longueur fixe, au milieu d'un mot.
-FLUX_COUPES = {"Boursorama": 110}
+# Editeurs qui coupent leurs titres a une longueur fixe, au milieu d'un mot.
+TITRES_COUPES = {"boursorama": 110}
 
 
 def marquer_coupe(titre, source):
     """« ... un resserrement de la politiqu » devient « ... de la… »."""
-    longueur = FLUX_COUPES.get(source)
+    longueur = next((n for nom, n in TITRES_COUPES.items()
+                     if nom in (source or "").lower()), None)
     if not longueur or titre.endswith("…") or not longueur - 1 <= len(titre) <= longueur:
         return titre
     if len(titre) == longueur:
@@ -861,10 +884,13 @@ def marquer_coupe(titre, source):
 
 
 def nettoyer_titre(titre, source=None):
+    """Titre sans le suffixe de Google News, coupe signalee par « … »."""
+    return marquer_coupe(retirer_suffixe(titre, source), source) if titre else titre
+
+
+def retirer_suffixe(titre, source=None):
     """Retire le suffixe « - Editeur » que Google News ajoute a ses titres."""
-    if not titre:
-        return titre
-    titre = marquer_coupe(titre.strip(), source)
+    titre = titre.strip()
     if source:
         suffixe = f" - {source}"
         if titre.endswith(suffixe):
