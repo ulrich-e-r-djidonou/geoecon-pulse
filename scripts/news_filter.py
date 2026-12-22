@@ -84,6 +84,39 @@ def occurrences(motif, texte):
 
 
 # ============================================================
+# EXPRESSIONS TROMPEUSES — un mot economique qui n'en est pas un
+# ============================================================
+#
+# « Like Apple after Steve Jobs? » passait pour une nouvelle de l'emploi,
+# « Vietnam's rise and food heritage fuel surge in fine dining » pour une
+# affaire d'energie et d'amende. Ces expressions sont retirees du titre avant
+# l'evaluation : le reste est juge normalement. Releve du 21 decembre 2026,
+# sur un mois de titres publies.
+TROMPEURS = re.compile(
+    r"(?<!\w)(?:steve jobs|tear gas|gaz lacrymogenes?|fine dining|sanctions motion|"
+    r"tarifs? (?:d'autobus|de bus|de transport|de garde|d'electricite|d'hydro\S*|"
+    r"postaux|hoteliers?|aeriens?|de stationnement)|trade unions?)(?!\w)"
+)
+
+# « Banque Nationale » est une banque, pas une portee nationale.
+BANQUE_NATIONALE = re.compile(r"(?<!\w)banque nationale(?!\w)")
+
+# BCE designe la Banque centrale europeenne ou l'operateur de Bell. Le
+# voisinage d'un autre operateur tranche.
+BCE_TELECOM = re.compile(r"(?<!\w)(?:telus|bell|quebecor|rogers|videotron)(?!\w)")
+
+# « Marie, 32, took a low price for her Ottawa townhouse » : prenom puis age,
+# c'est un temoignage de finances personnelles, quel que soit le reste.
+TEMOIGNAGE = re.compile(r"^[A-ZÀ-Ý][\w'’-]+(?: et [A-ZÀ-Ý][\w'’-]+| and [A-ZÀ-Ý][\w'’-]+)?,? "
+                        r"\d{2}(?: ans)?,")
+
+
+def depouiller(texte):
+    """Retire du titre normalise les expressions trompeuses."""
+    return BANQUE_NATIONALE.sub("banque", TROMPEURS.sub(" ", texte))
+
+
+# ============================================================
 # VETO DUR — rejet quel que soit le reste du titre
 # ============================================================
 
@@ -122,6 +155,8 @@ FAITS_DIVERS = [
     "sentenced to", "condamne a", "jailed", "prison sentence",
     "car crash", "hit-and-run", "delit de fuite", "drunk driving",
     "drug bust", "saisie de drogue", "cartel arrest",
+    "mis en examen", "mise en examen", "mises en examen",
+    "mine explosion", "explosion dans une mine", "coup de grisou",
 ]
 
 DIVERTISSEMENT = [
@@ -148,6 +183,7 @@ AGREGATS = [
     "must-read", "must read", "top stories", "roundup", "briefing",
     "newsletter", "podcast", "watch live", "live updates", "en direct",
     "en images", "en cartes", "in pictures", "photos of the week", "quiz",
+    "sunday scrum",
 ]
 
 VETO_DUR = compiler(SPORT + FAITS_DIVERS + DIVERTISSEMENT + CURIOSITES + AGREGATS)
@@ -181,6 +217,7 @@ POLITIQUE_PROCEDURALE = [
     "attorney general", "supreme court nominee", "impeachment",
     "leadership race", "course a la direction", "by-election",
     "election partielle", "candidat", "candidate for",
+    "loi 21", "frais juridiques", "legal fees",
 ]
 
 SANTE_ET_RAPPELS = [
@@ -219,6 +256,10 @@ FORT_COMMERCE = [
     "enquete de sauvegarde", "mesure de sauvegarde",
     "duties", "additional duties", "droits additionnels",
     "dispute settlement", "reglement des differends", "goods trade",
+    "trade in goods", "transit in goods", "commerce des marchandises",
+    "trade diplomacy", "diplomatie commerciale", "trade policy",
+    "politique commerciale", "trade tension", "tensions commerciales",
+    "guerre economique", "economic warfare",
     "supply chain", "supply chains", "chaine d'approvisionnement",
     "chaines d'approvisionnement", "reshoring", "relocalisation",
     "decoupling", "decouplage", "friendshoring", "chokepoint",
@@ -254,10 +295,16 @@ FORT_MONETAIRE = [
     # « China's property bust is spilling across its borders » (PIIE) etait
     # ecarte de la meme facon : l'immobilier, canal de transmission majeur
     # d'une crise, n'apparaissait nulle part.
-    "housing market", "property market", "marche immobilier", "immobilier",
-    "real estate", "property bust", "housing bubble", "bulle immobiliere",
-    "krach immobilier", "mortgage rate", "taux hypothecaire",
+    # « immobilier » et « real estate » seuls laissaient passer le conseil aux
+    # particuliers (« Quatre regles a connaitre en immobilier ») : ce sont des
+    # signaux moyens depuis decembre 2026.
+    "housing market", "property market", "marche immobilier", "property bust", "housing bubble", "bulle immobiliere",
+    "krach immobilier", "crise immobiliere",
+    "crise de l'immobilier", "mortgage rate", "taux hypothecaire",
     "construction starts", "mises en chantier",
+    "economic activity", "activite economique", "economic outlook",
+    "situation economique", "perspectives economiques", "treasuries",
+    "labor market", "labour market", "marche du travail",
 ]
 
 FORT_ACTIVITE = [
@@ -299,8 +346,10 @@ FORT_TECH = [
     "data center", "data centre", "centre de donnees", "cloud infrastructure",
     "artificial intelligence", "intelligence artificielle",
     "tech sovereignty", "souverainete numerique", "chip act", "chips act",
+    # Une cyberattaque seule est un fait divers informatique (« Une
+    # cyberattaque expose les donnees de clients d'IKEA ») : signal moyen.
     "5g", "6g", "quantum computing", "informatique quantique",
-    "cyberattack", "cyberattaque", "digital services tax", "taxe numerique",
+    "digital services tax", "taxe numerique",
 ]
 
 FORT_GEOPOLITIQUE = [
@@ -316,9 +365,10 @@ FORT_GEOPOLITIQUE = [
 ]
 
 FORT_ENTREPRISE = [
-    "antitrust", "monopole", "merger", "fusion-acquisition", "acquisition",
-    "takeover bid", "offre publique d'achat", "ipo",
-    "introduction en bourse", "bankruptcy", "faillite", "bailout",
+    # Fusions, acquisitions et entrees en Bourse sont des signaux moyens
+    # depuis decembre 2026 : elles ne comptent que si un Etat ou un marche
+    # est en jeu, pas pour la filiale d'un groupe de spiritueux.
+    "antitrust", "monopole", "bailout",
     "sauvetage financier", "nationalise", "delisting", "radiation",
     "net profit", "quarterly results", "q1 results", "q2 results",
     "q3 results", "q4 results", "earnings report", "resultats trimestriels",
@@ -369,7 +419,10 @@ MOYEN = {
         "wages", "salaires", "workers", "travailleurs", "investment",
         "investissement", "investissements", "spending", "depenses",
         "aid", "aide", "loan", "pret", "grant", "financing", "financement",
-        "funding", "pledge", "pledges", "promet",
+        "funding", "pledge", "pledges", "promet", "budget", "immobilier", "real estate",
+        "merger", "fusion-acquisition", "acquisition", "takeover",
+        "takeover bid", "offre publique d'achat", "ipo",
+        "introduction en bourse", "entree en bourse", "bankruptcy", "faillite",
     ],
     "energy": [
         "oil", "petrole", "gas", "gaz", "energy", "energie", "energetique",
@@ -378,7 +431,7 @@ MOYEN = {
         "wind", "eolien", "eolienne", "renewable", "renouvelable",
         "nuclear", "nucleaire", "hydrogen", "hydrogene", "emissions",
         "carbon", "carbone", "climate", "climat", "mine", "mining",
-        "miniere", "drilling", "forage",
+        "miniere", "drilling", "forage", "gazier", "raffinage", "refining",
     ],
     "tech": [
         "tech", "technology", "technologie", "technologique", "chip", "chips",
@@ -387,6 +440,7 @@ MOYEN = {
         "automatisation", "digital", "numerique", "platform", "plateforme",
         "innovation", "patent", "brevet", "biotech", "pharma", "data",
         "donnees", "algorithm", "algorithme", "telecom",
+        "cyberattack", "cyberattaque",
     ],
     "geopolitics": [
         "war", "guerre", "conflict", "conflit", "military", "militaire",
@@ -410,7 +464,7 @@ MOTIF_MOYEN = compiler([m for liste in MOYEN.values() for m in liste])
 # « fed up » ; « IPO » compte, pas « ipo ».
 MOTIF_ACRONYMES_FORTS = re.compile(
     r"(?<!\w)(?:GDP|PIB|CPI|IPC|OPEC|OPEP|WTO|OMC|NATO|OTAN|FDI|IDE|"
-    r"LNG|GNL|RBI|PBoC|ECB|BCE|BoC|IPO|M&A|Fed|FTA|FTAs|USMCA|CUSMA)(?!\w)"
+    r"LNG|GNL|RBI|PBoC|ECB|BCE|BoC|Fed|FTA|FTAs|USMCA|CUSMA)(?!\w)"
 )
 
 # Rattachement thematique des acronymes : sans cela, un titre dont le seul
@@ -429,9 +483,10 @@ MOTIFS_THEME_ACRONYME = {
 }
 
 # « 44 000 workers », « 75,100 jobs », « 23 000 postes » : un effectif chiffre
-# est un chiffre du marche du travail, meme sans autre mot-cle.
+# est un chiffre du marche du travail, meme sans autre mot-cle. A partir de
+# mille : « 228 salaries » est l'affaire d'une entreprise.
 MOTIF_EMPLOI_CHIFFRE = re.compile(
-    r"\d[\d\s,.]*\s?(?:workers|jobs|positions|employees|emplois|postes|"
+    r"(?:\d{1,3}(?:[\s,.]\d{3})+|\d{4,})\s?(?:workers|jobs|positions|employees|emplois|postes|"
     r"travailleurs|salaries)(?!\w)",
     re.IGNORECASE,
 )
@@ -468,6 +523,8 @@ PORTEE = [
     "delhi", "mumbai", "japan", "japanese", "japon", "japonais",
     "europe", "european", "europeen", "europeenne", "brussels", "bruxelles",
     "germany", "german", "allemagne", "allemand", "france", "french",
+    "francais", "francaise", "britannique", "alberta", "ontario",
+    "saskatchewan", "manitoba", "middle east", "moyen-orient",
     "britain", "british", "royaume-uni", "london", "londres",
     "russia", "russian", "russie", "russe", "ukraine", "ukrainian",
     "iran", "iranian", "iranien", "israel", "taiwan", "taiwanese",
@@ -480,6 +537,7 @@ PORTEE = [
     # institutions
     "federal reserve", "central bank", "banque centrale", "imf", "fmi",
     "world bank", "banque mondiale", "government", "gouvernement",
+    "govt", "commerce department", "departement du commerce",
     "parliament", "parlement", "congress", "senate", "senat", "ministry",
     "ministere", "pentagon", "white house", "maison blanche", "treasury",
     "regulator", "commission", "g7", "g20", "brics",
@@ -516,7 +574,11 @@ def evaluer(titre):
         return {"accepte": False, "theme": None, "score": 0,
                 "motif": "titre trop court"}
 
-    texte = normaliser(titre)
+    if TEMOIGNAGE.match(titre):
+        return {"accepte": False, "theme": None, "score": 0,
+                "motif": "veto : temoignage de particulier"}
+
+    texte = depouiller(normaliser(titre))
 
     veto = occurrences(VETO_DUR, texte)
     if veto:
@@ -529,6 +591,8 @@ def evaluer(titre):
 
     forts = occurrences(MOTIF_FORT, texte)
     forts |= occurrences(MOTIF_ACRONYMES_FORTS, titre)  # casse d'origine
+    if BCE_TELECOM.search(texte):
+        forts.discard("BCE")
     if MOTIF_EMPLOI_CHIFFRE.search(titre):
         forts.add("effectif chiffre")
 
@@ -552,7 +616,10 @@ def evaluer(titre):
         return {"accepte": True, "theme": choisir_theme(texte, titre), "score": score,
                 "motif": f"signal fort : {', '.join(sorted(forts)[:3])}"}
 
-    if len(moyens) >= 2 and portee:
+    # La portee doit apporter autre chose que les deux signaux : dans « le
+    # Parlement adopte une loi pour remunerer la presse », « parlement »
+    # comptait une fois comme signal et une fois comme portee.
+    if len(moyens) >= 2 and portee and len(moyens | portee) >= 3:
         return {"accepte": True, "theme": choisir_theme(texte, titre), "score": score,
                 "motif": f"signaux moyens ({', '.join(sorted(moyens)[:3])}) "
                          f"et portee ({sorted(portee)[0]})"}
@@ -716,10 +783,24 @@ MOTS_AUTRE_ZONE = [
     "bank of england", "japan", "japon", "bank of japan", "boj",
     "russia", "russie", "ukraine", "brazil", "bresil", "mexico", "mexique",
     "iran", "israel", "saudi arabia", "arabie saoudite",
+    # « Le raffinage de petrole, une industrie en sursis en France » et
+    # « SAMP/T et missiles Aster au Danemark » s'affichaient sous l'onglet
+    # Etats-Unis : la presse francophone couvre d'abord l'Europe.
+    "france", "francais", "francaise", "french", "allemagne", "germany",
+    "german", "danemark", "denmark", "espagne", "spain", "italie", "italy",
+    "suisse", "switzerland", "pologne", "poland", "russian", "japanese",
+    "japonais", "vietnam", "venezuela", "venezuelan", "nigeria",
+    "australia", "australie", "south korea", "coree du sud",
     "strait of hormuz", "detroit d'ormuz", "opec", "opep", "imf", "fmi",
     "world bank", "banque mondiale", "wto", "omc", "g7", "g20", "brics",
 ]
 MOTIF_AUTRE_ZONE = compiler(MOTS_AUTRE_ZONE)
+
+# Sigles, a casse significative : « US » n'est pas « us », « Fed » n'est pas
+# « fed ». Lus sur le titre d'origine.
+# « US$184 million » est une devise, courante dans la presse canadienne.
+SIGLES_ZONE = {"US": re.compile(r"(?<!\w)(?:US|U\.S\.|USA|Fed)(?![\w$])")}
+SIGLES_AUTRE_ZONE = re.compile(r"(?<!\w)(?:EU|UE|UK|U\.K\.|ECB|BCE)(?!\w)")
 
 
 def zone_mentionnee(titre, region):
@@ -730,13 +811,19 @@ def zone_mentionnee(titre, region):
         return True  # RESTE DU MONDE : rien a prouver
 
     texte = normaliser(titre)
-    if motif_ici.search(texte):
+    sigle_ici = SIGLES_ZONE.get(region)
+    if motif_ici.search(texte) or (sigle_ici and sigle_ici.search(titre)):
         return True
 
     for autre, motif in MOTIFS_ZONE.items():
         if autre != region and motif.search(texte):
             return False
+    for autre, motif in SIGLES_ZONE.items():
+        if autre != region and motif.search(titre):
+            return False
     if MOTIF_AUTRE_ZONE.search(texte):
+        return False
+    if SIGLES_AUTRE_ZONE.search(titre) and not BCE_TELECOM.search(texte):
         return False
     return True
 
