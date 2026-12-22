@@ -297,17 +297,29 @@ def lire_cours(charge, maintenant):
     La date se lit dans le fuseau de la place, avec son heure d'été. Un
     décalage fixe décalait d'un jour toutes les séances du Brent entre mars
     et novembre, donc la date de chaque pic.
+
+    Le 22 décembre 2026 à 19 h 53 UTC, Yahoo était passé à la séance du
+    lendemain pour Mumbai et Shanghai et avait vidé la clôture du jour, encore
+    donnée par `regularMarketPrice`. Elle se reprend là, pour un indice
+    seulement : le dernier échange d'un contrat à terme n'est pas son cours de
+    règlement.
     """
     resultat = charge["chart"]["result"][0]
-    fuseau = ZoneInfo(resultat["meta"]["exchangeTimezoneName"])
+    meta = resultat["meta"]
+    fuseau = ZoneInfo(meta["exchangeTimezoneName"])
     ouverte = None
-    fin = (resultat["meta"].get("currentTradingPeriod") or {}).get("regular", {}).get("end")
+    fin = (meta.get("currentTradingPeriod") or {}).get("regular", {}).get("end")
     if fin and maintenant.timestamp() < fin:
         ouverte = datetime.fromtimestamp(fin, fuseau).date()
+    derniere = None
+    if meta.get("instrumentType") == "INDEX" and meta.get("regularMarketTime"):
+        derniere = datetime.fromtimestamp(meta["regularMarketTime"], fuseau).date()
     cours = {}
     for instant, valeur in zip(resultat["timestamp"],
                                resultat["indicators"]["quote"][0]["close"]):
         jour = datetime.fromtimestamp(instant, fuseau).date()
+        if valeur is None and jour == derniere:
+            valeur = meta.get("regularMarketPrice")
         if valeur is not None and jour != ouverte and jour.weekday() < 5:
             cours[jour] = float(valeur)
     return sorted(cours.items())
