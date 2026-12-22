@@ -49,6 +49,7 @@ import requests
 import feedparser
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from archives import archiver  # noqa: E402
 from news_filter import (evaluer, nettoyer_titre, source_fiable, normaliser,  # noqa: E402
                          zone_mentionnee)
 
@@ -68,6 +69,13 @@ CHRONO_FILE = BASE_DIR / "data" / "chronologie.json"
 ANALYSE_FILE = BASE_DIR / "data" / "analyse_provinciale.json"
 INTERCO_FILE = BASE_DIR / "data" / "interconnexions.json"
 
+# Previsions annuelles, et valeurs recentes qu'une source automatique publie
+# en retard. Meme principe : saisies a la main, appliquees a chaque passage.
+PREVISIONS_FILE = BASE_DIR / "data" / "previsions.json"
+
+# Ecrit par scripts/pouls.py une fois par jour. Lu ici pour sa seule date.
+POULS_FILE = BASE_DIR / "data" / "pouls.json"
+
 # Controle de coherence (chaque valeur face a une seconde source) et sante
 # des flux (alerte quand un flux cesse de repondre). Voir les sections plus
 # bas ; l'un compare, l'autre persiste d'un passage a l'autre.
@@ -86,6 +94,10 @@ STOCK_SYMBOLS = {
     "IN": "^BSESN",
     "WORLD": "ACWI",
 }
+
+# ACWI est un fonds qui suit l'indice MSCI ACWI, marches emergents compris. Il
+# s'affichait sous le nom « MSCI World », un autre indice, qui les exclut.
+NOMS_INDICES = {"WORLD": "MSCI ACWI (FNB)"}
 
 # Flux RSS par region.
 #
@@ -228,6 +240,7 @@ NOMS_EDITEURS = {
     "ft.com": "Financial Times", "nytimes.com": "The New York Times",
     "washingtonpost.com": "The Washington Post", "theguardian.com": "The Guardian",
     "bbc.com": "BBC", "bbc.co.uk": "BBC", "cbc.ca": "CBC",
+    "ici.radio-canada.ca": "Radio-Canada", "radio-canada.ca": "Radio-Canada",
     "scmp.com": "South China Morning Post", "aljazeera.com": "Al Jazeera",
     "economictimes.indiatimes.com": "The Economic Times",
     "thehindu.com": "The Hindu", "livemint.com": "Mint",
@@ -644,6 +657,9 @@ def appliquer(indicateur, mesure, source):
     indicateur["period"] = mesure["period"]
     indicateur["source"] = source
     indicateur["manual"] = False
+    # Restes d'une valeur saisie a la main, que celle-ci remplace.
+    indicateur.pop("url", None)
+    indicateur.pop("precedent", None)
     return True
 
 
@@ -656,6 +672,39 @@ def creer_ou_appliquer(indicateurs, cle, mesure, source, unit, nom_fr, nom_en):
                             "period": "", "source": source,
                             "label": {"fr": nom_fr, "en": nom_en}}
     return appliquer(indicateurs[cle], mesure, source)
+
+
+def poser_previsions(data):
+    """Applique data/previsions.json par-dessus les valeurs automatiques.
+
+    Une prevision (« 2026F ») n'a pas d'age : elle remplace la precedente. Une
+    valeur datee ne passe que si elle est plus recente que la valeur
+    automatique. C'est le cas du taux indien : la BRI publie avec plusieurs
+    semaines de retard, et le tableau affichait 5,50 % dix-sept jours apres
+    que la RBI l'eut porte a 6 %. Des que la source rattrape son retard, elle
+    reprend la main sans intervention.
+    """
+    try:
+        with open(PREVISIONS_FILE, encoding="utf-8") as f:
+            regions = json.load(f)["regions"]
+    except Exception as e:
+        log(f"  ERREUR previsions : {e}, valeurs en place conservees")
+        return
+    for region, fiches in regions.items():
+        indicateurs = data["regions"][region]["indicators"]
+        for cle, fiche in fiches.items():
+            cible = indicateurs.setdefault(cle, {})
+            age, age_en_place = (age_en_jours(fiche["period"]),
+                                 age_en_jours(cible.get("period")))
+            if age is not None and age_en_place is not None and age_en_place <= age:
+                continue
+            precedent = (fiche.get("precedent") or {}).get("value")
+            ecart = 0 if precedent is None else fiche["value"] - precedent
+            cible.pop("precedent", None)
+            cible.update(fiche)
+            cible["trend"] = "up" if ecart > 0 else "down" if ecart < 0 else "stable"
+            cible["manual"] = True
+            log(f"  {region}.{cle} : {fiche['value']} ({fiche['period']}, {fiche['source']})")
 
 
 def age_en_jours(periode):
@@ -743,10 +792,8 @@ def poser_contenu_editorial(data):
     try:
         with open(CHRONO_FILE, encoding="utf-8") as f:
             evenements = json.load(f)["evenements"]
-        # Le site attend des entrees sans le champ `source`, qui ne sert qu'a
-        # rendre chaque ligne verifiable dans le depot.
         data["timeline"] = [
-            {c: e[c] for c in ("date", "title", "regions", "theme")}
+            {c: e[c] for c in ("date", "title", "regions", "theme", "source")}
             for e in sorted(evenements, key=lambda e: e["date"])
         ]
         log(f"  Chronologie : {len(data['timeline'])} evenements, "
@@ -778,12 +825,42 @@ def poser_contenu_editorial(data):
         gabarit = json.dumps(liens, ensure_ascii=False)
         rendu = _substituer_marqueurs(gabarit, brent, cad, inr)
         data["interconnections"] = [
-            {c: e[c] for c in ("from", "to", "type", "title", "description", "impact")}
+            {c: e[c] for c in ("from", "to", "type", "title", "description",
+                               "impact", "source")}
             for e in json.loads(rendu)
         ]
         log(f"  Interconnexions : {len(data['interconnections'])} liens")
     except Exception as e:
         log(f"  ERREUR interconnexions : {e}, ancienne version conservee")
+
+
+def series_du_pouls_en_retard():
+    """Series de data/pouls.json qui n'avancent plus.
+
+    scripts/pouls.py garde l'ancienne serie quand une source ne repond pas, et
+    le site affiche la date de chaque lecture. C'est honnete, mais personne ne
+    serait prevenu : une panne de PortWatch passe donc par la meme issue que le
+    reste. PortWatch publie avec une dizaine de jours de decalage en temps
+    normal.
+    """
+    try:
+        with open(POULS_FILE, encoding="utf-8") as f:
+            pouls = json.load(f)
+        debut = datetime.strptime(pouls["debut"], "%Y-%m-%d")
+        fins = {"detroits (PortWatch)": (datetime.strptime(pouls["fin"], "%Y-%m-%d"), 25)}
+        # La serie du risque geopolitique commence six jours avant la relecture.
+        fins["risque geopolitique"] = (debut + timedelta(days=len(pouls["gpr"]) - 7), 20)
+        for m in pouls["marches"]:
+            fins[m["nom"]["fr"]] = (debut + timedelta(days=len(m["valeurs"]) - 1), 12)
+    except (OSError, ValueError, KeyError) as e:
+        return [f"pouls.json illisible ({type(e).__name__})"]
+    retards = []
+    for nom, (fin, seuil) in fins.items():
+        age = (datetime.now() - fin).days
+        if age > seuil:
+            retards.append(f"Pouls, {nom} = {fin:%Y-%m-%d} ({age} j)")
+            log(f"  EN RETARD {nom} : {fin:%Y-%m-%d} ({age} jours)")
+    return retards
 
 
 def controler_fraicheur(data, seuil_jours=100):
@@ -796,6 +873,7 @@ def controler_fraicheur(data, seuil_jours=100):
             if age is not None and age > seuil_jours:
                 perimes.append(f"{region}.{nom} = {ind.get('period')} ({age} j)")
                 log(f"  PERIME {region}.{nom} : {ind.get('period')} ({age} jours)")
+    perimes += series_du_pouls_en_retard()
     if not perimes:
         log("  Aucun indicateur au-dela du seuil.")
     else:
@@ -1386,9 +1464,14 @@ def est_mois(periode):
     return len(morceaux) == 2 and numero_mois(morceaux[0]) is not None
 
 
-def en_minuscules(periode):
-    """« Juin 2026 » devient « juin 2026 » ; « 2026F » reste « 2026F »."""
-    return str(periode).lower() if est_mois(periode) else str(periode)
+def en_minuscules(periode, langue="fr"):
+    """« Juin 2026 » devient « juin 2026 », « 2026F » se lit « prévision 2026 »."""
+    if est_mois(periode):
+        return str(periode).lower() if langue == "fr" else periode_en(periode)
+    if re.fullmatch(r"\d{4}(-\d{2})?F", str(periode)):
+        annee = str(periode)[:-1]
+        return f"prévision {annee}" if langue == "fr" else f"{annee} forecast"
+    return str(periode) if langue == "fr" else periode_en(periode)
 
 
 def nombre_fr(x):
@@ -1449,8 +1532,8 @@ def composer_resume(region, indicateurs, actualites, emploi, chomage):
         en.append(f"{nom_en} {emploi_en}.")
     elif pib is not None:
         fr.append(f"{nom_fr} progresse à un rythme de "
-                  f"{str(pib).replace('.', ',')} % ({pib_per}).")
-        en.append(f"{nom_en} is growing at {pib}% ({periode_en(pib_per)}).")
+                  f"{str(pib).replace('.', ',')} % ({en_minuscules(pib_per)}).")
+        en.append(f"{nom_en} is growing at {pib}% ({en_minuscules(pib_per, 'en')}).")
 
     # 2. Prix et taux
     if infl is not None and taux is not None:
@@ -1462,7 +1545,7 @@ def composer_resume(region, indicateurs, actualites, emploi, chomage):
     elif infl is not None:
         fr.append(f"L'inflation ressort à {str(infl).replace('.', ',')} % "
                   f"({en_minuscules(infl_per)}).")
-        en.append(f"Inflation is {infl}% ({periode_en(infl_per)}).")
+        en.append(f"Inflation is {infl}% ({en_minuscules(infl_per, 'en')}).")
 
     # 3. Marches
     if bourse.get("value") and bourse.get("change") is not None:
@@ -1695,6 +1778,9 @@ def update_indicators():
     verifications.append(verifier_borne("Chômage US", chomage_us and chomage_us["value"],
                                         "BLS", "unemployment"))
 
+    log("Previsions saisies a la main...")
+    poser_previsions(data)
+
     # Ce qui reste a la main porte la marque. Ce sont des previsions annuelles
     # revisees une ou deux fois l'an, pas des series mensuelles : leur age ne
     # se mesure pas en jours, et le controle de fraicheur les ignore deja.
@@ -1719,6 +1805,8 @@ def update_indicators():
             action = data["regions"][region]["indicators"]["stockIndex"]
             action.update({"value": quote["value"], "change": quote["change"],
                            "trend": quote["trend"], "period": today})
+            if region in NOMS_INDICES:
+                action["name"] = NOMS_INDICES[region]
 
     # --- Sparklines ---
     log("Recuperation des sparklines...")
@@ -1809,6 +1897,10 @@ def update_indicators():
     log("Sauvegarde de indicators.json...")
     with open(DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
+
+    # --- Archive des manchettes ---
+    entree = archiver(data, today)
+    log(f"Archive des manchettes : {sum(map(len, entree.values()))} titres pour {today}.")
 
     # Journal des rejets : un instantane par passage, ecrase a chaque fois.
     # Le rapport hebdomadaire agrege ces instantanes depuis l'historique Git.

@@ -1,0 +1,51 @@
+{
+  "_lisezMoi": [
+    "Ce que l'AIS ne montre pas. PortWatch ne compte que les navires dont le",
+    "transpondeur emet ; a Ormuz, beaucoup l'eteignent. Ces lectures datees,",
+    "relevees a la main, donnent d'autres mesures du meme detroit.",
+    "",
+    "`part` est le niveau par rapport a l'avant-guerre, en %, tel que",
+    "l'emetteur le publie ; il ne se recalcule pas avec la normale du site,",
+    "dont la periode de reference est differente.",
+    "",
+    "Derniere revision manuelle : 2026-12-21."
+  ],
+  "ormuz": [
+    {
+      "date": "2026-12-16",
+      "part": 20,
+      "titre": {
+        "fr": "Passages vérifiés par la marine britannique (UKMTO)",
+        "en": "Transits verified by the British navy's UKMTO"
+      },
+      "note": {
+        "fr": "174 passages corroborés du 10 au 16 décembre, environ 80 % sous le niveau d'avant-guerre.",
+        "en": "174 corroborated transits from 10 to 16 December, about 80% below the pre-war level."
+      },
+      "source": "https://www.iranintl.com/en/202612189170",
+      "editeur": "Iran International"
+    },
+    {
+      "date": "2026-10-18",
+      "part": 82,
+      "titre": {
+        "fr": "Volume de pétrole, transferts au large compris (Kpler)",
+        "en": "Oil volume, offshore transfers included (Kpler)"
+      },
+      "note": {
+        "fr": "Environ 14 millions de barils par jour à la mi-octobre. Estimation préliminaire, pas encore actualisée pour décembre.",
+        "en": "About 14 million barrels a day in mid-October. Preliminary estimate, not yet updated for December."
+      },
+      "source": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis",
+      "editeur": "Wikipedia"
+    }
+  ],
+  "exemple": {
+    "date": "2026-09-27",
+    "ais": 1,
+    "radar": 24,
+    "eteints": 14,
+    "source": "https://hormuz.now/methodology",
+    "editeur": "hormuz.now"
+  }
+}

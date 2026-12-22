@@ -1,0 +1,95 @@
+{
+  "_lisezMoi": [
+    "Ce qui n'a pas de source lisible par une machine : les previsions",
+    "annuelles, et les valeurs recentes qu'une source automatique publie en",
+    "retard. scripts/update_data.py les applique a chaque passage.",
+    "",
+    "Deux regles :",
+    "- une prevision (« 2026F ») remplace toujours la precedente ;",
+    "- une valeur datee (« Déc. 2026 ») ne remplace la valeur automatique que",
+    "  si elle est plus recente. Des que la source automatique rattrape son",
+    "  retard, elle reprend la main sans qu'on ait rien a effacer.",
+    "",
+    "`precedent` porte l'edition anterieure de la meme prevision : le sens de",
+    "la revision en dit souvent plus que le niveau.",
+    "",
+    "Derniere revision manuelle : 2026-12-21."
+  ],
+  "regions": {
+    "CA": {
+      "gdp": {
+        "value": 1.0,
+        "unit": "%",
+        "period": "2026F",
+        "source": "Banque du Canada (RPM octobre 2026)",
+        "url": "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/",
+        "precedent": {
+          "value": 0.7,
+          "edition": "2026-07"
+        }
+      }
+    },
+    "US": {
+      "gdp": {
+        "value": 2.9,
+        "unit": "%",
+        "period": "2026F",
+        "source": "Federal Reserve (SEP décembre 2026, T4 sur T4)",
+        "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+        "precedent": {
+          "value": 2.3,
+          "edition": "2026-09"
+        }
+      }
+    },
+    "CN": {
+      "gdp": {
+        "value": 4.5,
+        "unit": "%",
+        "period": "2026F",
+        "source": "FMI (WEO octobre 2026)",
+        "url": "https://www.nst.com.my/amp/business/economy/2026/10/1554194/imf-upgrades-2026-growth-forecast-warns-split-outlook"
+      }
+    },
+    "IN": {
+      "gdp": {
+        "value": 7.5,
+        "unit": "%",
+        "period": "2026-27F",
+        "source": "RBI (décembre 2026, exercice clos en mars 2027)",
+        "url": "https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=64116"
+      },
+      "rate": {
+        "value": 6.0,
+        "unit": "%",
+        "period": "Déc. 2026",
+        "source": "RBI (décision du 4 décembre 2026)",
+        "url": "https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=64116"
+      }
+    },
+    "WORLD": {
+      "gdp": {
+        "value": 3.1,
+        "unit": "%",
+        "period": "2026F",
+        "source": "FMI (WEO octobre 2026)",
+        "url": "https://www.nst.com.my/amp/business/economy/2026/10/1554194/imf-upgrades-2026-growth-forecast-warns-split-outlook",
+        "precedent": {
+          "value": 3.0,
+          "edition": "2026-07"
+        }
+      },
+      "inflation": {
+        "value": 4.7,
+        "unit": "%",
+        "period": "2026F",
+        "source": "FMI (WEO octobre 2026)",
+        "url": "https://www.nst.com.my/amp/business/economy/2026/10/1554194/imf-upgrades-2026-growth-forecast-warns-split-outlook",
+        "precedent": {
+          "value": 4.7,
+          "edition": "2026-07"
+        }
+      }
+    }
+  }
+}
