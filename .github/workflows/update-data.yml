@@ -42,8 +42,13 @@ jobs:
       - name: Test du filtre d'actualités
         run: python scripts/test_news_filter.py
 
-      # Seconde barrière : les titres RSS entrent dans innerHTML. Si une
-      # interpolation perd son esc(), l'injection HTML par les flux redevient
+      # Dates de séance, étude d'événement, archive, contenu écrit à la main :
+      # une ligne de chronologie sans source arrête la publication.
+      - name: Test du pouls et du contenu éditorial
+        run: python scripts/test_pouls.py
+
+      # Les titres RSS viennent de tiers. Si une donnée entre dans la page
+      # autrement que comme du texte, l'injection HTML par les flux redevient
       # possible et la mise à jour ne doit pas partir.
       - name: Test de l'échappement HTML
         run: python scripts/test_echappement_html.py
@@ -59,6 +64,16 @@ jobs:
           echo "code=$?" >> $GITHUB_OUTPUT
           exit 0
 
+      # Passages dans les détroits, cours et étude d'événement : une fois par
+      # jour, après la clôture. L'export de PortWatch pèse 9 Mo et n'avance
+      # qu'une fois par semaine. Un échec ici ne retient pas les actualités :
+      # l'ancien fichier reste servi avec sa date, et update_data.py signale
+      # une série qui n'avance plus.
+      - name: Le pouls (détroits, marchés, événements)
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '30 21 * * *'
+        continue-on-error: true
+        run: python scripts/pouls.py
+
       # data/rejets.json, data/coherence.json et data/sante_flux.json sont
       # versionnes au meme titre que les donnees : le rapport hebdomadaire et
       # l'issue de maintenance reconstituent leur historique depuis Git
@@ -67,7 +82,8 @@ jobs:
         id: check
         run: |
           git diff --quiet data/indicators.json data/rejets.json \
-            data/coherence.json data/sante_flux.json \
+            data/coherence.json data/sante_flux.json data/archives.json \
+            data/pouls.json data/evenements.json \
             && echo "changed=false" >> $GITHUB_OUTPUT \
             || echo "changed=true" >> $GITHUB_OUTPUT
 
@@ -76,7 +92,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/indicators.json data/rejets.json data/coherence.json data/sante_flux.json
+          git add data/indicators.json data/rejets.json data/coherence.json \
+            data/sante_flux.json data/archives.json data/pouls.json data/evenements.json
           git commit -m "Mise à jour des données — $(date +%Y-%m-%d)"
           git push
 
