@@ -5,40 +5,30 @@
       "indicateur": "Taux de change CA",
       "type": "source_double",
       "sourceA": "Frankfurter/BCE",
-      "valeurA": 1.4355,
+      "valeurA": 1.4381,
       "sourceB": "Yahoo Finance",
-      "valeurB": 1.4347,
-      "ecart": 0.0006,
+      "valeurB": 1.4365,
+      "ecart": 0.0011,
       "suspect": false
     },
     {
       "indicateur": "Taux de change CN",
       "type": "source_double",
       "sourceA": "Frankfurter/BCE",
-      "valeurA": 6.7065,
+      "valeurA": 6.703,
       "sourceB": "Yahoo Finance",
-      "valeurB": 6.7061,
-      "ecart": 0.0001,
+      "valeurB": 6.6956,
+      "ecart": 0.0011,
       "suspect": false
     },
     {
       "indicateur": "Taux de change IN",
       "type": "source_double",
       "sourceA": "Frankfurter/BCE",
-      "valeurA": 92.8,
+      "valeurA": 92.85,
       "sourceB": "Yahoo Finance",
-      "valeurB": 92.78,
+      "valeurB": 92.835,
       "ecart": 0.0002,
-      "suspect": false
-    },
-    {
-      "indicateur": "Taux directeur CA",
-      "type": "source_double",
-      "sourceA": "Banque du Canada",
-      "valeurA": 2.75,
-      "sourceB": "BRI",
-      "valeurB": 2.75,
-      "ecart": 0.0,
       "suspect": false
     },
     {
@@ -48,16 +38,6 @@
       "valeurA": 2.4,
       "sourceB": "OCDE",
       "valeurB": 2.4,
-      "ecart": 0.0,
-      "suspect": false
-    },
-    {
-      "indicateur": "Taux directeur US",
-      "type": "source_double",
-      "sourceA": "Federal Reserve (NY Fed)",
-      "valeurA": 4.125,
-      "sourceB": "BRI",
-      "valeurB": 4.125,
       "ecart": 0.0,
       "suspect": false
     },
@@ -88,26 +68,6 @@
       "valeurA": 6.1,
       "sourceB": null,
       "valeurB": "[-5, 30]",
-      "ecart": null,
-      "suspect": false
-    },
-    {
-      "indicateur": "Taux directeur CN",
-      "type": "borne_plausibilite",
-      "sourceA": "BRI",
-      "valeurA": 3.0,
-      "sourceB": null,
-      "valeurB": "[0, 20]",
-      "ecart": null,
-      "suspect": false
-    },
-    {
-      "indicateur": "Taux directeur IN",
-      "type": "borne_plausibilite",
-      "sourceA": "BRI",
-      "valeurA": 5.5,
-      "sourceB": null,
-      "valeurB": "[0, 20]",
       "ecart": null,
       "suspect": false
     },
