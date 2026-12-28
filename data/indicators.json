@@ -57,7 +57,7 @@
         "exchange": {
           "value": 1.435,
           "unit": "CAD/USD",
-          "trend": "down",
+          "trend": "stable",
           "period": "2026-12-28",
           "source": "Frankfurter/BCE",
           "manual": false,
@@ -835,6 +835,18 @@
         },
         {
           "title": {
+            "fr": "Trump says Federal Reserve is the 'biggest and most dangerous enemy' of the US",
+            "en": "Trump says Federal Reserve is the 'biggest and most dangerous enemy' of the US"
+          },
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPSW9VWDRaVjBWaTlZeVZTd0tEaFJvaXVmdkI4X2hRenlaQzYzTHR2Z2IyYU5RaFN4N1RxanZmRUtUMkpGSzlVVXp1V2ZYV2syVXZJTEtZSFZVT0NYd3BWN2VlUGRLN2xqb3VyVGZ0ekhhR0Vha2tBTkNONUFYQnBfZHI4T2U2NzhWTkNkeW5rcW1wNFI2QVNhVmpUODHSAaIBQVVfeXFMTXprS1FCQUxHV0w4c2hjUkpvN2pDb0Q0UG93eVVSTEVPdDVMMG50OWQ1VC1GRVZWYk1mMlQyeUdKS0dVYm9kS3JZZVdoT20wVGpRUTZoUnJneFJYVV9yQ2hHUGFoQnJRek9fSHN0SlhZY3NWM1VoNEVRY0dNMmxiNE9OcFFjcndZWm82Y3dXbDVlOTJlUjh3N193THRRZzFtcTV3?oc=5",
+          "theme": "monetary",
+          "time": "<1h",
+          "publishedAt": "2026-12-28T23:26:16+00:00",
+          "impact": "medium",
+          "source": "ABC News - Breaking News, Latest News and Videos"
+        },
+        {
+          "title": {
             "fr": "Trump calls the Fed America’s biggest enemy. Here’s why — and why he can’t stop rate hikes.",
             "en": "Trump calls the Fed America’s biggest enemy. Here’s why — and why he can’t stop rate hikes."
           },
@@ -876,22 +888,10 @@
           },
           "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
           "theme": "tech",
-          "time": "14h",
+          "time": "15h",
           "publishedAt": "2026-12-28T08:29:23+00:00",
           "impact": "high",
           "source": "BBC"
-        },
-        {
-          "title": {
-            "fr": "Gold slides over 1% as strong dollar, Fed hike bets weigh",
-            "en": "Gold slides over 1% as strong dollar, Fed hike bets weigh"
-          },
-          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQY2g1cFRtVXdPblNudTZQMWVfQVc4RjNneF91MVBHRVYwajZZeXJfYzlJRHA1NlZkZ3ZDOGJ1elFnX2xJVllvVGhEaFFPc3puWld2S3FCdHg5eWhhR2NrRW12WVdTNEo3OGticHdNZDlka01QRkNzVlVBS3RtM2dIcy130gGHAUFVX3lxTE9jczhSd3QwX2dQN2JqN3ZsTjBSOEtDaFRKT2VoWk9PdUkyM1hseWFTVjc5VjhxM0IyNnNyVEh2Qm9HTlphSGpudjN5RjhMdV9ZVUNlZS1hQnpNV0M3RXNWMVRFemc1M1daYkppVWVRalQtV2kwSjh5MXdNcWxielpNZG1SeEZ6RQ?oc=5",
-          "theme": "monetary",
-          "time": "17h",
-          "publishedAt": "2026-12-28T05:55:35+00:00",
-          "impact": "medium",
-          "source": "CNBC"
         }
       ],
       "headlinesFr": [
@@ -902,7 +902,7 @@
           },
           "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPRG94cTdFcFNCUHpOUHhULVlhVW4zUVlPSWRwZDZqVDFjNUxJM2U3b2NFMXVxd1QxUmt6R1pJNWJZNm1HbWpiYkZXYTVqZ0ZxUEduRjJ1dlZIbDlVQ2U0cTY3Yktjak5TUXczUWN0T29DSWFWYmdlUElYNTdxVGpwQlR3RVlmbHRsbHFrU2tNdTZDNXlSb3FDQ0xsWGEyVnFScElmeUxSYnNrcWRER2R0b1l2TEh6QjdyM3J3dy01YlhZT19MN1MzUGFoMmhzTUNtS2txVlZkNWV4Mm1JOWhBWURSME9SOVpEVHg5VmJCcmFNUVU?oc=5",
           "theme": "monetary",
-          "time": "8h",
+          "time": "9h",
           "publishedAt": "2026-12-28T14:13:15+00:00",
           "impact": "medium",
           "source": "Les Echos"
@@ -962,7 +962,7 @@
           },
           "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNMHlkcF83b0ZkVzR3emJfOE5ET1NHbG1VTElQM2pkbjM0Qm5pX0RRZWZ5Y1FfWjRTQWF6MWp3OEJ0R1h0dU8wanNqSGJsZjBCN19ZMEM3UEJ4bW1OcGFhcDhaREZZQ013VXVjZHVGX2VrU01LdUllYlZXYWsxdkhLX09nVjBDNTljLWwya29sYzBJQ2E1MDNXeG9RdEF1TG01UDVUT3M1QUNNeHZMMXY1WGxZYnhQeExqQ0lDOEstQVhHYXNGVFBXVGh2anlQRkNwcmk1Q0l3?oc=5",
           "theme": "monetary",
-          "time": "13h",
+          "time": "14h",
           "publishedAt": "2026-12-28T09:17:14+00:00",
           "impact": "medium",
           "source": "Le Temps"
@@ -1033,7 +1033,7 @@
         "exchange": {
           "value": 6.683,
           "unit": "CNY/USD",
-          "trend": "up",
+          "trend": "stable",
           "period": "2026-12-28",
           "source": "Frankfurter/BCE",
           "manual": false,
@@ -1131,7 +1131,7 @@
           },
           "url": "https://www.scmp.com/news/world/united-states-canada/article/3379605/us-removes-cxmt-pentagons-list-chinese-military-companies-notice-shows",
           "theme": "geopolitics",
-          "time": "1h",
+          "time": "2h",
           "publishedAt": "2026-12-28T21:09:39+00:00",
           "impact": "medium",
           "source": "South China Morning Post"
@@ -1179,7 +1179,7 @@
           },
           "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQQV9HQ2w1RU9HZ1A4SFc5VjN2M3M5YjhzbFl2LUQxa25HNUFKYkVPWXVyMVdUTGF3alltdEE1eDVIbUlSZXNEZWFzODYwRW9vbVVaUEc1WTYxN1hVY21RQXdXanlwTmlYcE9ISjBNMUlBelM1T2VxYzZDdWdFMmxyVGwzYzBQXzkwUUZ1LTJiV1R2ZzdZVlRtUUkyYXU2YmdfRkN2dkY1SmR2anc1TFRZQzcxWmdkRDVSZDQzTkVaWEd4LUN5Y3BhSg?oc=5",
           "theme": "tech",
-          "time": "4h",
+          "time": "5h",
           "publishedAt": "2026-12-28T18:13:00+00:00",
           "impact": "medium",
           "source": "MarketWatch"
@@ -1203,7 +1203,7 @@
           },
           "url": "https://www.scmp.com/tech/policy/article/3379577/us-chip-bills-real-danger-china-little-known-maintenance-ban",
           "theme": "tech",
-          "time": "9h",
+          "time": "10h",
           "publishedAt": "2026-12-28T13:30:06+00:00",
           "impact": "high",
           "source": "South China Morning Post"
@@ -1215,7 +1215,7 @@
           },
           "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPUkRfSWZoZE45SmpVNW5NTUNWTUZQYW1JNW9HcFROM2JfT3RSNUR1Q3pMUXBPTTRMNkxKUmZXU2RKRTAwaC1HcW1URXhodnozREhUb1N5aWhMN1NSa0VBcVA2aDlvVGx1LWhWeU1JMnpqUjlNMTZXYTNfdXplbndfdHVyZHFZTm95WWd0NmhDYzVZbHp1Zlp6UHdubzBrZ9IBowFBVV95cUxNTG1qUmQ3SUJpVnRtX0R5elRBN09MeHpXWFZUYmZ5cHY5Y09fa3NpQjdUaURuTC1KZDVpbDdUM2MyMkFWck12Tl8tQ1FELW5IUFdCMG5iVUxpaW5Sd1puQ1BYRnFMOFdVNWhSN1NpRzBSZ0lTTjVrOFNKV1NGQVZNM0dkcDhBTWF4bUFFRnNjaEhyeEZPUWxUOFpjVDdjVGk3Rk5Z?oc=5",
           "theme": "tech",
-          "time": "11h",
+          "time": "12h",
           "publishedAt": "2026-12-28T11:11:02+00:00",
           "impact": "high",
           "source": "ABC News - Breaking News, Latest News and Videos"
@@ -1265,7 +1265,7 @@
           },
           "url": "https://www.rfi.fr/fr/%C3%A9conomie/20261228-frappes-am%C3%A9ricaines-sur-cuba-le-gouvernement-cubain-est-pr%C3%AAt-%C3%A0-tout-n%C3%A9gocier-sauf-sur-sa-domination-politique",
           "theme": "geopolitics",
-          "time": "5h",
+          "time": "6h",
           "publishedAt": "2026-12-28T17:29:14+00:00",
           "impact": "medium",
           "source": "RFI"
@@ -1277,7 +1277,7 @@
           },
           "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxQQkM1bGJHdFlQZjV1YnZERzZPckVTRlkwdlU5ZHNlUDUwVVk0Yk1GS19PZlpLeEktLU1HNkVFNDV5SERjVDl3OWhoUlpETDdKZVFkTjlrbzhWSHhQOExtQlBYZzA5aEVKUWVaME1GTFh4WklnOG55TUNOdUVGQnR5S2xyRGk2UEdYcDJZN2VLY20tYW4wTnhBM3dYMFV0bTc3WHVtaHZFMk5ieV9LcTMxTlpWdExfc1o4STJPVlAybHJPTlVSS2UyUmxVd0pGM0h2RXQ1N2VVdG5qQ0pBNzA0bzVnaFlSbWRmR2JFTkxHaUVpTjdwdm82UDZtNUZTLVQyV1dQRkpLV3JINkl2aVI4SkRn?oc=5",
           "theme": "tech",
-          "time": "12h",
+          "time": "13h",
           "publishedAt": "2026-12-28T10:33:47+00:00",
           "impact": "medium",
           "source": "Le Monde Informatique"
@@ -1373,7 +1373,7 @@
         "exchange": {
           "value": 93.5,
           "unit": "INR/USD",
-          "trend": "up",
+          "trend": "stable",
           "period": "2026-12-28",
           "source": "Frankfurter/BCE",
           "manual": false,
@@ -1661,7 +1661,7 @@
           90.49,
           103.53,
           117.64,
-          88.07
+          88.02
         ],
         "labels": [
           {
@@ -1703,8 +1703,8 @@
         ]
       },
       "summary": {
-        "fr": "L'économie mondiale progresse à un rythme de 3,1 % (prévision 2026). L'inflation ressort à 4,7 % (prévision 2026). Le MSCI ACWI (FNB) cède 0,44 % à la séance du 28 décembre. Sur les 8 nouvelles retenues aujourd'hui, 3 relèvent du thème « commerce ».",
-        "en": "The global economy is growing at 3.1% (2026 forecast). Inflation is 4.7% (2026 forecast). The MSCI ACWI ETF lost 0.44% in the December 28 session. Of the 8 stories retained today, 3 fall under trade."
+        "fr": "L'économie mondiale progresse à un rythme de 3,1 % (prévision 2026). L'inflation ressort à 4,7 % (prévision 2026). Le MSCI ACWI (FNB) cède 0,44 % à la séance du 28 décembre. Sur les 8 nouvelles retenues aujourd'hui, 4 relèvent du thème « commerce ».",
+        "en": "The global economy is growing at 3.1% (2026 forecast). Inflation is 4.7% (2026 forecast). The MSCI ACWI ETF lost 0.44% in the December 28 session. Of the 8 stories retained today, 4 fall under trade."
       },
       "headlines": [
         {
@@ -1726,7 +1726,7 @@
           },
           "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOUlZNNjlfemN3ZG5oOXVQQ0E4bFAzMlh6aVNnUXJxODJ6SjhReS0yUUY2X3ZGdmxFMm5XOV96Z0Q1N2xZNHVBM1VLZXNQRkdjd3g4dlM0amw4em9CeDRrX19sUnd4M3ZPYkRkSXlhNzdiVlVMbzdRS2JVdnlwMEptWUJRZGZqS3R4Qkk1ampfZEVmX0JRVWtaRUMwdl9uazhaUGtZ?oc=5",
           "theme": "geopolitics",
-          "time": "1h",
+          "time": "2h",
           "publishedAt": "2026-12-28T21:19:00+00:00",
           "impact": "high",
           "source": "WSJ"
@@ -1745,8 +1745,8 @@
         },
         {
           "title": {
-            "fr": "Opinion | Trump’s tariff report card: It’s ugly",
-            "en": "Opinion | Trump’s tariff report card: It’s ugly"
+            "fr": "Opinion | Trump’s tariffs report card is even worse than you think",
+            "en": "Opinion | Trump’s tariffs report card is even worse than you think"
           },
           "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOZVlCQ201a0RSS0F6QXFqc0c5OU1rM3VwYlljc0dxWjh4TDVPYzFVY3VpaFFrRjJDMFFlM2tRV0JvSjlLSU43OHRYVmhkQzBCTkFRRXMxZ08tanVwQS16Q251OGxrM3JlTUpOWmM1WmlYaXZfN1JOZVVXUzE5VkFJamxfWnllWnFMX0pHRERHM3ZnbzJ6WnFpZ09PQ3RVQXVxV1hzX3Z1M2l2cTZNQ0s3SFpzVUhTS3ExUW45UzVuSjRlNndy?oc=5",
           "theme": "trade",
@@ -1757,25 +1757,13 @@
         },
         {
           "title": {
-            "fr": "What to know about how new US chip export curbs would impact China and the world",
-            "en": "What to know about how new US chip export curbs would impact China and the world"
-          },
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNcTQwa0FVWFBuR2tyZWNGYjlxSWNiaW8zTFJmbUprVkN3T3V0SFFZalhVNzBiMkt5c280U1BMdU1FZG1EUUNFLVNLYUR1ZWJVX21xc193MVBnTUN0UEhDZFE5WTRjT1FmUXEtVTlXekZWa3NYTU0tcjZsVzZhdWwwWTNiLWpKbVhfWUI3NmpoNHo4S0k?oc=5",
-          "theme": "tech",
-          "time": "4h",
-          "publishedAt": "2026-12-28T18:38:00+00:00",
-          "impact": "high",
-          "source": "AP News"
-        },
-        {
-          "title": {
             "fr": "Byron Deeter calls chip export controls bill ‘a step in the right direction’",
             "en": "Byron Deeter calls chip export controls bill ‘a step in the right direction’"
           },
           "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQeG9RUEpBeDZwNUd2aE5kSkZ2YmN3dWdRNGtzMVBNZXBDbXI2cm9qLUVTSmV4VFNRS0NtZXpmYktRNElUMUp0ZzdUeDlGWHR5VXZnR2JUYUNTWTNEa3BvZ1M2aEhhZlZuX1lPSENKSV9oUnBVRmhSV2VrSjlqUWNrZ0luQUFFWDhmandmNmhFUnpISllOTFFPb2QxU3FpS1k2WVh0djBFZUltZjVZWkk1b0xHMHlYVmxy?oc=5",
           "theme": "trade",
           "time": "6h",
-          "publishedAt": "2026-12-28T16:39:41+00:00",
+          "publishedAt": "2026-12-28T16:54:00+00:00",
           "impact": "medium",
           "source": "CNBC"
         },
@@ -1786,7 +1774,7 @@
           },
           "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWE9CZ3FBSkhzcGNJM3dZb0VUZWVNSWlQRzVuTTdkanBJanJiRFR3S2JPNnlLMFZkZUl3ZTdsRlFWemFGTVNQQlBnMkJiSUI5Szd6NmwxbW1oVWVhakRKblVMOXJkSGlkQWUwQXNtMHJ4YmNtU2laZXhQNTJ4UHhMc1NKVzVYcS12MzkweDlEanFoU1F6N0dHbFItYm10ZThCUVh3Rks3WXRiak9oS3ZsUFRvVQ?oc=5",
           "theme": "trade",
-          "time": "8h",
+          "time": "9h",
           "publishedAt": "2026-12-28T14:27:43+00:00",
           "impact": "medium",
           "source": "WSJ"
@@ -1802,6 +1790,18 @@
           "publishedAt": "2026-12-28T14:00:00+00:00",
           "impact": "medium",
           "source": "Peterson Institute"
+        },
+        {
+          "title": {
+            "fr": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
+            "en": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1"
+          },
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1hS1owS1Q3VkotdGJ6TXA4bzlIVEhsaEpoWnBoSEVlX1Y2YmU2VVBqMHFZMXJTYnRtUnlNX0I4RE1aZzUzRVZDYkdCUTh4dmgwN3VjekN3WGVrSTBlWjRjczdRYklVa21RRmtwNEt4Nk1ka1psczhF0gF8QVVfeXFMTWZRV3BKNEhRM0U5MmkwUWxFMksyTnJLWmlocTVNMUdBUk9QbzFGendkNWNYRmNXWU1tYlUyMkYxbmJCR3h3azk3SmJaQms2aEhqOElUcFZ0OUFIdXE5THlFd1ZXeExrZWtoWnlheGhEd3NZNDltc2pFd1hocQ?oc=5",
+          "theme": "trade",
+          "time": "10h",
+          "publishedAt": "2026-12-28T13:00:16+00:00",
+          "impact": "high",
+          "source": "CNBC"
         }
       ],
       "headlinesFr": [
@@ -1824,7 +1824,7 @@
           },
           "url": "https://www.rfi.fr/fr/%C3%A9conomie/20261228-frappes-am%C3%A9ricaines-sur-cuba-le-gouvernement-cubain-est-pr%C3%AAt-%C3%A0-tout-n%C3%A9gocier-sauf-sur-sa-domination-politique",
           "theme": "geopolitics",
-          "time": "5h",
+          "time": "6h",
           "publishedAt": "2026-12-28T17:29:14+00:00",
           "impact": "medium",
           "source": "RFI"
